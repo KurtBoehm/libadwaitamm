@@ -8,6 +8,7 @@
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -18,7 +19,7 @@ static void notify_cb() {
 }
 
 static void test_adw_toast_title() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   notified = 0;
   toast->property_title().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -36,7 +37,7 @@ static void test_adw_toast_title() {
 }
 
 static void test_adw_toast_button_label() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   g_assert_nonnull(toast);
 
@@ -56,7 +57,7 @@ static void test_adw_toast_button_label() {
 }
 
 static void test_adw_toast_action_name() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   notified = 0;
   toast->property_action_name().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -74,7 +75,7 @@ static void test_adw_toast_action_name() {
 }
 
 static void test_adw_toast_action_target() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   notified = 0;
   toast->property_action_target().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -94,7 +95,7 @@ static void test_adw_toast_action_target() {
 }
 
 static void test_adw_toast_detailed_action_name() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   g_assert_true(toast->get_action_name() == "");
   g_assert_false(toast->get_action_target_value());
@@ -110,7 +111,7 @@ static void test_adw_toast_detailed_action_name() {
 }
 
 static void test_adw_toast_priority() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   notified = 0;
   toast->property_priority().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -128,7 +129,7 @@ static void test_adw_toast_priority() {
 }
 
 static void test_adw_toast_timeout() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   notified = 0;
   toast->property_timeout().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -146,7 +147,7 @@ static void test_adw_toast_timeout() {
 }
 
 static void test_adw_toast_dismiss() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
   Adw::ToastOverlay overlay;
 
   // This is not obvious: dismiss will emit the "dismiss" signal. When a toast
@@ -155,19 +156,19 @@ static void test_adw_toast_dismiss() {
   // would be freed.
   // Avoid this if we want to keep using the toast after calling dismiss.
   toast->reference();
-  overlay.add_toast(toast.get());
+  overlay.add_toast(toast);
   toast->dismiss();
 
   /* Repeat dismiss() calls should no-op */
   toast->reference();
-  overlay.add_toast(toast.get());
+  overlay.add_toast(toast);
   toast->dismiss();
   toast->dismiss();
   toast->dismiss();
 }
 
 static void test_adw_toast_custom_title() {
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Title");
+  auto toast = Adw::Toast::create("Title");
 
   notified = 0;
   toast->property_custom_title().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -195,25 +196,25 @@ static void test_adw_toast_custom_title() {
 static void test_adw_toast_custom_title_overlay() {
   Adw::ToastOverlay first_overlay;
   Adw::ToastOverlay second_overlay;
-  std::unique_ptr<Gtk::Widget> widget = std::make_unique<Gtk::Label>("Custom title");
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("");
+  Gtk::Label widget("Custom title");
+  auto toast = Adw::Toast::create("");
 
-  toast->set_custom_title(widget.get());
+  toast->set_custom_title(&widget);
 
   toast->reference();
-  first_overlay.add_toast(toast.get());
+  first_overlay.add_toast(toast);
   toast->dismiss();
 
   toast->reference();
-  second_overlay.add_toast(toast.get());
+  second_overlay.add_toast(toast);
 }
 
 static void test_adw_toast_use_markup() {
   Adw::ToastOverlay toast_overlay;
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("");
+  auto toast = Adw::Toast::create("");
 
   toast->reference();
-  toast_overlay.add_toast(toast.get());
+  toast_overlay.add_toast(toast);
   toast->set_use_markup(false);
   toast->set_title("<span false>bad markup</sp>");
 

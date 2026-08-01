@@ -24,8 +24,8 @@ _PINCLUDE(libadwaitamm/private/actionrow_p.h)
 #include <libadwaitamm/actionrow.h>
 
 namespace Adw {
-class SwitchRow : public Adw::ActionRow {
-  _CLASS_GTKOBJECT(SwitchRow, AdwSwitchRow, ADW_SWITCH_ROW, Adw::ActionRow, AdwActionRow)
+class SwitchRow : public ActionRow {
+  _CLASS_GTKOBJECT(SwitchRow, AdwSwitchRow, ADW_SWITCH_ROW, ActionRow, AdwActionRow)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 

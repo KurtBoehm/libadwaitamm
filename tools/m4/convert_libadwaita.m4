@@ -23,6 +23,16 @@ dnl declare their "value" parameter as a plain (non-const) GValue*, unlike
 dnl the "const GValue*'/`Glib::ValueBase&'" combinations glibmm registers.
 _CONVERSION(`GValue*', `const Glib::ValueBase&', `*reinterpret_cast<const Glib::ValueBase*>($3)')
 
+dnl Out-parameters of a fundamental type in a libadwaita signal (e.g.
+dnl AdwSpinRow::input's `gdouble *new_value') come through get_defs() typed
+dnl as plain "gpointer" rather than "gdouble*" -- unlike gtkmm's own
+dnl GtkSpinButton::input, whose signals.defs entry keeps the real "gdouble*"
+dnl (already covered by gtkmm's own `double*'/`double&' conversion). Only
+dnl `double&' is needed so far; extend with the same pattern (a different
+dnl reinterpret_cast target type) if another signal needs a different
+dnl fundamental out-parameter type.
+_CONVERSION(`gpointer', `double&', `*reinterpret_cast<double*>($3)')
+
 
 dnl ============================================================================
 dnl Gtk expression/factory/model/widgets
@@ -63,8 +73,8 @@ _CONVERSION(`BreakpointCondition*', `AdwBreakpointCondition*', __FP2P)
 _CONVERSION(`BreakpointCondition', `AdwBreakpointCondition*', `($3).steal()')
 _CONVERSION(`AdwBreakpointCondition*', `BreakpointCondition', `Glib::wrap($3, true)')
 
-_CONVERSION(`AdwBreakpoint*', `Glib::RefPtr<Adw::Breakpoint>', __RP2P)
-_CONVERSION(`const Glib::RefPtr<Adw::Breakpoint>&', `AdwBreakpoint*', __CONVERT_REFPTR_TO_P($3))
+_CONVERSION(`AdwBreakpoint*', `Glib::RefPtr<Breakpoint>', __RP2P)
+_CONVERSION(`const Glib::RefPtr<Breakpoint>&', `AdwBreakpoint*', __CONVERT_REFPTR_TO_P($3))
 _CONVERSION(`Adw::Breakpoint*', `AdwBreakpoint*', __FP2P)
 _CONVERSION(`Adw::Breakpoint&', `AdwBreakpoint*', `($3).gobj()')
 
@@ -75,12 +85,18 @@ dnl ============================================================================
 
 _CONVERSION(`AdwBanner*', `Banner*', __RP2P)
 _CONVERSION(`Banner*', `AdwBanner*', __FP2P)
+_CONVERSION(`AdwBanner*', `Banner&', `*Glib::wrap($3)')
+_CONVERSION(`AdwBanner*', `const Banner&', `*Glib::wrap($3)')
 
-_CONVERSION(`AdwCarousel*', `Adw::Carousel*', __RP2P)
-_CONVERSION(`Adw::Carousel*', `AdwCarousel*', __FP2P)
+_CONVERSION(`AdwCarousel*', `Carousel*', __RP2P)
+_CONVERSION(`Carousel*', `AdwCarousel*', __FP2P)
+_CONVERSION(`AdwCarousel*', `Carousel&', `*Glib::wrap($3)')
+_CONVERSION(`AdwCarousel*', `const Carousel&', `*Glib::wrap($3)')
 
-_CONVERSION(`AdwDialog*', `Adw::Dialog*', __RP2P)
-_CONVERSION(`Adw::Dialog*', `AdwDialog*', __FP2P)
+_CONVERSION(`AdwDialog*', `Dialog*', __RP2P)
+_CONVERSION(`Dialog*', `AdwDialog*', __FP2P)
+_CONVERSION(`AdwDialog*', `Dialog&', `*Glib::wrap($3)')
+_CONVERSION(`AdwDialog*', `const Dialog&', `*Glib::wrap($3)')
 
 _CONVERSION(`AdwLayout*', `Layout*', __RP2P)
 _CONVERSION(`Layout*', `AdwLayout*', __FP2P)
@@ -92,12 +108,21 @@ _CONVERSION(`const Glib::RefPtr<LeafletPage>&', `AdwLeafletPage*', __CONVERT_REF
 
 _CONVERSION(`AdwNavigationPage*', `NavigationPage*', __RP2P)
 _CONVERSION(`NavigationPage*', `AdwNavigationPage*', __FP2P)
+_CONVERSION(`AdwNavigationPage*', `NavigationPage&', `*Glib::wrap($3)')
+_CONVERSION(`AdwNavigationPage*', `const NavigationPage&', `*Glib::wrap($3)')
+_CONVERSION(`NavigationPage&', `AdwNavigationPage*', `($3).gobj()')
 
 _CONVERSION(`AdwPreferencesGroup*', `PreferencesGroup*', __RP2P)
 _CONVERSION(`PreferencesGroup*', `AdwPreferencesGroup*', __FP2P)
+_CONVERSION(`AdwPreferencesGroup*', `PreferencesGroup&', `*Glib::wrap($3)')
+_CONVERSION(`AdwPreferencesGroup*', `const PreferencesGroup&', `*Glib::wrap($3)')
+_CONVERSION(`PreferencesGroup&', `AdwPreferencesGroup*', `($3).gobj()')
 
 _CONVERSION(`AdwPreferencesPage*', `PreferencesPage*', __RP2P)
 _CONVERSION(`PreferencesPage*', `AdwPreferencesPage*', __FP2P)
+_CONVERSION(`AdwPreferencesPage*', `PreferencesPage&', `*Glib::wrap($3)')
+_CONVERSION(`AdwPreferencesPage*', `const PreferencesPage&', `*Glib::wrap($3)')
+_CONVERSION(`PreferencesPage&', `AdwPreferencesPage*', `($3).gobj()')
 
 _CONVERSION(`AdwShortcutsItem*', `Glib::RefPtr<ShortcutsItem>', __RP2P)
 _CONVERSION(`const Glib::RefPtr<ShortcutsItem>&', `AdwShortcutsItem*', __CONVERT_REFPTR_TO_P($3))
@@ -106,6 +131,8 @@ _CONVERSION(`AdwShortcutsSection*', `Glib::RefPtr<ShortcutsSection>', __RP2P)
 _CONVERSION(`const Glib::RefPtr<ShortcutsSection>&', `AdwShortcutsSection*', __CONVERT_REFPTR_TO_P($3))
 
 _CONVERSION(`AdwSidebar*', `Sidebar*', __RP2P)
+_CONVERSION(`AdwSidebar*', `Sidebar&', `*Glib::wrap($3)')
+_CONVERSION(`AdwSidebar*', `const Sidebar&', `*Glib::wrap($3)')
 
 _CONVERSION(`AdwSidebarItem*', `Glib::RefPtr<SidebarItem>', __RP2P)
 _CONVERSION(`AdwSidebarItem*', `const Glib::RefPtr<SidebarItem>&', __RP2P)
@@ -125,25 +152,39 @@ _CONVERSION(`AdwStyleManager*', `Glib::RefPtr<StyleManager>', __RP2P)
 _CONVERSION(`AdwSwipeable*', `Glib::RefPtr<Swipeable>', __RP2P)
 _CONVERSION(`const Glib::RefPtr<Swipeable>&', `AdwSwipeable*', __CONVERT_REFPTR_TO_P($3))
 
+_CONVERSION(`TabPage*', `AdwTabPage*', __FP2P)
 _CONVERSION(`AdwTabPage*', `Glib::RefPtr<TabPage>', __RP2P)
 _CONVERSION(`AdwTabPage*', `const Glib::RefPtr<TabPage>&', __RP2P)
+_CONVERSION(`Glib::RefPtr<TabPage>', `AdwTabPage*', __CONVERT_REFPTR_TO_P($3))
 _CONVERSION(`const Glib::RefPtr<TabPage>&', `AdwTabPage*', __CONVERT_REFPTR_TO_P($3))
-_CONVERSION(`TabPage*', `AdwTabPage*', __FP2P)
 
 _CONVERSION(`AdwTabView*', `TabView*', __RP2P)
 _CONVERSION(`TabView*', `AdwTabView*', __FP2P)
 _CONVERSION(`const TabView*', `AdwTabView*', __FP2P)
+_CONVERSION(`AdwTabView*', `TabView&', `*Glib::wrap($3)')
+_CONVERSION(`AdwTabView*', `const TabView&', `*Glib::wrap($3)')
+_CONVERSION(`TabView&', `AdwTabView*', `($3).gobj()')
 
 _CONVERSION(`AdwToast*', `Toast*', __RP2P)
 _CONVERSION(`Toast*', `AdwToast*', __FP2P)
+dnl All current wrappers of `AdwToast*'-taking functions (add_toast() on
+dnl ToastOverlay, PreferencesWindow and PreferencesDialog) consume the
+dnl reference they're passed, unlike the usual transfer-none C functions
+dnl this conversion would otherwise imply. Add a reference here so the
+dnl Glib::RefPtr<Toast> keeps its own, instead of the two later racing to
+dnl unref the same object.
+_CONVERSION(`const Glib::RefPtr<Toast>&', `AdwToast*', `static_cast<AdwToast*>(g_object_ref(($3)->gobj()))')
 
 _CONVERSION(`AdwToggle*', `Glib::RefPtr<Toggle>', __RP2P)
 _CONVERSION(`Toggle*', `AdwToggle*', __FP2P)
+_CONVERSION(`const Glib::RefPtr<Toggle>&', `AdwToggle*', __CONVERT_REFPTR_TO_P($3))
 
 _CONVERSION(`AdwViewStack*', `ViewStack*', __RP2P)
 _CONVERSION(`ViewStack*', `AdwViewStack*', __FP2P)
 _CONVERSION(`AdwViewStack*', `Glib::RefPtr<ViewStack>', __RP2P)
 _CONVERSION(`const Glib::RefPtr<ViewStack>&', `AdwViewStack*', __CONVERT_REFPTR_TO_P($3))
+_CONVERSION(`AdwViewStack*', `ViewStack&', `*Glib::wrap($3)')
+_CONVERSION(`AdwViewStack*', `const ViewStack&', `*Glib::wrap($3)')
 
 _CONVERSION(`AdwViewStackPage*', `Glib::RefPtr<ViewStackPage>', __RP2P)
 _CONVERSION(`const Glib::RefPtr<ViewStackPage>&', `AdwViewStackPage*', __CONVERT_REFPTR_TO_P($3))
@@ -156,13 +197,16 @@ dnl Enum conversions
 dnl ============================================================================
 
 _CONV_ENUM(Adw, AccentColor)
-_CONV_ENUM(Adw, ColorScheme)
 _CONV_ENUM(Adw, CenteringPolicy)
+_CONV_ENUM(Adw, ColorScheme)
 _CONV_ENUM(Adw, Easing)
 _CONV_ENUM(Adw, FoldThresholdPolicy)
+_CONV_ENUM(Adw, JustifyMode)
 _CONV_ENUM(Adw, LengthUnit)
 _CONV_ENUM(Adw, NavigationDirection)
+_CONV_ENUM(Adw, PackDirection)
 _CONV_ENUM(Adw, ResponseAppearance)
+_CONV_ENUM(Adw, WrapPolicy)
 
 _CONV_INCLASS_ENUM(Adw, Animation, State)
 _CONV_INCLASS_ENUM(Adw, AlertDialog, ResponseAppearance, AdwResponseAppearance)

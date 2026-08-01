@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,8 +22,12 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <glibmm/variant.h>
+#include <glibmm/wrap.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class Toast : public Glib::Object {
@@ -31,16 +35,19 @@ class Toast : public Glib::Object {
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
-protected:
-  _CTOR_DEFAULT
-  _IGNORE(adw_toast_new_format)
-
 public:
   // Enumerations
   _WRAP_ENUM(Priority, AdwToastPriority)
 
+protected:
   // Creation
+  _CTOR_DEFAULT
   _WRAP_CTOR(Toast(const Glib::ustring& title), adw_toast_new)
+  _IGNORE(adw_toast_new_format)
+
+public:
+  // Creation
+  _WRAP_CREATE(const Glib::ustring& title)
 
   // Methods
   _WRAP_METHOD(Glib::ustring get_title() const, adw_toast_get_title)
@@ -54,7 +61,7 @@ public:
 
 #m4 _CONVERSION(`GVariant*', `Glib::VariantBase', `Glib::wrap($3, true)')
   _WRAP_METHOD(Glib::VariantBase get_action_target_value() const, adw_toast_get_action_target_value)
-  _WRAP_METHOD(void set_action_target_value(const Glib::VariantBase& target_value),
+  _WRAP_METHOD(void set_action_target_value(const Glib::VariantBase& action_target),
                adw_toast_set_action_target_value)
   _IGNORE(adw_toast_set_action_target)
   _WRAP_METHOD(void set_detailed_action_name(const Glib::ustring& detailed_action_name),
@@ -67,7 +74,8 @@ public:
   _WRAP_METHOD(void set_timeout(guint timeout), adw_toast_set_timeout)
 
   _WRAP_METHOD(Gtk::Widget* get_custom_title() const, adw_toast_get_custom_title, newin "1.2")
-  _WRAP_METHOD(void set_custom_title(Gtk::Widget* widget), adw_toast_set_custom_title, newin "1.2")
+  _WRAP_METHOD(void set_custom_title(Gtk::Widget* widget = nullptr), adw_toast_set_custom_title,
+               newin "1.2")
 
   _WRAP_METHOD(bool get_use_markup() const, adw_toast_get_use_markup, newin "1.4")
   _WRAP_METHOD(void set_use_markup(bool use_markup), adw_toast_set_use_markup, newin "1.4")
@@ -86,6 +94,6 @@ public:
 
   // Signals
   _WRAP_SIGNAL(void dismissed(), "dismissed", no_default_handler)
-  _WRAP_SIGNAL(void button_clicked(), "button-clicked", no_default_handler)
+  _WRAP_SIGNAL(void button_clicked(), "button-clicked", no_default_handler, newin "1.2")
 };
 } // namespace Adw

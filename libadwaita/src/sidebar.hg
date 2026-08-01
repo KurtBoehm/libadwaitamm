@@ -21,8 +21,14 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
+#include <gdkmm/enums.h>
 #include <giomm/listmodel.h>
-#include <gtkmm.h>
+#include <giomm/menumodel.h>
+#include <glibmm/refptr.h>
+#include <glibmm/value.h>
+#include <gtkmm/filter.h>
+#include <gtkmm/selectionmodel.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/sidebaritem.h>
 #include <libadwaitamm/sidebarsection.h>
 
@@ -57,8 +63,8 @@ public:
                newin "1.9")
 
   _WRAP_METHOD(Gtk::Widget* get_placeholder() const, adw_sidebar_get_placeholder, newin "1.9")
-  _WRAP_METHOD(void set_placeholder(Gtk::Widget* placeholder), adw_sidebar_set_placeholder,
-               newin "1.9")
+  _WRAP_METHOD(void set_placeholder(Gtk::Widget* placeholder = nullptr),
+               adw_sidebar_set_placeholder, newin "1.9")
 
   /** Gets a selection model of the items in @a self.
    *

@@ -22,14 +22,16 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/application_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <giomm/application.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/application.h>
 #include <libadwaitamm/stylemanager.h>
 
 namespace Adw {
 class Application : public Gtk::Application {
   _CLASS_GOBJECT(Application, AdwApplication, ADW_APPLICATION, Gtk::Application, GtkApplication)
 
-private:
   // Custom class initialization
   const Glib::Class& custom_class_init();
 

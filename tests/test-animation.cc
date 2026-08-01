@@ -8,6 +8,7 @@
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -27,7 +28,7 @@ static void test_adw_animation_general() {
   auto target = Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   auto target2 = Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
 
-  auto animation = Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+  auto animation = Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   last_value = 0;
   done_count = 0;
@@ -80,7 +81,7 @@ static void test_adw_animation_play_pause() {
   window.show();
 
   auto target = Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
-  auto animation = Adw::TimedAnimation::create(&widget, 0, 1, 1000, target);
+  auto animation = Adw::TimedAnimation::create(widget, 0, 1, 1000, target);
 
   last_value = -1;
   done_count = 0;
@@ -107,7 +108,7 @@ static void test_adw_animation_play_pause() {
 static void test_adw_animation_follow_enable_animations_setting() {
   Gtk::Button widget;
   auto target = Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
-  auto animation = Adw::TimedAnimation::create(&widget, 0, 1, 100, target);
+  auto animation = Adw::TimedAnimation::create(widget, 0, 1, 100, target);
 
   /* Default is true */
   g_assert_true(animation->get_follow_enable_animations_setting());

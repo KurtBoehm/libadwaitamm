@@ -13,7 +13,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -21,6 +21,7 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
+#include <glibmm/ustring.h>
 #include <gtkmm/widget.h>
 
 namespace Adw {
@@ -31,6 +32,7 @@ class LayoutSlot : public Gtk::Widget {
 
 public:
   // Creation
+  _CTOR_DEFAULT
   _WRAP_CTOR(LayoutSlot(const Glib::ustring& id), adw_layout_slot_new)
 
   // Methods

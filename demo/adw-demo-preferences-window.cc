@@ -39,11 +39,11 @@ void DemoPreferencesWindow::init_widget(Gtk::TemplateWidgetInit& i) {
 }
 
 void DemoPreferencesWindow::subpage1_activated() {
-  present_subpage(subpage1);
+  present_subpage(*subpage1);
 }
 
 void DemoPreferencesWindow::subpage2_activated() {
-  present_subpage(subpage2);
+  present_subpage(*subpage2);
 }
 
 void DemoPreferencesWindow::return_to_preferences() {
@@ -51,7 +51,6 @@ void DemoPreferencesWindow::return_to_preferences() {
 }
 
 void DemoPreferencesWindow::toast_show() {
-  Adw::Toast* toast = new Adw::Toast("Example Toast");
-  add_toast(toast);
+  add_toast(Adw::Toast::create("Example Toast"));
 }
 } // namespace Adw

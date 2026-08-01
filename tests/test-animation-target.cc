@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -28,10 +29,10 @@ static void test_adw_property_animation_target_construct() {
 }
 
 static void test_adw_property_animation_target_basic() {
-  auto widget = Glib::RefPtr<Gtk::Button>(new Gtk::Button());
+  auto widget = std::make_shared<Gtk::Button>();
 
   auto target = Adw::PropertyAnimationTarget::create(widget, "opacity");
-  auto animation = Adw::TimedAnimation::create(widget.get(), 1, 0, 0, target);
+  auto animation = Adw::TimedAnimation::create(*widget, 1, 0, 0, target);
 
   g_assert_true(widget->get_opacity() == 1);
 
@@ -40,23 +41,23 @@ static void test_adw_property_animation_target_basic() {
 }
 
 static void test_adw_none_animation_target_basic() {
-  auto widget = Glib::RefPtr<Gtk::Button>(new Gtk::Button());
+  Gtk::Button widget;
 
   auto target = Adw::NoneAnimationTarget::create();
   g_assert_true(target);
 
   // A "none" target should be a no-op: it can be attached and played
   // without affecting the object it's nominally associated with.
-  auto animation = Adw::TimedAnimation::create(widget.get(), 1, 0, 0, target);
+  auto animation = Adw::TimedAnimation::create(widget, 1, 0, 0, target);
 
-  g_assert_true(widget->get_opacity() == 1);
+  g_assert_true(widget.get_opacity() == 1);
 
   animation->play();
-  g_assert_true(widget->get_opacity() == 1);
+  g_assert_true(widget.get_opacity() == 1);
 }
 
 static void test_adw_callback_animation_target_basic() {
-  auto widget = Glib::RefPtr<Gtk::Button>(new Gtk::Button());
+  Gtk::Button widget;
 
   double received_value = -1;
   int call_count = 0;
@@ -67,7 +68,7 @@ static void test_adw_callback_animation_target_basic() {
   });
   g_assert_true(target);
 
-  auto animation = Adw::TimedAnimation::create(widget.get(), 1, 0, 0, target);
+  auto animation = Adw::TimedAnimation::create(widget, 1, 0, 0, target);
 
   animation->play();
 

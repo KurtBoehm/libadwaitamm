@@ -21,7 +21,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class ShortcutLabel : public Gtk::Widget {
@@ -31,6 +32,7 @@ class ShortcutLabel : public Gtk::Widget {
 
 public:
   // Creation
+  _CTOR_DEFAULT
   _WRAP_CTOR(ShortcutLabel(const Glib::ustring& accelerator), adw_shortcut_label_new)
 
   // Methods

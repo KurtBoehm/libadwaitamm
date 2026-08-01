@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,15 +22,18 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/orientable.h>
+#include <gtkmm/selectionmodel.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/foldthresholdpolicy.h>
 #include <libadwaitamm/squeezerpage.h>
 
 namespace Adw {
 class Squeezer : public Gtk::Widget, public Gtk::Orientable {
   _CLASS_GTKOBJECT(Squeezer, AdwSqueezer, ADW_SQUEEZER, Gtk::Widget, GtkWidget)
-  _STRUCT_NOT_HIDDEN
   _IMPLEMENTS_INTERFACE(Gtk::Orientable)
+  _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
 public:
@@ -42,13 +45,13 @@ public:
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(Glib::RefPtr<SqueezerPage> add(Gtk::Widget&), adw_squeezer_add, refreturn,
+  _WRAP_METHOD(Glib::RefPtr<SqueezerPage> add(Gtk::Widget& child), adw_squeezer_add, refreturn,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void remove(Gtk::Widget&), adw_squeezer_remove,
+  _WRAP_METHOD(void remove(Gtk::Widget& child), adw_squeezer_remove,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
 
-  _WRAP_METHOD(Glib::RefPtr<SqueezerPage> get(Gtk::Widget&) const, adw_squeezer_get_page, refreturn,
-               deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
+  _WRAP_METHOD(Glib::RefPtr<SqueezerPage> get_page(Gtk::Widget& child) const, adw_squeezer_get_page,
+               refreturn, deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(Gtk::Widget* get_visible_child() const, adw_squeezer_get_visible_child,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
@@ -87,7 +90,7 @@ public:
 
   _WRAP_METHOD(bool get_interpolate_size() const, adw_squeezer_get_interpolate_size,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void set_interpolate_size(bool homogeneous), adw_squeezer_set_interpolate_size,
+  _WRAP_METHOD(void set_interpolate_size(bool interpolate_size), adw_squeezer_set_interpolate_size,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(float get_xalign() const, adw_squeezer_get_xalign,
@@ -97,12 +100,11 @@ public:
 
   _WRAP_METHOD(float get_yalign() const, adw_squeezer_get_yalign,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void set_yalign(float xalign), adw_squeezer_set_yalign,
+  _WRAP_METHOD(void set_yalign(float yalign), adw_squeezer_set_yalign,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
 
-  /** @deprecated Adw::Squeezer is deprecated in libadwaita 1.4. */
-  Glib::RefPtr<Gtk::SelectionModel> get_pages() const;
-  _IGNORE(adw_squeezer_get_pages)
+  _WRAP_METHOD(Glib::RefPtr<Gtk::SelectionModel> get_pages() const, adw_squeezer_get_pages,
+               refreturn, deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
 
   // Properties
   _WRAP_PROPERTY("visible-child", Gtk::Widget*,

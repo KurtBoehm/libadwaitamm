@@ -12,13 +12,13 @@ static void test_adw_preferences_dialog_add_remove() {
   Adw::PreferencesDialog dialog;
   Adw::PreferencesPage page;
 
-  dialog.add(&page);
-  dialog.remove(&page);
+  dialog.add(page);
+  dialog.remove(page);
 }
 
 static void test_adw_preferences_dialog_add_toast() {
   Adw::PreferencesDialog dialog;
-  Adw::Toast* toast = new Adw::Toast("Test Notification");
+  auto toast = Adw::Toast::create("Test Notification");
   dialog.add_toast(toast);
 }
 

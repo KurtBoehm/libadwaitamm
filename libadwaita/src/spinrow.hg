@@ -21,18 +21,22 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/actionrow_p.h)
 
 #include <adwaita.h>
+#include <glibmm/refptr.h>
 #include <gtkmm/adjustment.h>
+#include <gtkmm/editable.h>
 #include <gtkmm/spinbutton.h>
 #include <libadwaitamm/actionrow.h>
 
 namespace Adw {
-class SpinRow : public Adw::ActionRow {
-  _CLASS_GTKOBJECT(SpinRow, AdwSpinRow, ADW_SPIN_ROW, Adw::ActionRow, AdwActionRow)
+class SpinRow : public ActionRow, public Gtk::Editable {
+  _CLASS_GTKOBJECT(SpinRow, AdwSpinRow, ADW_SPIN_ROW, ActionRow, AdwActionRow)
+  _IMPLEMENTS_INTERFACE(Gtk::Editable)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
 public:
   // Creation
+  _CTOR_DEFAULT
   _WRAP_CTOR(SpinRow(const Glib::RefPtr<Gtk::Adjustment>& adjustment, double climb_rate,
                      guint digits),
              adw_spin_row_new)
@@ -100,5 +104,10 @@ public:
   _WRAP_PROPERTY("update-policy", Gtk::SpinButton::UpdatePolicy, newin "1.4")
   _WRAP_PROPERTY("value", double, newin "1.4")
   _WRAP_PROPERTY("wrap", bool, newin "1.4")
+
+  // Signals
+  _WRAP_SIGNAL(int input(double& new_value), "input", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(bool output(), "output", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void wrapped(), "wrapped", no_default_handler, newin "1.4")
 };
 } // namespace Adw

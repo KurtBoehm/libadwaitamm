@@ -13,18 +13,18 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/settings.h>
 
 namespace Adw {
 // Enumerations
-_WRAP_ENUM(LengthUnit, AdwLengthUnit)
+_WRAP_ENUM(LengthUnit, AdwLengthUnit, newin "1.4")
 
 // Functions
 inline double length_unit_to_px(LengthUnit unit, double value, Gtk::Settings* settings) {

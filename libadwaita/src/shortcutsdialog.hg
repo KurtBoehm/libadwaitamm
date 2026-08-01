@@ -21,13 +21,13 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/dialog_p.h)
 
 #include <adwaita.h>
+#include <glibmm/refptr.h>
 #include <libadwaitamm/dialog.h>
 #include <libadwaitamm/shortcutssection.h>
 
 namespace Adw {
-class ShortcutsDialog : public Adw::Dialog {
-  _CLASS_GTKOBJECT(ShortcutsDialog, AdwShortcutsDialog, ADW_SHORTCUTS_DIALOG, Adw::Dialog,
-                   AdwDialog)
+class ShortcutsDialog : public Dialog {
+  _CLASS_GTKOBJECT(ShortcutsDialog, AdwShortcutsDialog, ADW_SHORTCUTS_DIALOG, Dialog, AdwDialog)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 

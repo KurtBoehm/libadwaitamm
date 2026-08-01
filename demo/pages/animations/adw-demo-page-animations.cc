@@ -65,10 +65,10 @@ void DemoPageAnimations::init_widget(Gtk::TemplateWidgetInit& i) {
   auto target = Adw::CallbackAnimationTarget::create(
     sigc::bind(sigc::ptr_fun(timed_animation_cb), Glib::unwrap(timed_animation_sample)));
 
-  timed_animation = Adw::TimedAnimation::create(timed_animation_sample, 0, 1, 100, target);
+  timed_animation = Adw::TimedAnimation::create(*timed_animation_sample, 0, 1, 100, target);
 
-  spring_animation = Adw::SpringAnimation::create(
-    timed_animation_sample, 0, 1, SpringParams::create(Damping{10}, 1, 100), target);
+  spring_animation = Adw::SpringAnimation::create(*timed_animation_sample, 0, 1,
+                                                  SpringParams::create(10, 1, 100), target);
 
   notify_spring_params_change();
 
@@ -154,7 +154,7 @@ void DemoPageAnimations::timed_animation_skip() {
 
 void DemoPageAnimations::notify_spring_params_change() {
   Glib::RefPtr<Adw::SpringParams> spring_params = Adw::SpringParams::create(
-    Damping{spring_animation_damping->get_value()}, spring_animation_mass->get_value(),
+    spring_animation_damping->get_value(), spring_animation_mass->get_value(),
     spring_animation_stiffness->get_value());
 
   spring_animation->set_spring_params(spring_params);

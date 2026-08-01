@@ -156,9 +156,15 @@ int main(int, char**) {
   std::cout << get_defs(ADW_TYPE_TOGGLE);
   std::cout << get_defs(ADW_TYPE_TOGGLE_GROUP);
 #endif
+#if ADW_CHECK_VERSION(1, 7, 0)
+  std::cout << get_defs(ADW_TYPE_TOGGLE_GROUP);
+#endif
   std::cout << get_defs(ADW_TYPE_TOOLBAR_VIEW);
   std::cout << get_defs(ADW_TYPE_VIEW_STACK);
   std::cout << get_defs(ADW_TYPE_VIEW_STACK_PAGE);
+#if ADW_CHECK_VERSION(1, 4, 0)
+  std::cout << get_defs(ADW_TYPE_VIEW_STACK_PAGES);
+#endif
   std::cout << get_defs(ADW_TYPE_VIEW_SWITCHER);
   std::cout << get_defs(ADW_TYPE_VIEW_SWITCHER_BAR);
 #if ADW_CHECK_VERSION(1, 9, 0)
@@ -167,4 +173,10 @@ int main(int, char**) {
   std::cout << get_defs(ADW_TYPE_VIEW_SWITCHER_TITLE);
   std::cout << get_defs(ADW_TYPE_WINDOW);
   std::cout << get_defs(ADW_TYPE_WINDOW_TITLE);
+#if ADW_CHECK_VERSION(1, 7, 0)
+  std::cout << get_defs(ADW_TYPE_WRAP_BOX);
+#endif
+#if ADW_CHECK_VERSION(1, 7, 0)
+  std::cout << get_defs(ADW_TYPE_WRAP_LAYOUT);
+#endif
 }

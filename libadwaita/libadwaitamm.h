@@ -122,13 +122,14 @@
 #include <libadwaitamm/togglegroup.h>
 #include <libadwaitamm/toolbarview.h>
 #include <libadwaitamm/viewstack.h>
-#include <libadwaitamm/viewstackpage.h>
 #include <libadwaitamm/viewswitcher.h>
 #include <libadwaitamm/viewswitcherbar.h>
 #include <libadwaitamm/viewswitchersidebar.h>
 #include <libadwaitamm/viewswitchertitle.h>
 #include <libadwaitamm/window.h>
 #include <libadwaitamm/windowtitle.h>
+#include <libadwaitamm/wrapbox.h>
+#include <libadwaitamm/wraplayout.h>
 // IWYU pragma: end_exports
 
 #endif /* !LIBADWAITAMM_H_INCLUDED */

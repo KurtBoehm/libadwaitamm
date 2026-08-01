@@ -4,9 +4,11 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <vector>
+
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
-#include <vector>
 
 int notified;
 
@@ -33,7 +35,7 @@ static void test_adw_navigation_view_add_remove() {
   int local_notified = 0, notified_tag = 0, pushed = 0, popped = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
   view.property_visible_page().signal_changed().connect([&local_notified]() { local_notified++; });
   view.property_visible_page_tag().signal_changed().connect([&notified_tag]() { notified_tag++; });
 
@@ -45,11 +47,11 @@ static void test_adw_navigation_view_add_remove() {
   g_assert_true(local_notified == 0);
   g_assert_true(notified_tag == 0);
 
-  view.add(&page_1);
-  view.add(&page_2);
+  view.add(page_1);
+  view.add(page_2);
 
   g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*Duplicate page tag*");
-  view.add(&page_3);
+  view.add(page_3);
   g_test_assert_expected_messages();
 
   g_assert_true(view.get_visible_page() == &page_1);
@@ -62,8 +64,8 @@ static void test_adw_navigation_view_add_remove() {
   g_assert_true(view.find_page("page-1") == &page_1);
   g_assert_true(view.find_page("page-2") == &page_2);
 
-  view.remove(&page_1);
-  view.remove(&page_2);
+  view.remove(page_1);
+  view.remove(page_2);
 
   g_assert_true(view.find_page("page-1") == &page_1);
   g_assert_true(view.find_page("page-2") == nullptr);
@@ -88,7 +90,7 @@ static void test_adw_navigation_view_push_pop() {
   int local_notified = 0, notified_tag = 0, pushed = 0, popped = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
   view.property_visible_page().signal_changed().connect([&local_notified]() { local_notified++; });
   view.property_visible_page_tag().signal_changed().connect([&notified_tag]() { notified_tag++; });
 
@@ -97,7 +99,7 @@ static void test_adw_navigation_view_push_pop() {
   g_assert_true(local_notified == 0);
 
   /* Will be autoremoved after pop */
-  view.push(&page_1);
+  view.push(page_1);
   g_assert_true(view.get_visible_page() == &page_1);
   g_assert_true(view.get_visible_page_tag() == "page-1");
   check_navigation_stack(view, {"page-1"});
@@ -106,13 +108,13 @@ static void test_adw_navigation_view_push_pop() {
   g_assert_true(notified_tag == 1);
 
   /* Explicitly added page - will persist after pop */
-  view.add(&page_2);
+  view.add(page_2);
   g_assert_true(view.get_visible_page() == &page_1);
   check_navigation_stack(view, {"page-1"});
   g_assert_true(pushed == 1);
   g_assert_true(local_notified == 1);
 
-  view.push(&page_2);
+  view.push(page_2);
   g_assert_true(view.get_visible_page() == &page_2);
   g_assert_true(view.get_visible_page_tag() == "page-2");
   check_navigation_stack(view, {"page-1", "page-2"});
@@ -121,32 +123,32 @@ static void test_adw_navigation_view_push_pop() {
   g_assert_true(notified_tag == 2);
 
   g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*already in navigation stack*");
-  view.push(&page_2);
+  view.push(page_2);
   g_test_assert_expected_messages();
   check_navigation_stack(view, {"page-1", "page-2"});
   g_assert_true(pushed == 2);
 
-  view.add(&page_3);
-  view.push(&page_3);
+  view.add(page_3);
+  view.push(page_3);
   g_assert_true(view.get_visible_page() == &page_3);
   g_assert_true(view.get_visible_page_tag() == "");
   check_navigation_stack(view, {"page-1", "page-2", ""});
   g_assert_true(pushed == 3);
 
   /* Removing while in navigation stack - no effect until it's popped */
-  view.remove(&page_3);
+  view.remove(page_3);
   g_assert_true(view.get_visible_page() == &page_3);
   check_navigation_stack(view, {"page-1", "page-2", ""});
   g_assert_true(pushed == 3);
 
-  view.push(&page_4);
+  view.push(page_4);
   g_assert_true(view.get_visible_page() == &page_4);
   check_navigation_stack(view, {"page-1", "page-2", "", ""});
   g_assert_true(pushed == 4);
   g_assert_true(popped == 0);
 
   g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*Duplicate page tag*");
-  view.push(&page_5);
+  view.push(page_5);
   g_test_assert_expected_messages();
   g_assert_true(view.get_visible_page() == &page_4);
   check_navigation_stack(view, {"page-1", "page-2", "", ""});
@@ -191,12 +193,12 @@ static void test_adw_navigation_view_push_pop_by_tag() {
   int pushed = 0, popped = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
 
-  view.add(&page_1);
-  view.add(&page_2);
-  view.add(&page_3);
-  view.add(&page_4);
+  view.add(page_1);
+  view.add(page_2);
+  view.add(page_3);
+  view.add(page_4);
 
   check_navigation_stack(view, {"page-1"});
   g_assert_true(pushed == 1);
@@ -258,32 +260,32 @@ static void test_adw_navigation_view_pop_to_page() {
   Adw::NavigationPage page_5(Gtk::make_managed<Gtk::Button>(), "Page 5", "page-5");
   int popped = 0;
 
-  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
 
-  view.add(&page_1);
-  view.add(&page_3);
-  view.push(&page_2);
-  view.push(&page_3);
-  view.push(&page_4);
+  view.add(page_1);
+  view.add(page_3);
+  view.push(page_2);
+  view.push(page_3);
+  view.push(page_4);
 
   g_assert_true(view.get_visible_page() == &page_4);
   check_navigation_stack(view, {"page-1", "page-2", "page-3", "page-4"});
 
   g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*not in the navigation stack*");
-  g_assert_false(view.pop_to_page(&page_5));
+  g_assert_false(view.pop_to_page(page_5));
   g_test_assert_expected_messages();
   g_assert_true(popped == 0);
 
-  g_assert_false(view.pop_to_page(&page_4));
+  g_assert_false(view.pop_to_page(page_4));
   g_assert_true(popped == 0);
 
-  g_assert_true(view.pop_to_page(&page_3));
+  g_assert_true(view.pop_to_page(page_3));
   g_assert_true(view.get_visible_page() == &page_3);
   check_navigation_stack(view, {"page-1", "page-2", "page-3"});
   g_assert_true(popped == 1);
   g_assert_true(view.find_page("page-4") == nullptr);
 
-  g_assert_true(view.pop_to_page(&page_1));
+  g_assert_true(view.pop_to_page(page_1));
   g_assert_true(view.get_visible_page() == &page_1);
   check_navigation_stack(view, {"page-1"});
   g_assert_true(popped == 3);
@@ -299,7 +301,7 @@ static void test_adw_navigation_view_replace() {
   int pushed = 0, popped = 0, replaced = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
   view.signal_replaced().connect([&replaced]() { replaced++; });
 
   check_navigation_stack(view, {});
@@ -328,8 +330,8 @@ static void test_adw_navigation_view_replace() {
   check_navigation_stack(view, {"page-1", "page-2"});
   g_assert_true(replaced == 4);
 
-  view.add(&page_2);
-  view.add(&page_3);
+  view.add(page_2);
+  view.add(page_3);
 
   view.replace_with_tags({"page-2", "page-3"});
   g_assert_true(view.find_page("page-1") == nullptr);
@@ -337,7 +339,7 @@ static void test_adw_navigation_view_replace() {
   g_assert_true(view.find_page("page-3") == &page_3);
   g_assert_true(replaced == 5);
 
-  view.remove(&page_3);
+  view.remove(page_3);
 
   view.replace_with_tags({});
   g_assert_true(view.find_page("page-2") == &page_2);
@@ -355,17 +357,17 @@ static void test_adw_navigation_view_previous_page() {
   Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
   Adw::NavigationPage page_4(Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
 
-  view.add(&page_1);
-  view.add(&page_2);
-  view.add(&page_4);
+  view.add(page_1);
+  view.add(page_2);
+  view.add(page_4);
 
-  view.push(&page_2);
-  view.push(&page_3);
+  view.push(page_2);
+  view.push(page_3);
 
-  g_assert_true(view.get_previous_page(&page_1) == nullptr);
-  g_assert_true(view.get_previous_page(&page_2) == &page_1);
-  g_assert_true(view.get_previous_page(&page_3) == &page_2);
-  g_assert_true(view.get_previous_page(&page_4) == nullptr);
+  g_assert_true(view.get_previous_page(page_1) == nullptr);
+  g_assert_true(view.get_previous_page(page_2) == &page_1);
+  g_assert_true(view.get_previous_page(page_3) == &page_2);
+  g_assert_true(view.get_previous_page(page_4) == nullptr);
 }
 
 static void test_adw_navigation_view_find_page() {
@@ -375,8 +377,8 @@ static void test_adw_navigation_view_find_page() {
   g_assert_true(view.find_page("page-1") == nullptr);
   g_assert_true(view.find_page("page-2") == nullptr);
 
-  view.add(&page_1);
-  view.add(&page_2);
+  view.add(page_1);
+  view.add(page_2);
   g_assert_true(view.find_page("page-1") == &page_1);
   g_assert_true(view.find_page("page-2") == &page_2);
 
@@ -392,8 +394,8 @@ static void test_adw_navigation_view_find_page() {
   g_assert_true(view.find_page("page-3") == &page_1);
 
   view.replace({});
-  view.remove(&page_1);
-  view.remove(&page_2);
+  view.remove(page_1);
+  view.remove(page_2);
   g_assert_true(view.find_page("page-1") == nullptr);
   g_assert_true(view.find_page("page-2") == nullptr);
   g_assert_true(view.find_page("page-3") == nullptr);
@@ -536,13 +538,13 @@ static void test_adw_navigation_page_signals() {
   g_assert_true(hiding == 0);
   g_assert_true(hidden == 0);
 
-  view.add(&page);
+  view.add(page);
   g_assert_true(showing == 1);
   g_assert_true(shown == 1);
   g_assert_true(hiding == 0);
   g_assert_true(hidden == 0);
 
-  view.push(&page_2);
+  view.push(page_2);
   g_assert_true(showing == 1);
   g_assert_true(shown == 1);
   g_assert_true(hiding == 1);
@@ -560,7 +562,7 @@ static void test_adw_navigation_page_signals() {
   g_assert_true(hiding == 2);
   g_assert_true(hidden == 2);
 
-  view.push(&page);
+  view.push(page);
   g_assert_true(showing == 3);
   g_assert_true(shown == 3);
   g_assert_true(hiding == 2);
@@ -578,7 +580,7 @@ static void test_adw_navigation_page_signals() {
   g_assert_true(hiding == 3);
   g_assert_true(hidden == 3);
 
-  view.pop_to_page(&page_2);
+  view.pop_to_page(page_2);
   g_assert_true(showing == 3);
   g_assert_true(shown == 3);
   g_assert_true(hiding == 3);

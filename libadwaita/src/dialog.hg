@@ -13,20 +13,24 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
-_PINCLUDE(gtkmm/private/window_p.h)
+_PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/shortcutmanager.h>
 #include <gtkmm/widget.h>
 #include <libadwaitamm/breakpoint.h>
 
 namespace Adw {
-class Dialog : public Gtk::Widget {
+class Dialog : public Gtk::Widget, public Gtk::ShortcutManager {
   _CLASS_GTKOBJECT(Dialog, AdwDialog, ADW_DIALOG, Gtk::Widget, GtkWidget)
+  _IMPLEMENTS_INTERFACE(Gtk::ShortcutManager)
   _UNMANAGEABLE
 
 public:
@@ -34,11 +38,11 @@ public:
   _WRAP_ENUM(PresentationMode, AdwDialogPresentationMode, newin "1.5")
 
   // Creation
-  _WRAP_CTOR(Dialog(), adw_dialog_new)
+  _CTOR_DEFAULT
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_dialog_get_child, newin "1.5")
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_dialog_set_child, newin "1.5")
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_dialog_set_child, newin "1.5")
 
   _WRAP_METHOD(Glib::ustring get_title() const, adw_dialog_get_title, newin "1.5")
   _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_dialog_set_title, newin "1.5")
@@ -64,21 +68,21 @@ public:
                adw_dialog_set_presentation_mode, newin "1.5")
 
   _WRAP_METHOD(Gtk::Widget* get_focus() const, adw_dialog_get_focus, newin "1.5")
-  _WRAP_METHOD(void set_focus(Gtk::Widget* focus), adw_dialog_set_focus, newin "1.5")
+  _WRAP_METHOD(void set_focus(Gtk::Widget* focus = nullptr), adw_dialog_set_focus, newin "1.5")
 
   _WRAP_METHOD(Gtk::Widget* get_default_widget() const, adw_dialog_get_default_widget, newin "1.5")
-  _WRAP_METHOD(void set_default_widget(Gtk::Widget* default_widget), adw_dialog_set_default_widget,
-               newin "1.5")
+  _WRAP_METHOD(void set_default_widget(Gtk::Widget* default_widget = nullptr),
+               adw_dialog_set_default_widget, newin "1.5")
 
   _WRAP_METHOD(bool close(), adw_dialog_close, newin "1.5")
   _WRAP_METHOD(void force_close(), adw_dialog_force_close, newin "1.5")
 
-  _WRAP_METHOD(void add_breakpoint(const Glib::RefPtr<Adw::Breakpoint>& breakpoint),
+  _WRAP_METHOD(void add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint),
                adw_dialog_add_breakpoint, newin "1.5")
-  _WRAP_METHOD(Glib::RefPtr<Adw::Breakpoint> get_current_breakpoint() const,
-               adw_dialog_get_current_breakpoint, newin "1.5")
+  _WRAP_METHOD(Glib::RefPtr<Breakpoint> get_current_breakpoint() const,
+               adw_dialog_get_current_breakpoint, refreturn, newin "1.5")
 
-  _WRAP_METHOD(void present(Gtk::Widget* parent), adw_dialog_present, newin "1.5")
+  _WRAP_METHOD(void present(Gtk::Widget* parent = nullptr), adw_dialog_present, newin "1.5")
 
   // Properties
   _WRAP_PROPERTY("child", Gtk::Widget*, newin "1.5")
@@ -90,11 +94,11 @@ public:
   _WRAP_PROPERTY("presentation-mode", Dialog::PresentationMode, newin "1.5")
   _WRAP_PROPERTY("focus-widget", Gtk::Widget*, newin "1.5")
   _WRAP_PROPERTY("default-widget", Gtk::Widget*, newin "1.5")
-  _WRAP_PROPERTY("current-breakpoint", Glib::RefPtr<Adw::Breakpoint>, newin "1.5")
+  _WRAP_PROPERTY("current-breakpoint", Glib::RefPtr<Breakpoint>, newin "1.5")
 
   // Signals
-  _WRAP_SIGNAL(void close_attempt(), "close-attempt", newin "1.5")
-  _WRAP_SIGNAL(void closed(), "closed", newin "1.5")
+  _WRAP_SIGNAL(void close_attempt(), "close-attempt", no_default_handler, newin "1.5")
+  _WRAP_SIGNAL(void closed(), "closed", no_default_handler, newin "1.5")
 
   // Virtual functions
   _WRAP_VFUNC(void close_attempt(), close_attempt)

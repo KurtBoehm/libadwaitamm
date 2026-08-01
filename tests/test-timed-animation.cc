@@ -6,6 +6,7 @@
  * Author: Alexander Mikhaylenko <alexander.mikhaylenko@puri.sm>
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -22,7 +23,7 @@ static void test_adw_animation_value_from() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   notified = 0;
   animation->property_value_from().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -46,7 +47,7 @@ static void test_adw_animation_value_to() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   animation->skip();
 
@@ -72,7 +73,7 @@ static void test_adw_animation_duration() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   notified = 0;
   animation->property_duration().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -96,7 +97,7 @@ static void test_adw_animation_easing() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   notified = 0;
   animation->property_easing().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -120,7 +121,7 @@ static void test_adw_animation_repeat_count() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   notified = 0;
   animation->property_repeat_count().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -144,7 +145,7 @@ static void test_adw_animation_reverse() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   notified = 0;
   animation->property_reverse().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -168,7 +169,7 @@ static void test_adw_animation_alternate() {
   Glib::RefPtr<Adw::AnimationTarget> target =
     Adw::CallbackAnimationTarget::create(sigc::ptr_fun(value_cb));
   Glib::RefPtr<Adw::TimedAnimation> animation =
-    Adw::TimedAnimation::create(&widget, 10, 20, 100, target);
+    Adw::TimedAnimation::create(widget, 10, 20, 100, target);
 
   notified = 0;
   animation->property_alternate().signal_changed().connect(sigc::ptr_fun(notify_cb));

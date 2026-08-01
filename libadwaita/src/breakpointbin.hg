@@ -21,12 +21,14 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/breakpoint.h>
 
 namespace Adw {
 class BreakpointBin : public Gtk::Widget {
   _CLASS_GTKOBJECT(BreakpointBin, AdwBreakpointBin, ADW_BREAKPOINT_BIN, Gtk::Widget, GtkWidget)
+  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
@@ -34,17 +36,19 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_breakpoint_bin_get_child, newin "1.4")
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_breakpoint_bin_set_child, newin "1.4")
-
-  _WRAP_METHOD(void add_breakpoint(Adw::Breakpoint* breakpoint), adw_breakpoint_bin_add_breakpoint,
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_breakpoint_bin_set_child,
                newin "1.4")
-  _WRAP_METHOD(void remove_breakpoint(Adw::Breakpoint* breakpoint),
+
+  _WRAP_METHOD(void add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint),
+               adw_breakpoint_bin_add_breakpoint, newin "1.4")
+  _WRAP_METHOD(void remove_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint),
                adw_breakpoint_bin_remove_breakpoint, newin "1.5")
-  _WRAP_METHOD(Glib::RefPtr<Adw::Breakpoint> get_current_breakpoint() const,
-               adw_breakpoint_bin_get_current_breakpoint, newin "1.4")
+
+  _WRAP_METHOD(Glib::RefPtr<Breakpoint> get_current_breakpoint() const,
+               adw_breakpoint_bin_get_current_breakpoint, refreturn, newin "1.4")
 
   // Properties
   _WRAP_PROPERTY("child", Gtk::Widget*, newin "1.4")
-  _WRAP_PROPERTY("current-breakpoint", Adw::Breakpoint*, newin "1.4")
+  _WRAP_PROPERTY("current-breakpoint", Glib::RefPtr<Breakpoint>, newin "1.4")
 };
 } // namespace Adw

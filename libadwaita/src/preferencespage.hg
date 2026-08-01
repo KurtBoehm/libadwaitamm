@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,7 +22,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/banner.h>
 #include <libadwaitamm/preferencesgroup.h>
 
@@ -37,10 +38,10 @@ public:
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(void add(PreferencesGroup* group), adw_preferences_page_add)
-  _WRAP_METHOD(void remove(PreferencesGroup* group), adw_preferences_page_remove)
+  _WRAP_METHOD(void add(PreferencesGroup& group), adw_preferences_page_add)
+  _WRAP_METHOD(void remove(PreferencesGroup& group), adw_preferences_page_remove)
 
-  _WRAP_METHOD(void insert(PreferencesGroup* group, int index), adw_preferences_page_insert,
+  _WRAP_METHOD(void insert(PreferencesGroup& group, int index), adw_preferences_page_insert,
                newin "1.8")
 
   _WRAP_METHOD(PreferencesGroup* get_group(guint index) const, adw_preferences_page_get_group,
@@ -70,7 +71,8 @@ public:
                adw_preferences_page_set_description_centered, newin "1.6")
 
   _WRAP_METHOD(Banner* get_banner() const, adw_preferences_page_get_banner, newin "1.7")
-  _WRAP_METHOD(void set_banner(Banner* banner), adw_preferences_page_set_banner, newin "1.7")
+  _WRAP_METHOD(void set_banner(Banner* banner = nullptr), adw_preferences_page_set_banner,
+               newin "1.7")
 
   _WRAP_METHOD(void scroll_to_top(), adw_preferences_page_scroll_to_top, newin "1.3")
 

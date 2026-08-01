@@ -11,8 +11,8 @@ static void test_adw_preferences_page_add_remove() {
   Adw::PreferencesPage page;
   Adw::PreferencesGroup group;
 
-  page.add(&group);
-  page.remove(&group);
+  page.add(group);
+  page.remove(group);
 }
 
 static void test_adw_preferences_page_title() {

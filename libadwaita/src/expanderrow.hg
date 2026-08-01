@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,12 +22,13 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/preferencesrow_p.h)
 
 #include <adwaita.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/preferencesrow.h>
 
 namespace Adw {
-class ExpanderRow : public Adw::PreferencesRow {
-  _CLASS_GTKOBJECT(ExpanderRow, AdwExpanderRow, ADW_EXPANDER_ROW, Adw::PreferencesRow,
-                   AdwPreferencesRow)
+class ExpanderRow : public PreferencesRow {
+  _CLASS_GTKOBJECT(ExpanderRow, AdwExpanderRow, ADW_EXPANDER_ROW, PreferencesRow, AdwPreferencesRow)
   _STRUCT_NOT_HIDDEN
 
 public:

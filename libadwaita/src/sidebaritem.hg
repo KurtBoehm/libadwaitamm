@@ -21,8 +21,11 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <gdkmm/paintable.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 // SidebarSection is forward-declared here (rather than fully included) to
@@ -32,7 +35,6 @@ class SidebarSection;
 
 class SidebarItem : public Glib::Object {
   _CLASS_GOBJECT(SidebarItem, AdwSidebarItem, ADW_SIDEBAR_ITEM, Glib::Object, GObject)
-  _STRUCT_NOT_HIDDEN
 
 protected:
   // Creation
@@ -72,7 +74,8 @@ public:
   _WRAP_METHOD(void set_prefix(Gtk::Widget* prefix), adw_sidebar_item_set_prefix, newin "1.9")
 
   _WRAP_METHOD(Gtk::Widget* get_suffix() const, adw_sidebar_item_get_suffix, newin "1.9")
-  _WRAP_METHOD(void set_suffix(Gtk::Widget* suffix), adw_sidebar_item_set_suffix, newin "1.9")
+  _WRAP_METHOD(void set_suffix(Gtk::Widget* suffix = nullptr), adw_sidebar_item_set_suffix,
+               newin "1.9")
 
   _WRAP_METHOD(bool get_visible() const, adw_sidebar_item_get_visible, newin "1.9")
   _WRAP_METHOD(void set_visible(bool visible), adw_sidebar_item_set_visible, newin "1.9")
@@ -85,12 +88,8 @@ public:
   _WRAP_METHOD(void set_drag_motion_activate(bool drag_motion_activate),
                adw_sidebar_item_set_drag_motion_activate, newin "1.9")
 
-  /** Gets the section @a self is in.
-   *
-   * @newin{1,9}
-   */
-  Glib::RefPtr<SidebarSection> get_section() const;
-  _IGNORE(adw_sidebar_item_get_section)
+  _WRAP_METHOD(Glib::RefPtr<SidebarSection> get_section() const, adw_sidebar_item_get_section,
+               refreturn, newin "1.9")
 
   _WRAP_METHOD(guint get_index() const, adw_sidebar_item_get_index, newin "1.9")
   _WRAP_METHOD(guint get_section_index() const, adw_sidebar_item_get_section_index, newin "1.9")

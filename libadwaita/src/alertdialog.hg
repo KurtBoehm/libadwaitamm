@@ -23,14 +23,17 @@ _PINCLUDE(libadwaitamm/private/dialog_p.h)
 #include <adwaita.h>
 #include <giomm/asyncresult.h>
 #include <giomm/cancellable.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/dialog.h>
 
 namespace Adw {
 // Enumerations
-_WRAP_ENUM(ResponseAppearance, AdwResponseAppearance, newin "1.5")
+_WRAP_ENUM(ResponseAppearance, AdwResponseAppearance, newin "1.2")
 
-class AlertDialog : public Adw::Dialog {
-  _CLASS_GTKOBJECT(AlertDialog, AdwAlertDialog, ADW_ALERT_DIALOG, Adw::Dialog, AdwDialog)
+class AlertDialog : public Dialog {
+  _CLASS_GTKOBJECT(AlertDialog, AdwAlertDialog, ADW_ALERT_DIALOG, Dialog, AdwDialog)
   _STRUCT_NOT_HIDDEN
 
 public:
@@ -60,7 +63,7 @@ public:
   _IGNORE(adw_alert_dialog_format_body, adw_alert_dialog_format_body_markup)
 
   _WRAP_METHOD(Gtk::Widget* get_extra_child() const, adw_alert_dialog_get_extra_child, newin "1.5")
-  _WRAP_METHOD(void set_extra_child(Gtk::Widget* child), adw_alert_dialog_set_extra_child,
+  _WRAP_METHOD(void set_extra_child(Gtk::Widget* child = nullptr), adw_alert_dialog_set_extra_child,
                newin "1.5")
 
   _WRAP_METHOD(bool get_prefer_wide_layout() const, adw_alert_dialog_get_prefer_wide_layout,
@@ -129,7 +132,8 @@ public:
   _WRAP_PROPERTY("close-response", Glib::ustring, newin "1.5")
 
   // Signals
-  _WRAP_SIGNAL(void response(const Glib::ustring& response), "response", newin "1.5")
+  _WRAP_SIGNAL(void response(const Glib::ustring& response), "response", no_default_handler,
+               newin "1.5")
 
   // Virtual functions
   _WRAP_VFUNC(void response(const Glib::ustring& response), response)

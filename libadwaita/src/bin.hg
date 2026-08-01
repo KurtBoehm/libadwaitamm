@@ -22,7 +22,7 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class Bin : public Gtk::Widget {
@@ -34,7 +34,7 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_bin_get_child)
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_bin_set_child)
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_bin_set_child)
 
   // Properties
   _WRAP_PROPERTY("child", Gtk::Widget*)

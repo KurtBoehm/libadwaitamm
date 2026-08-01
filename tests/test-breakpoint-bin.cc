@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -41,13 +42,13 @@ static void test_adw_breakpoint_bin_add_remove_breakpoint() {
   auto condition = Adw::BreakpointCondition::parse("max-width: 400px");
   auto breakpoint = Adw::Breakpoint::create(condition);
 
-  bin.add_breakpoint(breakpoint.get());
+  bin.add_breakpoint(breakpoint);
 
   // Without a real size allocation matching the condition, no breakpoint
   // becomes current.
   g_assert_true(bin.get_current_breakpoint() == nullptr);
 
-  bin.remove_breakpoint(breakpoint.get());
+  bin.remove_breakpoint(breakpoint);
   g_assert_true(bin.get_current_breakpoint() == nullptr);
 }
 

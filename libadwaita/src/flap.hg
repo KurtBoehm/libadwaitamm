@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,17 +22,20 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/enums.h>
+#include <gtkmm/orientable.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/foldthresholdpolicy.h>
 #include <libadwaitamm/springparams.h>
 #include <libadwaitamm/swipeable.h>
 
 namespace Adw {
-class Flap : public Gtk::Widget, public Gtk::Orientable, public Adw::Swipeable {
+class Flap : public Gtk::Widget, public Swipeable, public Gtk::Orientable {
   _CLASS_GTKOBJECT(Flap, AdwFlap, ADW_FLAP, Gtk::Widget, GtkWidget)
-  _STRUCT_NOT_HIDDEN
+  _IMPLEMENTS_INTERFACE(Swipeable)
   _IMPLEMENTS_INTERFACE(Gtk::Orientable)
-  _IMPLEMENTS_INTERFACE(Adw::Swipeable)
+  _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
 public:
@@ -47,17 +50,17 @@ public:
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_content() const, adw_flap_get_content,
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void set_content(Gtk::Widget* content), adw_flap_set_content,
+  _WRAP_METHOD(void set_content(Gtk::Widget* content = nullptr), adw_flap_set_content,
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(Gtk::Widget* get_flap() const, adw_flap_get_flap,
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void set_flap(Gtk::Widget* flap), adw_flap_set_flap,
+  _WRAP_METHOD(void set_flap(Gtk::Widget* flap = nullptr), adw_flap_set_flap,
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(Gtk::Widget* get_separator() const, adw_flap_get_separator,
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void set_separator(Gtk::Widget* separator), adw_flap_set_separator,
+  _WRAP_METHOD(void set_separator(Gtk::Widget* separator = nullptr), adw_flap_set_separator,
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(Gtk::PackType get_flap_position() const, adw_flap_get_flap_position,
@@ -71,7 +74,7 @@ public:
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(Glib::RefPtr<SpringParams> get_reveal_params() const, adw_flap_get_reveal_params,
-               refreturn deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+               refreturn, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
   _WRAP_METHOD(void set_reveal_params(const Glib::RefPtr<SpringParams>& params),
                adw_flap_set_reveal_params, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 
@@ -125,21 +128,26 @@ public:
                deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 
   // Properties
-  _WRAP_PROPERTY("content", Gtk::Widget*)
-  _WRAP_PROPERTY("flap", Gtk::Widget*)
-  _WRAP_PROPERTY("separator", Gtk::Widget*)
-  _WRAP_PROPERTY("flap-position", Gtk::PackType)
-  _WRAP_PROPERTY("reveal-flap", bool)
-  _WRAP_PROPERTY("reveal-params", Glib::RefPtr<SpringParams>)
-  _WRAP_PROPERTY("reveal-progress", double)
-  _WRAP_PROPERTY("fold-policy", Flap::FoldPolicy)
-  _WRAP_PROPERTY("fold-threshold-policy", FoldThresholdPolicy)
-  _WRAP_PROPERTY("fold-duration", guint)
-  _WRAP_PROPERTY("folded", bool)
-  _WRAP_PROPERTY("locked", bool)
-  _WRAP_PROPERTY("transition-type", Flap::TransitionType)
-  _WRAP_PROPERTY("modal", bool)
-  _WRAP_PROPERTY("swipe-to-open", bool)
-  _WRAP_PROPERTY("swipe-to-close", bool)
+  _WRAP_PROPERTY("content", Gtk::Widget*, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("flap", Gtk::Widget*, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("separator", Gtk::Widget*, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("flap-position", Gtk::PackType,
+                 deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("reveal-flap", bool, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("reveal-params", Glib::RefPtr<SpringParams>,
+                 deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("reveal-progress", double, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("fold-policy", Flap::FoldPolicy,
+                 deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("fold-threshold-policy", FoldThresholdPolicy,
+                 deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("fold-duration", guint, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("folded", bool, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("locked", bool, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("transition-type", Flap::TransitionType,
+                 deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("modal", bool, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("swipe-to-open", bool, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("swipe-to-close", bool, deprecated "Adw::Flap is deprecated in libadwaita 1.4.")
 };
 } // namespace Adw

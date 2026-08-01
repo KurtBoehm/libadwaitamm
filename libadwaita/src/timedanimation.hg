@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,8 +22,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/animation_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/animation.h>
 #include <libadwaitamm/animationtarget.h>
 #include <libadwaitamm/easing.h>
@@ -34,22 +34,23 @@ class TimedAnimation : public Animation {
   _DO_NOT_DERIVE_GTYPE
 
 protected:
+  // Creation
   _CTOR_DEFAULT
-  _WRAP_CTOR(TimedAnimation(Gtk::Widget* widget, double value_from, double value_to, guint duration,
+  _WRAP_CTOR(TimedAnimation(Gtk::Widget& widget, double value_from, double value_to, guint duration,
                             const Glib::RefPtr<AnimationTarget>& target),
              adw_timed_animation_new)
 
 public:
   // Creation
-  _WRAP_CREATE(Gtk::Widget* widget, double value_from, double value_to, guint duration,
+  _WRAP_CREATE(Gtk::Widget& widget, double value_from, double value_to, guint duration,
                const Glib::RefPtr<AnimationTarget>& target)
 
   // Methods
   _WRAP_METHOD(double get_value_from() const, adw_timed_animation_get_value_from)
-  _WRAP_METHOD(void set_value_from(double from) const, adw_timed_animation_set_value_from)
+  _WRAP_METHOD(void set_value_from(double value), adw_timed_animation_set_value_from)
 
   _WRAP_METHOD(double get_value_to() const, adw_timed_animation_get_value_to)
-  _WRAP_METHOD(void set_value_to(double to) const, adw_timed_animation_set_value_to)
+  _WRAP_METHOD(void set_value_to(double value), adw_timed_animation_set_value_to)
 
   _WRAP_METHOD(guint get_duration() const, adw_timed_animation_get_duration)
   _WRAP_METHOD(void set_duration(guint duration), adw_timed_animation_set_duration)

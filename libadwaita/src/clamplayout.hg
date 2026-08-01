@@ -22,8 +22,9 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/layoutmanager_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
-#include <libadwaitamm/clamp.h>
+#include <gtkmm/layoutmanager.h>
+#include <gtkmm/orientable.h>
+#include <libadwaitamm/lengthunit.h>
 
 namespace Adw {
 class ClampLayout : public Gtk::LayoutManager, public Gtk::Orientable {

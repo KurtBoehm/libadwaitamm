@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -13,8 +14,8 @@ static void notify_cb() {
   ++notified;
 }
 
-static Glib::RefPtr<Adw::Layout> make_layout(Gtk::Widget* content) {
-  return Glib::make_refptr_for_instance<Adw::Layout>(new Adw::Layout(content));
+static Glib::RefPtr<Adw::Layout> make_layout(Gtk::Widget& content) {
+  return Adw::Layout::create(content);
 }
 
 // AdwMultiLayoutView::add_layout() takes ownership of the layout it is
@@ -22,13 +23,13 @@ static Glib::RefPtr<Adw::Layout> make_layout(Gtk::Widget* content) {
 // do, to keep comparing against it) need to give it an extra one first.
 static void add_layout(Adw::MultiLayoutView& view, const Glib::RefPtr<Adw::Layout>& layout) {
   layout->reference();
-  view.add_layout(layout.get());
+  view.add_layout(layout);
 }
 
 static void test_adw_multi_layout_view_add_remove() {
   Adw::MultiLayoutView view;
-  Gtk::Widget* content1 = Gtk::make_managed<Adw::Bin>();
-  Gtk::Widget* content2 = Gtk::make_managed<Adw::Bin>();
+  Adw::Bin content1;
+  Adw::Bin content2;
   Glib::RefPtr<Adw::Layout> layout1 = make_layout(content1);
   Glib::RefPtr<Adw::Layout> layout2 = make_layout(content2);
 
@@ -40,14 +41,14 @@ static void test_adw_multi_layout_view_add_remove() {
   add_layout(view, layout2);
   g_assert_true(view.get_layout() == layout1);
 
-  view.remove_layout(layout1.get());
+  view.remove_layout(layout1);
   g_assert_true(view.get_layout() == layout2);
 }
 
 static void test_adw_multi_layout_view_layout() {
   Adw::MultiLayoutView view;
-  Gtk::Widget* content1 = Gtk::make_managed<Adw::Bin>();
-  Gtk::Widget* content2 = Gtk::make_managed<Adw::Bin>();
+  Adw::Bin content1;
+  Adw::Bin content2;
   Glib::RefPtr<Adw::Layout> layout1 = make_layout(content1);
   Glib::RefPtr<Adw::Layout> layout2 = make_layout(content2);
 
@@ -64,7 +65,7 @@ static void test_adw_multi_layout_view_layout() {
   add_layout(view, layout2);
   g_assert_true(notified == 1);
 
-  view.set_layout(layout2.get());
+  view.set_layout(layout2);
   g_assert_true(view.get_layout() == layout2);
   g_assert_true(notified == 2);
 
@@ -75,8 +76,8 @@ static void test_adw_multi_layout_view_layout() {
 
 static void test_adw_multi_layout_view_layout_name() {
   Adw::MultiLayoutView view;
-  Gtk::Widget* content1 = Gtk::make_managed<Adw::Bin>();
-  Gtk::Widget* content2 = Gtk::make_managed<Adw::Bin>();
+  Adw::Bin content1;
+  Adw::Bin content2;
   Glib::RefPtr<Adw::Layout> layout1 = make_layout(content1);
   Glib::RefPtr<Adw::Layout> layout2 = make_layout(content2);
 
@@ -128,39 +129,39 @@ static void test_adw_multi_layout_view_children() {
   Gtk::Widget* slot12 = Gtk::make_managed<Adw::LayoutSlot>("slot1");
   Gtk::Widget* slot21 = Gtk::make_managed<Adw::LayoutSlot>("slot2");
   Gtk::Widget* slot22 = Gtk::make_managed<Adw::LayoutSlot>("slot2");
-  Gtk::Box* content1 = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL);
-  Gtk::Box* content2 = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL);
-  Gtk::Widget* child1 = Gtk::make_managed<Adw::Bin>();
-  Gtk::Widget* child2 = Gtk::make_managed<Adw::Bin>();
+  Gtk::Box content1(Gtk::Orientation::HORIZONTAL);
+  Gtk::Box content2(Gtk::Orientation::VERTICAL);
+  Adw::Bin child1;
+  Adw::Bin child2;
 
-  content1->append(*slot11);
-  content1->append(*slot21);
-  content2->append(*slot12);
-  content2->append(*slot22);
+  content1.append(*slot11);
+  content1.append(*slot21);
+  content2.append(*slot12);
+  content2.append(*slot22);
 
   Glib::RefPtr<Adw::Layout> layout1 = make_layout(content1);
   Glib::RefPtr<Adw::Layout> layout2 = make_layout(content2);
 
-  window.set_content(*view);
+  window.set_content(view);
   view->set_child("slot1", child1);
 
-  g_assert_true(view->get_child("slot1") == child1);
-  g_assert_null(child1->get_parent());
+  g_assert_true(view->get_child("slot1") == &child1);
+  g_assert_null(child1.get_parent());
   g_assert_null(view->get_child("slot2"));
 
   add_layout(*view, layout1);
   add_layout(*view, layout2);
-  g_assert_true(child1->get_parent() == slot11);
+  g_assert_true(child1.get_parent() == slot11);
 
   view->set_child("slot2", child2);
-  g_assert_true(child2->get_parent() == slot21);
+  g_assert_true(child2.get_parent() == slot21);
 
-  view->set_layout(layout2.get());
-  g_assert_true(child1->get_parent() == slot12);
-  g_assert_true(child2->get_parent() == slot22);
+  view->set_layout(layout2);
+  g_assert_true(child1.get_parent() == slot12);
+  g_assert_true(child2.get_parent() == slot22);
 
-  g_assert_true(view->get_child("slot1") == child1);
-  g_assert_true(view->get_child("slot2") == child2);
+  g_assert_true(view->get_child("slot1") == &child1);
+  g_assert_true(view->get_child("slot2") == &child2);
 }
 
 int main(int argc, char* argv[]) {

@@ -21,13 +21,16 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/enums.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/lengthunit.h>
+#include <libadwaitamm/swipeable.h>
 
 namespace Adw {
-class OverlaySplitView : public Gtk::Widget {
+class OverlaySplitView : public Gtk::Widget, public Swipeable {
   _CLASS_GTKOBJECT(OverlaySplitView, AdwOverlaySplitView, ADW_OVERLAY_SPLIT_VIEW, Gtk::Widget,
                    GtkWidget)
+  _IMPLEMENTS_INTERFACE(Swipeable)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
@@ -37,11 +40,11 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_sidebar() const, adw_overlay_split_view_get_sidebar, newin "1.4")
-  _WRAP_METHOD(void set_sidebar(Gtk::Widget* sidebar), adw_overlay_split_view_set_sidebar,
+  _WRAP_METHOD(void set_sidebar(Gtk::Widget* sidebar = nullptr), adw_overlay_split_view_set_sidebar,
                newin "1.4")
 
   _WRAP_METHOD(Gtk::Widget* get_content() const, adw_overlay_split_view_get_content, newin "1.4")
-  _WRAP_METHOD(void set_content(Gtk::Widget* content), adw_overlay_split_view_set_content,
+  _WRAP_METHOD(void set_content(Gtk::Widget* content = nullptr), adw_overlay_split_view_set_content,
                newin "1.4")
 
   _WRAP_METHOD(bool get_collapsed() const, adw_overlay_split_view_get_collapsed, newin "1.4")

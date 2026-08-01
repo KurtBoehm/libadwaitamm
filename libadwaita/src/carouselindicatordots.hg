@@ -22,7 +22,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/orientable.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/carousel.h>
 
 namespace Adw {
@@ -38,10 +39,11 @@ public:
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(Adw::Carousel* get_carousel() const, adw_carousel_indicator_dots_get_carousel)
-  _WRAP_METHOD(void set_carousel(Adw::Carousel* carousel), adw_carousel_indicator_dots_set_carousel)
+  _WRAP_METHOD(Carousel* get_carousel() const, adw_carousel_indicator_dots_get_carousel)
+  _WRAP_METHOD(void set_carousel(Carousel* carousel = nullptr),
+               adw_carousel_indicator_dots_set_carousel)
 
   // Properties
-  _WRAP_PROPERTY("carousel", Adw::Carousel*)
+  _WRAP_PROPERTY("carousel", Carousel*)
 };
 } // namespace Adw

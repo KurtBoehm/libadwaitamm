@@ -21,9 +21,10 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/enums.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/lengthunit.h>
-#include <libadwaitamm/navigationview.h>
+#include <libadwaitamm/navigationpage.h>
 
 namespace Adw {
 class NavigationSplitView : public Gtk::Widget {
@@ -39,13 +40,13 @@ public:
   // Methods
   _WRAP_METHOD(NavigationPage* get_sidebar() const, adw_navigation_split_view_get_sidebar,
                newin "1.4")
-  _WRAP_METHOD(void set_sidebar(NavigationPage* sidebar), adw_navigation_split_view_set_sidebar,
-               newin "1.4")
+  _WRAP_METHOD(void set_sidebar(NavigationPage* sidebar = nullptr),
+               adw_navigation_split_view_set_sidebar, newin "1.4")
 
   _WRAP_METHOD(NavigationPage* get_content() const, adw_navigation_split_view_get_content,
                newin "1.4")
-  _WRAP_METHOD(void set_content(NavigationPage* content), adw_navigation_split_view_set_content,
-               newin "1.4")
+  _WRAP_METHOD(void set_content(NavigationPage* content = nullptr),
+               adw_navigation_split_view_set_content, newin "1.4")
 
   _WRAP_METHOD(Gtk::PackType get_sidebar_position() const,
                adw_navigation_split_view_get_sidebar_position, newin "1.7")

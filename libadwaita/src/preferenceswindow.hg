@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,31 +22,33 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/window_p.h)
 
 #include <adwaita.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/navigationpage.h>
 #include <libadwaitamm/preferencespage.h>
 #include <libadwaitamm/toast.h>
 #include <libadwaitamm/window.h>
 
 namespace Adw {
-class PreferencesWindow : public Adw::Window {
-  _CLASS_GTKOBJECT(PreferencesWindow, AdwPreferencesWindow, ADW_PREFERENCES_WINDOW, Adw::Window,
+class PreferencesWindow : public Window {
+  _CLASS_GTKOBJECT(PreferencesWindow, AdwPreferencesWindow, ADW_PREFERENCES_WINDOW, Window,
                    AdwWindow)
   _UNMANAGEABLE
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(void add(PreferencesPage* page), adw_preferences_window_add,
+  _WRAP_METHOD(void add(PreferencesPage& page), adw_preferences_window_add,
                deprecated "Use Adw::PreferencesDialog instead.")
-  _WRAP_METHOD(void remove(PreferencesPage* page), adw_preferences_window_remove,
+  _WRAP_METHOD(void remove(PreferencesPage& page), adw_preferences_window_remove,
                deprecated "Use Adw::PreferencesDialog instead.")
 
   _WRAP_METHOD(PreferencesPage* get_visible_page() const, adw_preferences_window_get_visible_page,
                deprecated "Use Adw::PreferencesDialog instead.")
-  _WRAP_METHOD(void set_visible_page(PreferencesPage* page),
+  _WRAP_METHOD(void set_visible_page(PreferencesPage& page),
                adw_preferences_window_set_visible_page,
                deprecated "Use Adw::PreferencesDialog instead.")
 
@@ -69,17 +71,17 @@ public:
                adw_preferences_window_set_can_navigate_back,
                deprecated "Use Adw::NavigationPage::set_can_pop() instead.")
 
-  _WRAP_METHOD(void present_subpage(Gtk::Widget* subpage), adw_preferences_window_present_subpage,
+  _WRAP_METHOD(void present_subpage(Gtk::Widget& subpage), adw_preferences_window_present_subpage,
                deprecated "Use Adw::PreferencesWindow::push_subpage() instead.")
   _WRAP_METHOD(void close_subpage(), adw_preferences_window_close_subpage,
                deprecated "Use Adw::PreferencesWindow::pop_subpage() instead.")
 
-  _WRAP_METHOD(void push_subpage(NavigationPage* page), adw_preferences_window_push_subpage,
+  _WRAP_METHOD(void push_subpage(NavigationPage& page), adw_preferences_window_push_subpage,
                newin "1.4", deprecated "Use Adw::PreferencesDialog instead.")
   _WRAP_METHOD(bool pop_subpage(), adw_preferences_window_pop_subpage, newin "1.4",
                deprecated "Use Adw::PreferencesDialog instead.")
 
-  _WRAP_METHOD(void add_toast(Toast* toast), adw_preferences_window_add_toast,
+  _WRAP_METHOD(void add_toast(const Glib::RefPtr<Toast>& toast), adw_preferences_window_add_toast,
                deprecated "Use Adw::PreferencesDialog instead.")
 
   // Properties

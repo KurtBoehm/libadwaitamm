@@ -21,10 +21,6 @@
 #include <libadwaitamm/sidebarsection.h>
 
 namespace Adw {
-Glib::RefPtr<SidebarSection> SidebarItem::get_section() const {
-  return Glib::wrap(adw_sidebar_item_get_section(const_cast<AdwSidebarItem*>(gobj())), true);
-}
-
 Glib::PropertyProxy_ReadOnly<Glib::RefPtr<SidebarSection>> SidebarItem::property_section() const {
   return Glib::PropertyProxy_ReadOnly<Glib::RefPtr<SidebarSection>>(this, "section");
 }

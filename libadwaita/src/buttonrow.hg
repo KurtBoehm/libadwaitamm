@@ -21,11 +21,12 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/preferencesrow_p.h)
 
 #include <adwaita.h>
+#include <glibmm/ustring.h>
 #include <libadwaitamm/preferencesrow.h>
 
 namespace Adw {
-class ButtonRow : public Adw::PreferencesRow {
-  _CLASS_GTKOBJECT(ButtonRow, AdwButtonRow, ADW_BUTTON_ROW, Adw::PreferencesRow, AdwPreferencesRow)
+class ButtonRow : public PreferencesRow {
+  _CLASS_GTKOBJECT(ButtonRow, AdwButtonRow, ADW_BUTTON_ROW, PreferencesRow, AdwPreferencesRow)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 

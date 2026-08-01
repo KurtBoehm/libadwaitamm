@@ -27,8 +27,7 @@ void DemoPageToasts::init_widget(Gtk::TemplateWidgetInit& i) {
 }
 
 void DemoPageToasts::toast_add_cb() {
-  Toast* toast = new Adw::Toast(_("Simple Toast"));
-  add_toast(toast);
+  add_toast(Adw::Toast::create(_("Simple Toast")));
 }
 
 void DemoPageToasts::toast_add_with_button_cb() {
@@ -45,7 +44,7 @@ void DemoPageToasts::toast_add_with_button_cb() {
     /* Bump the toast timeout */
     add_toast(undo_toast);
   } else {
-    undo_toast = new Adw::Toast(Glib::ustring::sprintf(_("‘%s’ deleted"), "Lorem Ipsum"));
+    undo_toast = Adw::Toast::create(Glib::ustring::sprintf(_("‘%s’ deleted"), "Lorem Ipsum"));
 
     undo_toast->set_priority(Adw::Toast::Priority::HIGH);
     undo_toast->set_button_label(_("_Undo"));
@@ -64,15 +63,15 @@ void DemoPageToasts::toast_add_with_button_cb() {
 }
 
 void DemoPageToasts::toast_add_with_long_title_cb() {
-  Toast* toast = new Adw::Toast(_("Lorem ipsum dolor sit amet, "
-                                  "consectetur adipiscing elit, "
-                                  "sed do eiusmod tempor incididunt "
-                                  "ut labore et dolore magnam aliquam "
-                                  "quaerat voluptatem."));
+  auto toast = Adw::Toast::create(_("Lorem ipsum dolor sit amet, "
+                                    "consectetur adipiscing elit, "
+                                    "sed do eiusmod tempor incididunt "
+                                    "ut labore et dolore magnam aliquam "
+                                    "quaerat voluptatem."));
   add_toast(toast);
 }
 
-void DemoPageToasts::add_toast(const Toast* toast) {
+void DemoPageToasts::add_toast(Glib::RefPtr<Toast> toast) {
   g_signal_emit(gobj(), signal_add_toast, 0, toast->gobj());
 }
 
@@ -88,10 +87,8 @@ void DemoPageToasts::undo() {
              "Undoing deleting <span font_features='tnum=1'>%d</span> items…", toast_undo_items),
     toast_undo_items);
 
-  Toast* toast = new Adw::Toast(title);
-
+  auto toast = Adw::Toast::create(title);
   toast->set_priority(Adw::Toast::Priority::HIGH);
-
   add_toast(toast);
 }
 } // namespace Adw

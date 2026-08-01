@@ -4969,6 +4969,67 @@
   (construct-only #f)
 )
 
+;; From AdwToggleGroup
+
+(define-property n-toggles
+  (of-object "AdwToggleGroup")
+  (prop-type "GParamUInt")
+  (docs "")
+  (readable #t)
+  (writable #f)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property active
+  (of-object "AdwToggleGroup")
+  (prop-type "GParamUInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "4294967295")
+)
+
+(define-property active-name
+  (of-object "AdwToggleGroup")
+  (prop-type "GParamString")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "")
+)
+
+(define-property homogeneous
+  (of-object "AdwToggleGroup")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property can-shrink
+  (of-object "AdwToggleGroup")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "TRUE")
+)
+
+(define-property toggles
+  (of-object "AdwToggleGroup")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #f)
+  (construct-only #f)
+)
+
 ;; From AdwToolbarView
 
 (define-property content
@@ -5241,6 +5302,36 @@
   (default-value "")
 )
 
+;; From AdwViewStackPages
+
+(define-property item-type
+  (of-object "AdwViewStackPages")
+  (prop-type "GParamGType")
+  (docs "")
+  (readable #t)
+  (writable #f)
+  (construct-only #f)
+)
+
+(define-property n-items
+  (of-object "AdwViewStackPages")
+  (prop-type "GParamUInt")
+  (docs "")
+  (readable #t)
+  (writable #f)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property selected-page
+  (of-object "AdwViewStackPages")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+)
+
 ;; From AdwViewSwitcher
 
 (define-property policy
@@ -5452,5 +5543,269 @@
   (writable #t)
   (construct-only #f)
   (default-value "")
+)
+
+;; From AdwWrapBox
+
+(define-property child-spacing
+  (of-object "AdwWrapBox")
+  (prop-type "GParamInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property child-spacing-unit
+  (of-object "AdwWrapBox")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_LENGTH_UNIT_PX")
+)
+
+(define-property pack-direction
+  (of-object "AdwWrapBox")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_PACK_START_TO_END")
+)
+
+(define-property align
+  (of-object "AdwWrapBox")
+  (prop-type "GParamFloat")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property justify
+  (of-object "AdwWrapBox")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_JUSTIFY_NONE")
+)
+
+(define-property justify-last-line
+  (of-object "AdwWrapBox")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property line-spacing
+  (of-object "AdwWrapBox")
+  (prop-type "GParamInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property line-spacing-unit
+  (of-object "AdwWrapBox")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_LENGTH_UNIT_PX")
+)
+
+(define-property line-homogeneous
+  (of-object "AdwWrapBox")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property natural-line-length
+  (of-object "AdwWrapBox")
+  (prop-type "GParamInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "-1")
+)
+
+(define-property natural-line-length-unit
+  (of-object "AdwWrapBox")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_LENGTH_UNIT_PX")
+)
+
+(define-property wrap-reverse
+  (of-object "AdwWrapBox")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property wrap-policy
+  (of-object "AdwWrapBox")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_WRAP_NATURAL")
+)
+
+;; From AdwWrapLayout
+
+(define-property child-spacing
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property child-spacing-unit
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_LENGTH_UNIT_PX")
+)
+
+(define-property pack-direction
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_PACK_START_TO_END")
+)
+
+(define-property align
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamFloat")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property justify
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_JUSTIFY_NONE")
+)
+
+(define-property justify-last-line
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property line-spacing
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "0")
+)
+
+(define-property line-spacing-unit
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_LENGTH_UNIT_PX")
+)
+
+(define-property line-homogeneous
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property natural-line-length
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamInt")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "-1")
+)
+
+(define-property natural-line-length-unit
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_LENGTH_UNIT_PX")
+)
+
+(define-property wrap-reverse
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamBoolean")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "FALSE")
+)
+
+(define-property wrap-policy
+  (of-object "AdwWrapLayout")
+  (prop-type "GParamEnum")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "ADW_WRAP_NATURAL")
 )
 

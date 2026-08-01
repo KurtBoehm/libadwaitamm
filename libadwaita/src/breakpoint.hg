@@ -22,15 +22,18 @@ _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
 #include <glibmm/object.h>
+#include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <glibmm/value.h>
-#include <glibmm/wrap.h>
+#include <gtkmm/buildable.h>
 #include <libadwaitamm/lengthunit.h>
 
 namespace Adw {
 class BreakpointCondition {
   _CLASS_BOXEDTYPE(BreakpointCondition, AdwBreakpointCondition, NONE, adw_breakpoint_condition_copy,
                    adw_breakpoint_condition_free)
+  _IGNORE(adw_breakpoint_condition_copy)
+  _IGNORE(adw_breakpoint_condition_free)
 
 public:
   // Enumerations
@@ -41,7 +44,7 @@ public:
 
   /** Creates a condition that triggers on length changes.
    *
-   * @newin{1.4}
+   * @newin{1,4}
    *
    * @param type The length type.
    * @param value The length value.
@@ -49,12 +52,13 @@ public:
    * @return The newly created condition.
    */
   static BreakpointCondition create_length(LengthType type, double value, LengthUnit unit);
+  _IGNORE(adw_breakpoint_condition_new_or)
 
   /** Creates a condition that triggers on ratio changes.
    *
    * The ratio is represented as @a width divided by @a height.
    *
-   * @newin{1.4}
+   * @newin{1,4}
    *
    * @param type The ratio type.
    * @param width Ratio width.
@@ -66,7 +70,7 @@ public:
   /** Creates a condition that triggers when @a condition_1 and @a condition_2 are both
    * true.
    *
-   * @newin{1.4}
+   * @newin{1,4}
    *
    * @param condition_1 First condition.
    * @param condition_2 Second condition.
@@ -74,11 +78,12 @@ public:
    */
   static BreakpointCondition create_and(BreakpointCondition condition_1,
                                         BreakpointCondition condition_2);
+  _IGNORE(adw_breakpoint_condition_new_and)
 
   /** Creates a condition that triggers when either @a condition_1 or @a condition_2 is
    * true.
    *
-   * @newin{1.4}
+   * @newin{1,4}
    *
    * @param condition_1 First condition.
    * @param condition_2 Second condition.
@@ -143,7 +148,7 @@ public:
    *
    * If parentheses are omitted, the first operator takes priority.
    *
-   * @newin{1.4}
+   * @newin{1,4}
    *
    * @param str The string specifying the condition.
    * @return The parsed condition.
@@ -169,8 +174,9 @@ public:
   }
 };
 
-class Breakpoint : public Glib::Object {
+class Breakpoint : public Glib::Object, public Gtk::Buildable {
   _CLASS_GOBJECT(Breakpoint, AdwBreakpoint, ADW_BREAKPOINT, Glib::Object, GObject)
+  _IMPLEMENTS_INTERFACE(Gtk::Buildable)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 

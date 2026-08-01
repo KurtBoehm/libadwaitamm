@@ -18,16 +18,19 @@
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_PINCLUDE(libadwaitamm/private/dialog_p.h)
 
 #include <adwaita.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/aboutdialog.h>
 #include <libadwaitamm/dialog.h>
 
 namespace Adw {
-class AboutDialog : public Adw::Dialog {
-  _CLASS_GTKOBJECT(AboutDialog, AdwAboutDialog, ADW_ABOUT_DIALOG, Adw::Dialog, AdwDialog)
+class AboutDialog : public Dialog {
+  _CLASS_GTKOBJECT(AboutDialog, AdwAboutDialog, ADW_ABOUT_DIALOG, Dialog, AdwDialog)
   _STRUCT_NOT_HIDDEN
-  _UNMANAGEABLE
   _DO_NOT_DERIVE_GTYPE
+  _UNMANAGEABLE
 
 public:
   // Creation
@@ -180,6 +183,7 @@ public:
   _WRAP_PROPERTY("other-apps-title", Glib::ustring, newin "1.10")
 
   // Signals
-  _WRAP_SIGNAL(bool activate_link(const Glib::ustring& uri), "activate-link", no_default_handler)
+  _WRAP_SIGNAL(bool activate_link(const Glib::ustring& uri), "activate-link", no_default_handler,
+               newin "1.5")
 };
 } // namespace Adw

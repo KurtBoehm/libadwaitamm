@@ -11,13 +11,13 @@ static void test_adw_preferences_window_add_remove() {
   Adw::PreferencesWindow window;
   Adw::PreferencesPage page;
 
-  window.add(&page);
-  window.remove(&page);
+  window.add(page);
+  window.remove(page);
 }
 
 static void test_adw_preferences_window_add_toast() {
   Adw::PreferencesWindow window;
-  Adw::Toast* toast = new Adw::Toast("Test notification");
+  auto toast = Adw::Toast::create("Test notification");
   window.add_toast(toast);
 }
 

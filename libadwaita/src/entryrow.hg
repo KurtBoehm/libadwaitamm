@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,11 +22,15 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/preferencesrow_p.h)
 
 #include <adwaita.h>
+#include <gtkmm/editable.h>
+#include <gtkmm/enums.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/preferencesrow.h>
+#include <pangomm/attrlist.h>
 
 namespace Adw {
-class EntryRow : public Adw::PreferencesRow, public Gtk::Editable {
-  _CLASS_GTKOBJECT(EntryRow, AdwEntryRow, ADW_ENTRY_ROW, Adw::PreferencesRow, AdwPreferencesRow)
+class EntryRow : public PreferencesRow, public Gtk::Editable {
+  _CLASS_GTKOBJECT(EntryRow, AdwEntryRow, ADW_ENTRY_ROW, PreferencesRow, AdwPreferencesRow)
   _IMPLEMENTS_INTERFACE(Gtk::Editable)
   _STRUCT_NOT_HIDDEN
 

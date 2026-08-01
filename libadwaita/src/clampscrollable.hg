@@ -22,17 +22,18 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
-#include <libadwaitamm/clamp.h>
+#include <gtkmm/orientable.h>
+#include <gtkmm/scrollable.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/lengthunit.h>
 
 namespace Adw {
 class ClampScrollable : public Gtk::Widget, public Gtk::Orientable, public Gtk::Scrollable {
   _CLASS_GTKOBJECT(ClampScrollable, AdwClampScrollable, ADW_CLAMP_SCROLLABLE, Gtk::Widget,
                    GtkWidget)
-  _STRUCT_NOT_HIDDEN
   _IMPLEMENTS_INTERFACE(Gtk::Orientable)
   _IMPLEMENTS_INTERFACE(Gtk::Scrollable)
+  _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
 public:
@@ -41,7 +42,7 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_clamp_scrollable_get_child)
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_clamp_scrollable_set_child)
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_clamp_scrollable_set_child)
 
   _WRAP_METHOD(int get_maximum_size() const, adw_clamp_scrollable_get_maximum_size)
   _WRAP_METHOD(void set_maximum_size(int maximum_size), adw_clamp_scrollable_set_maximum_size)

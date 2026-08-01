@@ -230,7 +230,7 @@ void TabViewDemoWindow::tab_change_icon(const Glib::RefPtr<Gio::SimpleAction>& a
 void TabViewDemoWindow::tab_move_to_new_window() {
   TabViewDemoWindow* window = TabViewDemoWindow::create();
 
-  view->transfer_page(menu_page, window->view, 0);
+  view->transfer_page(menu_page, *window->view, 0);
   window->present();
 }
 

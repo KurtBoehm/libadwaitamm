@@ -21,7 +21,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class NavigationPage : public Gtk::Widget {
@@ -30,6 +31,7 @@ class NavigationPage : public Gtk::Widget {
 
 public:
   // Creation
+  _CTOR_DEFAULT
   _WRAP_CTOR(NavigationPage(Gtk::Widget* child, const Glib::ustring& title),
              adw_navigation_page_new)
   _WRAP_CTOR(NavigationPage(Gtk::Widget* child, const Glib::ustring& title,
@@ -38,7 +40,8 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_navigation_page_get_child, newin "1.4")
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_navigation_page_set_child, newin "1.4")
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_navigation_page_set_child,
+               newin "1.4")
 
   _WRAP_METHOD(Glib::ustring get_tag() const, adw_navigation_page_get_tag, newin "1.4")
   _WRAP_METHOD(void set_tag(const Glib::ustring& tag), adw_navigation_page_set_tag, newin "1.4")
@@ -57,10 +60,10 @@ public:
   _WRAP_PROPERTY("can-pop", bool, newin "1.4")
 
   // Signals
-  _WRAP_SIGNAL(void showing(), "showing", newin "1.4")
-  _WRAP_SIGNAL(void shown(), "shown", newin "1.4")
-  _WRAP_SIGNAL(void hiding(), "hiding", newin "1.4")
-  _WRAP_SIGNAL(void hidden(), "hidden", newin "1.4")
+  _WRAP_SIGNAL(void showing(), "showing", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void shown(), "shown", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void hiding(), "hiding", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void hidden(), "hidden", no_default_handler, newin "1.4")
 
   // Virtual functions
   _WRAP_VFUNC(void showing(), showing)

@@ -21,8 +21,9 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <glibmm/object.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class Toggle : public Glib::Object {
@@ -31,6 +32,7 @@ class Toggle : public Glib::Object {
   _DO_NOT_DERIVE_GTYPE
 
 protected:
+  // Creation
   _CTOR_DEFAULT
 
 public:
@@ -60,7 +62,7 @@ public:
                newin "1.9")
 
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_toggle_get_child, newin "1.7")
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_toggle_set_child, newin "1.7")
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_toggle_set_child, newin "1.7")
 
   _WRAP_METHOD(bool get_enabled() const, adw_toggle_get_enabled, newin "1.7")
   _WRAP_METHOD(void set_enabled(bool enabled), adw_toggle_set_enabled, newin "1.7")

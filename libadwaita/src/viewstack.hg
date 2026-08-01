@@ -14,18 +14,87 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_PINCLUDE(glibmm/private/object_p.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
-#include <libadwaitamm/viewstackpage.h>
+#include <giomm/listmodel.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/accessible.h>
+#include <gtkmm/sectionmodel.h>
+#include <gtkmm/selectionmodel.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
+class ViewStackPage : public Glib::Object, public Gtk::Accessible {
+  _CLASS_GOBJECT(ViewStackPage, AdwViewStackPage, ADW_VIEW_STACK_PAGE, Glib::Object, GObject)
+  _IMPLEMENTS_INTERFACE(Gtk::Accessible)
+  _STRUCT_NOT_HIDDEN
+  _DO_NOT_DERIVE_GTYPE
+
+protected:
+  // Creation
+  _CTOR_DEFAULT
+
+public:
+  // Creation
+  _WRAP_CREATE()
+
+  // Methods
+  _WRAP_METHOD(Gtk::Widget* get_child() const, adw_view_stack_page_get_child)
+
+  _WRAP_METHOD(Glib::ustring get_name() const, adw_view_stack_page_get_name)
+  _WRAP_METHOD(void set_name(const Glib::ustring& name), adw_view_stack_page_set_name)
+
+  _WRAP_METHOD(Glib::ustring get_title() const, adw_view_stack_page_get_title)
+  _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_view_stack_page_set_title)
+
+  _WRAP_METHOD(bool get_use_underline() const, adw_view_stack_page_get_use_underline)
+  _WRAP_METHOD(void set_use_underline(bool use_underline), adw_view_stack_page_set_use_underline)
+
+  _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_view_stack_page_get_icon_name)
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name),
+               adw_view_stack_page_set_icon_name)
+
+  _WRAP_METHOD(bool get_needs_attention() const, adw_view_stack_page_get_needs_attention)
+  _WRAP_METHOD(void set_needs_attention(bool needs_attention),
+               adw_view_stack_page_set_needs_attention)
+
+  _WRAP_METHOD(guint get_badge_number() const, adw_view_stack_page_get_badge_number)
+  _WRAP_METHOD(void set_badge_number(guint badge_number), adw_view_stack_page_set_badge_number)
+
+  _WRAP_METHOD(bool get_visible() const, adw_view_stack_page_get_visible)
+  _WRAP_METHOD(void set_visible(bool visible), adw_view_stack_page_set_visible)
+
+  _WRAP_METHOD(bool get_starts_section() const, adw_view_stack_page_get_starts_section, newin "1.9")
+  _WRAP_METHOD(void set_starts_section(bool starts_section), adw_view_stack_page_set_starts_section,
+               newin "1.9")
+
+  _WRAP_METHOD(Glib::ustring get_section_title() const, adw_view_stack_page_get_section_title,
+               newin "1.9")
+  _WRAP_METHOD(void set_section_title(const Glib::ustring& section_title),
+               adw_view_stack_page_set_section_title, newin "1.9")
+
+  // Properties
+  _WRAP_PROPERTY("child", Gtk::Widget*)
+  _WRAP_PROPERTY("name", Glib::ustring)
+  _WRAP_PROPERTY("title", Glib::ustring)
+  _WRAP_PROPERTY("use-underline", bool)
+  _WRAP_PROPERTY("icon-name", Glib::ustring)
+  _WRAP_PROPERTY("needs-attention", bool)
+  _WRAP_PROPERTY("badge-number", guint)
+  _WRAP_PROPERTY("visible", bool)
+  _WRAP_PROPERTY("starts-section", bool, newin "1.9")
+  _WRAP_PROPERTY("section-title", Glib::ustring, newin "1.9")
+};
+
 class ViewStack : public Gtk::Widget {
   _CLASS_GTKOBJECT(ViewStack, AdwViewStack, ADW_VIEW_STACK, Gtk::Widget, GtkWidget)
   _STRUCT_NOT_HIDDEN
@@ -48,7 +117,7 @@ public:
                                                                 const Glib::ustring& icon_name),
                adw_view_stack_add_titled_with_icon, refreturn, newin "1.2")
 
-  _WRAP_METHOD(void remove(Gtk::Widget& widget), adw_view_stack_remove)
+  _WRAP_METHOD(void remove(Gtk::Widget& child), adw_view_stack_remove)
 
   _WRAP_METHOD(Glib::RefPtr<ViewStackPage> get_page(Gtk::Widget& child) const,
                adw_view_stack_get_page, refreturn)
@@ -67,7 +136,7 @@ public:
   _WRAP_METHOD(void set_hhomogeneous(bool hhomogeneous), adw_view_stack_set_hhomogeneous)
 
   _WRAP_METHOD(bool get_vhomogeneous() const, adw_view_stack_get_vhomogeneous)
-  _WRAP_METHOD(void set_vhomogeneous(bool hhomogeneous), adw_view_stack_set_vhomogeneous)
+  _WRAP_METHOD(void set_vhomogeneous(bool vhomogeneous), adw_view_stack_set_vhomogeneous)
 
   _WRAP_METHOD(bool get_enable_transitions() const, adw_view_stack_get_enable_transitions,
                newin "1.7")
@@ -82,8 +151,8 @@ public:
   _WRAP_METHOD(bool get_transition_running() const, adw_view_stack_get_transition_running,
                newin "1.7")
 
-  Glib::RefPtr<Gtk::SelectionModel> get_pages() const;
-  _IGNORE(adw_view_stack_get_pages)
+  _WRAP_METHOD(Glib::RefPtr<Gtk::SelectionModel> get_pages() const, adw_view_stack_get_pages,
+               refreturn)
 
   // Properties
   _WRAP_PROPERTY("hhomogeneous", bool)
@@ -94,5 +163,36 @@ public:
   _WRAP_PROPERTY("transition-duration", guint, newin "1.7")
   _WRAP_PROPERTY("transition-running", bool, newin "1.7")
   _WRAP_PROPERTY("pages", Glib::RefPtr<Gtk::SelectionModel>)
+};
+
+class ViewStackPages : public Glib::Object,
+                       public Gio::ListModel,
+                       public Gtk::SectionModel,
+                       public Gtk::SelectionModel {
+  _CLASS_GOBJECT(ViewStackPages, AdwViewStackPages, ADW_VIEW_STACK_PAGES, Glib::Object, GObject)
+  _IMPLEMENTS_INTERFACE(Gio::ListModel)
+  _IMPLEMENTS_INTERFACE(Gtk::SectionModel)
+  _IMPLEMENTS_INTERFACE(Gtk::SelectionModel)
+  _STRUCT_NOT_HIDDEN
+  _DO_NOT_DERIVE_GTYPE
+
+protected:
+  // Creation
+  _CTOR_DEFAULT
+
+public:
+  // Creation
+  _WRAP_CREATE()
+
+  // Methods
+  _WRAP_METHOD(Glib::RefPtr<ViewStackPage> get_selected_page() const,
+               adw_view_stack_pages_get_selected_page, refreturn, newin "1.4")
+  _WRAP_METHOD(void set_selected_page(const Glib::RefPtr<ViewStackPage>& page),
+               adw_view_stack_pages_set_selected_page, newin "1.4")
+
+  // Properties
+  _WRAP_PROPERTY("item-type", GType, newin "1.9")
+  _WRAP_PROPERTY("n-items", guint, newin "1.9")
+  _WRAP_PROPERTY("selected-page", Glib::RefPtr<ViewStackPage>, newin "1.4")
 };
 } // namespace Adw

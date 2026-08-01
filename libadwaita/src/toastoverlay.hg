@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,7 +22,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/toast.h>
 
 namespace Adw {
@@ -37,9 +38,9 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_toast_overlay_get_child)
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_toast_overlay_set_child)
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_toast_overlay_set_child)
 
-  _WRAP_METHOD(void add_toast(Toast* toast), adw_toast_overlay_add_toast)
+  _WRAP_METHOD(void add_toast(const Glib::RefPtr<Toast>& toast), adw_toast_overlay_add_toast)
 
   _WRAP_METHOD(void dismiss_all(), adw_toast_overlay_dismiss_all, newin "1.7")
 

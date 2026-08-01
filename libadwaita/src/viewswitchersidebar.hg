@@ -21,7 +21,9 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/filter.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/sidebar.h>
 #include <libadwaitamm/viewstack.h>
 
@@ -38,7 +40,8 @@ public:
 
   // Methods
   _WRAP_METHOD(ViewStack* get_stack() const, adw_view_switcher_sidebar_get_stack, newin "1.9")
-  _WRAP_METHOD(void set_stack(ViewStack* stack), adw_view_switcher_sidebar_set_stack, newin "1.9")
+  _WRAP_METHOD(void set_stack(ViewStack* stack = nullptr), adw_view_switcher_sidebar_set_stack,
+               newin "1.9")
 
   _WRAP_METHOD(Sidebar::Mode get_mode() const, adw_view_switcher_sidebar_get_mode, newin "1.9")
   _WRAP_METHOD(void set_mode(Sidebar::Mode mode), adw_view_switcher_sidebar_set_mode, newin "1.9")
@@ -50,7 +53,7 @@ public:
 
   _WRAP_METHOD(Gtk::Widget* get_placeholder() const, adw_view_switcher_sidebar_get_placeholder,
                newin "1.9")
-  _WRAP_METHOD(void set_placeholder(Gtk::Widget* placeholder),
+  _WRAP_METHOD(void set_placeholder(Gtk::Widget* placeholder = nullptr),
                adw_view_switcher_sidebar_set_placeholder, newin "1.9")
 
   _WRAP_METHOD(Gtk::Widget* get_prefix() const, adw_view_switcher_sidebar_get_prefix, newin "1.10")

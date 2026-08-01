@@ -21,8 +21,12 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <giomm/listmodel.h>
+#include <giomm/menumodel.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/buildable.h>
 #include <libadwaitamm/sidebaritem.h>
 
 namespace Adw {
@@ -31,8 +35,9 @@ namespace Adw {
 // matching forward typedef in adw-sidebar-section.h.
 class Sidebar;
 
-class SidebarSection : public Glib::Object {
+class SidebarSection : public Glib::Object, public Gtk::Buildable {
   _CLASS_GOBJECT(SidebarSection, AdwSidebarSection, ADW_SIDEBAR_SECTION, Glib::Object, GObject)
+  _IMPLEMENTS_INTERFACE(Gtk::Buildable)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
@@ -104,18 +109,27 @@ public:
                newin "1.9")
   _WRAP_METHOD(void remove_all(), adw_sidebar_section_remove_all, newin "1.9")
 
-  /** Binds @a model to the section.
+  /** Binds @a model to @a self.
    *
-   * If the section was already bound to a model, that previous binding is
-   * destroyed.
+   * If @a self was already bound to a model, that previous binding is destroyed.
    *
-   * The contents of the section are cleared and then filled with items that
-   * represent items from @a model, created with @a slot_create_item.
+   * The contents of @a self are cleared and then filled with items that represent
+   * items from @a model. @a self is updated whenever @a model changes.
+   *
+   * If @a model is NULL, @a self is left empty.
+   *
+   * Calling prepend, insert, append, remove or remove_all while a model is bound
+   * is not allowed.
+   *
+   * Accessing items and modifying them is allowed, but the changes will be erased
+   * whenever that part of the model changes, so it's not recommended.
    *
    * @newin{1,9}
-   * @param model The list model to bind.
-   * @param slot_create_item A slot that creates an item for each item in
-   *   @a model.
+   * @param model the model to be bound
+   * @param create_item_func a function that creates SidebarItem for model items,
+   * or NULL in case @a model is also NULL
+   * @param user_data user data passed to @a create_widget_func
+   * @param user_data_free_func function for freeing @a user_data
    */
   void bind_model(const Glib::RefPtr<Gio::ListModel>& model,
                   const sigc::slot<Glib::RefPtr<SidebarItem>(const Glib::RefPtr<Glib::Object>&)>&

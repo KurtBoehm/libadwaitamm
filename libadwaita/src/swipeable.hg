@@ -14,16 +14,16 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
-_PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <gdkmm/rectangle.h>
+#include <glibmm/interface.h>
+#include <glibmm/vectorutils.h>
 #include <libadwaitamm/navigationdirection.h>
 
 namespace Adw {
@@ -31,17 +31,23 @@ class Swipeable : public Glib::Interface {
   _CLASS_INTERFACE(Swipeable, AdwSwipeable, ADW_SWIPEABLE, AdwSwipeableInterface)
 
 public:
+  // Methods
   _WRAP_METHOD(double get_distance() const, adw_swipeable_get_distance)
 
+  /** Gets the snap points of @a self.
+   *
+   * Each snap point represents a progress value that is considered acceptable to
+   * end the swipe on.
+   *
+   * @return the snap points
+   */
   std::vector<double> get_snap_points() const {
-    int snap_points;
-    double* p = adw_swipeable_get_snap_points(const_cast<AdwSwipeable*>(gobj()), &snap_points);
+    int n = 0;
+    double* p = adw_swipeable_get_snap_points(const_cast<AdwSwipeable*>(gobj()), &n);
     if (p) {
-      return Glib::ArrayHandler<double>::array_to_vector(p, (size_t)snap_points,
-                                                         Glib::OWNERSHIP_DEEP);
-    } else {
-      return {};
+      return Glib::ArrayHandler<double>::array_to_vector(p, (size_t)n, Glib::OWNERSHIP_DEEP);
     }
+    return {};
   }
   _IGNORE(adw_swipeable_get_snap_points)
 
@@ -51,7 +57,7 @@ public:
 
 #m4 _CONVERSION(`GdkRectangle*', `Gdk::Rectangle&', `Glib::wrap($3)')
   _WRAP_METHOD(void get_swipe_area(NavigationDirection navigation_direction, bool is_drag,
-                                   Gdk::Rectangle& rect) const,
+                                   const Gdk::Rectangle& rect) const,
                adw_swipeable_get_swipe_area)
 };
 } // namespace Adw

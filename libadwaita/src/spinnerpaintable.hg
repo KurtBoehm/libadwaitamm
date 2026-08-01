@@ -21,8 +21,10 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <gdkmm/paintable.h>
+#include <glibmm/object.h>
+#include <gtkmm/symbolicpaintable.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class SpinnerPaintable : public Glib::Object, public Gdk::Paintable, public Gtk::SymbolicPaintable {
@@ -32,17 +34,22 @@ class SpinnerPaintable : public Glib::Object, public Gdk::Paintable, public Gtk:
   _IMPLEMENTS_INTERFACE(Gtk::SymbolicPaintable)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
-  _WRAP_CTOR(SpinnerPaintable(Gtk::Widget* widget = nullptr), adw_spinner_paintable_new)
 
 protected:
+  // Creation
   _CTOR_DEFAULT
+  _WRAP_CTOR(SpinnerPaintable(Gtk::Widget* widget = nullptr), adw_spinner_paintable_new)
 
 public:
+  // Creation
   _WRAP_CREATE(Gtk::Widget* widget = nullptr)
 
-  _WRAP_METHOD(Gtk::Widget* get_widget() const, adw_spinner_paintable_get_widget)
-  _WRAP_METHOD(void set_widget(Gtk::Widget* widget), adw_spinner_paintable_set_widget)
+  // Methods
+  _WRAP_METHOD(Gtk::Widget* get_widget() const, adw_spinner_paintable_get_widget, newin "1.6")
+  _WRAP_METHOD(void set_widget(Gtk::Widget* widget = nullptr), adw_spinner_paintable_set_widget,
+               newin "1.6")
 
-  _WRAP_PROPERTY("widget", Gtk::Widget*)
+  // Properties
+  _WRAP_PROPERTY("widget", Gtk::Widget*, newin "1.6")
 };
 } // namespace Adw

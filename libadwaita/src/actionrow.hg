@@ -22,11 +22,13 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/preferencesrow_p.h)
 
 #include <adwaita.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/preferencesrow.h>
 
 namespace Adw {
-class ActionRow : public Adw::PreferencesRow {
-  _CLASS_GTKOBJECT(ActionRow, AdwActionRow, ADW_ACTION_ROW, Adw::PreferencesRow, AdwPreferencesRow)
+class ActionRow : public PreferencesRow {
+  _CLASS_GTKOBJECT(ActionRow, AdwActionRow, ADW_ACTION_ROW, PreferencesRow, AdwPreferencesRow)
   _STRUCT_NOT_HIDDEN
 
 public:
@@ -47,7 +49,7 @@ public:
                deprecated "Use adw_action_row_add_prefix() to add an icon.")
 
   _WRAP_METHOD(Gtk::Widget* get_activatable_widget() const, adw_action_row_get_activatable_widget)
-  _WRAP_METHOD(void set_activatable_widget(Gtk::Widget* widget),
+  _WRAP_METHOD(void set_activatable_widget(Gtk::Widget* widget = nullptr),
                adw_action_row_set_activatable_widget)
 
   _WRAP_METHOD(int get_title_lines() const, adw_action_row_get_title_lines)

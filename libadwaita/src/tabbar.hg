@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,7 +22,11 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gdkmm/enums.h>
+#include <glibmm/refptr.h>
+#include <glibmm/value.h>
+#include <gtkmm/widget.h>
+#include <libadwaitamm/tabpage.h>
 #include <libadwaitamm/tabview.h>
 
 namespace Adw {
@@ -37,14 +41,15 @@ public:
 
   // Methods
   _WRAP_METHOD(TabView* get_view() const, adw_tab_bar_get_view)
-  _WRAP_METHOD(void set_view(TabView* view), adw_tab_bar_set_view)
+  _WRAP_METHOD(void set_view(TabView* view = nullptr), adw_tab_bar_set_view)
 
   _WRAP_METHOD(Gtk::Widget* get_start_action_widget() const, adw_tab_bar_get_start_action_widget)
-  _WRAP_METHOD(void set_start_action_widget(Gtk::Widget* widget),
+  _WRAP_METHOD(void set_start_action_widget(Gtk::Widget* widget = nullptr),
                adw_tab_bar_set_start_action_widget)
 
   _WRAP_METHOD(Gtk::Widget* get_end_action_widget() const, adw_tab_bar_get_end_action_widget)
-  _WRAP_METHOD(void set_end_action_widget(Gtk::Widget* widget), adw_tab_bar_set_end_action_widget)
+  _WRAP_METHOD(void set_end_action_widget(Gtk::Widget* widget = nullptr),
+               adw_tab_bar_set_end_action_widget)
 
   _WRAP_METHOD(bool get_autohide() const, adw_tab_bar_get_autohide)
   _WRAP_METHOD(void set_autohide(bool autohide), adw_tab_bar_set_autohide)

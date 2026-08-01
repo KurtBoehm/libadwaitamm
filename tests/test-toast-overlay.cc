@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -38,22 +39,22 @@ static void test_adw_toast_overlay_child() {
 
 static void test_adw_toast_overlay_add_toast() {
   Adw::ToastOverlay toast_overlay;
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Test Notification");
+  auto toast = Adw::Toast::create("Test Notification");
 
   toast->reference();
-  toast_overlay.add_toast(toast.get());
+  toast_overlay.add_toast(toast);
   toast->reference();
-  toast_overlay.add_toast(toast.get());
+  toast_overlay.add_toast(toast);
   toast->reference();
-  toast_overlay.add_toast(toast.get());
+  toast_overlay.add_toast(toast);
 }
 
 static void test_adw_toast_overlay_dismiss_all() {
   Adw::ToastOverlay toast_overlay;
-  std::unique_ptr<Adw::Toast> toast = std::make_unique<Adw::Toast>("Test Notification");
+  auto toast = Adw::Toast::create("Test Notification");
 
   toast->reference();
-  toast_overlay.add_toast(toast.get());
+  toast_overlay.add_toast(toast);
 
   toast_overlay.dismiss_all();
 }

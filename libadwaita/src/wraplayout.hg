@@ -1,0 +1,120 @@
+/* Copyright (c) 2026 Kurt Böhm <kurbo96@gmail.com>
+ *
+ * This file is part of libadwaitamm.
+ *
+ * libadwaitamm is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU Lesser General Public License as published
+ * by the Free Software Foundation, either version 2.1 of the License,
+ * or (at your option) any later version.
+ *
+ * libadwaitamm is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+_DEFS(libadwaitamm, libadwaita)
+_CONFIGINCLUDE(libadwaitammconfig.h)
+_PINCLUDE(gtkmm/private/layoutmanager_p.h)
+
+#include <adwaita.h>
+#include <gtkmm/layoutmanager.h>
+#include <gtkmm/orientable.h>
+#include <libadwaitamm/lengthunit.h>
+
+namespace Adw {
+// Enumerations
+_WRAP_ENUM(JustifyMode, AdwJustifyMode, newin "1.7")
+_WRAP_ENUM(PackDirection, AdwPackDirection, newin "1.7")
+_WRAP_ENUM(WrapPolicy, AdwWrapPolicy, newin "1.7")
+
+class WrapLayout : public Gtk::LayoutManager, public Gtk::Orientable {
+  _CLASS_GOBJECT(WrapLayout, AdwWrapLayout, ADW_WRAP_LAYOUT, Gtk::LayoutManager, GtkLayoutManager)
+  _IMPLEMENTS_INTERFACE(Gtk::Orientable)
+  _STRUCT_NOT_HIDDEN
+  _DO_NOT_DERIVE_GTYPE
+
+protected:
+  // Creation
+  _CTOR_DEFAULT
+
+public:
+  // Creation
+  _WRAP_CREATE()
+
+  // Methods
+  _WRAP_METHOD(int get_child_spacing() const, adw_wrap_layout_get_child_spacing, newin "1.7")
+  _WRAP_METHOD(void set_child_spacing(int child_spacing), adw_wrap_layout_set_child_spacing,
+               newin "1.7")
+
+  _WRAP_METHOD(LengthUnit get_child_spacing_unit() const, adw_wrap_layout_get_child_spacing_unit,
+               newin "1.7")
+  _WRAP_METHOD(void set_child_spacing_unit(LengthUnit unit), adw_wrap_layout_set_child_spacing_unit,
+               newin "1.7")
+
+  _WRAP_METHOD(PackDirection get_pack_direction() const, adw_wrap_layout_get_pack_direction,
+               newin "1.7")
+  _WRAP_METHOD(void set_pack_direction(PackDirection pack_direction),
+               adw_wrap_layout_set_pack_direction, newin "1.7")
+
+  _WRAP_METHOD(float get_align() const, adw_wrap_layout_get_align, newin "1.7")
+  _WRAP_METHOD(void set_align(float align), adw_wrap_layout_set_align, newin "1.7")
+
+  _WRAP_METHOD(JustifyMode get_justify() const, adw_wrap_layout_get_justify, newin "1.7")
+  _WRAP_METHOD(void set_justify(JustifyMode justify), adw_wrap_layout_set_justify, newin "1.7")
+
+  _WRAP_METHOD(bool get_justify_last_line() const, adw_wrap_layout_get_justify_last_line,
+               newin "1.7")
+  _WRAP_METHOD(void set_justify_last_line(bool justify_last_line),
+               adw_wrap_layout_set_justify_last_line, newin "1.7")
+
+  _WRAP_METHOD(int get_line_spacing() const, adw_wrap_layout_get_line_spacing, newin "1.7")
+  _WRAP_METHOD(void set_line_spacing(int line_spacing), adw_wrap_layout_set_line_spacing,
+               newin "1.7")
+
+  _WRAP_METHOD(LengthUnit get_line_spacing_unit() const, adw_wrap_layout_get_line_spacing_unit,
+               newin "1.7")
+  _WRAP_METHOD(void set_line_spacing_unit(LengthUnit unit), adw_wrap_layout_set_line_spacing_unit,
+               newin "1.7")
+
+  _WRAP_METHOD(bool get_line_homogeneous() const, adw_wrap_layout_get_line_homogeneous, newin "1.7")
+  _WRAP_METHOD(void set_line_homogeneous(bool homogeneous), adw_wrap_layout_set_line_homogeneous,
+               newin "1.7")
+
+  _WRAP_METHOD(int get_natural_line_length() const, adw_wrap_layout_get_natural_line_length,
+               newin "1.7")
+  _WRAP_METHOD(void set_natural_line_length(int natural_line_length),
+               adw_wrap_layout_set_natural_line_length, newin "1.7")
+
+  _WRAP_METHOD(LengthUnit get_natural_line_length_unit() const,
+               adw_wrap_layout_get_natural_line_length_unit, newin "1.7")
+  _WRAP_METHOD(void set_natural_line_length_unit(LengthUnit unit),
+               adw_wrap_layout_set_natural_line_length_unit, newin "1.7")
+
+  _WRAP_METHOD(bool get_wrap_reverse() const, adw_wrap_layout_get_wrap_reverse, newin "1.7")
+  _WRAP_METHOD(void set_wrap_reverse(bool wrap_reverse), adw_wrap_layout_set_wrap_reverse,
+               newin "1.7")
+
+  _WRAP_METHOD(WrapPolicy get_wrap_policy() const, adw_wrap_layout_get_wrap_policy, newin "1.7")
+  _WRAP_METHOD(void set_wrap_policy(WrapPolicy wrap_policy), adw_wrap_layout_set_wrap_policy,
+               newin "1.7")
+
+  // Properties
+  _WRAP_PROPERTY("child-spacing", int, newin "1.7")
+  _WRAP_PROPERTY("child-spacing-unit", LengthUnit, newin "1.7")
+  _WRAP_PROPERTY("pack-direction", PackDirection, newin "1.7")
+  _WRAP_PROPERTY("align", float, newin "1.7")
+  _WRAP_PROPERTY("justify", JustifyMode, newin "1.7")
+  _WRAP_PROPERTY("justify-last-line", bool, newin "1.7")
+  _WRAP_PROPERTY("line-spacing", int, newin "1.7")
+  _WRAP_PROPERTY("line-spacing-unit", LengthUnit, newin "1.7")
+  _WRAP_PROPERTY("line-homogeneous", bool, newin "1.7")
+  _WRAP_PROPERTY("natural-line-length", int, newin "1.7")
+  _WRAP_PROPERTY("natural-line-length-unit", LengthUnit, newin "1.7")
+  _WRAP_PROPERTY("wrap-reverse", bool, newin "1.7")
+  _WRAP_PROPERTY("wrap-policy", WrapPolicy, newin "1.7")
+};
+} // namespace Adw

@@ -24,6 +24,8 @@ _PINCLUDE(gtkmm/private/widget_p.h)
 #include <adwaita.h>
 #include <gdkmm/paintable.h>
 #include <gdkmm/texture.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
 #include <gtkmm/widget.h>
 
 namespace Adw {
@@ -56,7 +58,7 @@ public:
   _WRAP_METHOD(void set_size(int size), adw_avatar_set_size)
 
   _WRAP_METHOD(Glib::RefPtr<Gdk::Texture> draw_to_texture(int scale_factor),
-               adw_avatar_draw_to_texture)
+               adw_avatar_draw_to_texture, refreturn)
 
   // Properties
   _WRAP_PROPERTY("icon-name", Glib::ustring)

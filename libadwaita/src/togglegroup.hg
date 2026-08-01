@@ -21,7 +21,11 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/orientable.h>
+#include <gtkmm/selectionmodel.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/toggle.h>
 
 namespace Adw {
@@ -36,8 +40,9 @@ public:
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(void add(Toggle* toggle), adw_toggle_group_add, newin "1.7")
-  _WRAP_METHOD(void remove(Toggle* toggle), adw_toggle_group_remove, newin "1.7")
+  _WRAP_METHOD(void add(const Glib::RefPtr<Toggle>& toggle), adw_toggle_group_add, newin "1.7")
+  _WRAP_METHOD(void remove(const Glib::RefPtr<Toggle>& toggle), adw_toggle_group_remove,
+               newin "1.7")
   _WRAP_METHOD(void remove_all(), adw_toggle_group_remove_all, newin "1.7")
 
   _WRAP_METHOD(Glib::RefPtr<Toggle> get_toggle(guint index) const, adw_toggle_group_get_toggle,

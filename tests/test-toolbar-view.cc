@@ -8,6 +8,7 @@
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -30,7 +31,7 @@ static void test_adw_toolbar_view_content() {
   g_assert_true(notified == 0);
 
   widget = Gtk::make_managed<Gtk::Button>();
-  view.set_content(*widget);
+  view.set_content(widget);
   g_assert_true(view.get_content() == widget);
   g_assert_true(notified == 1);
 }
@@ -45,7 +46,7 @@ static void test_adw_toolbar_view_add_remove() {
   view.add_top_bar(*header_bar);
   view.add_top_bar(*search_bar);
   view.add_bottom_bar(*action_bar);
-  view.set_content(*content);
+  view.set_content(content);
 
   view.remove(*header_bar);
   view.remove(*search_bar);

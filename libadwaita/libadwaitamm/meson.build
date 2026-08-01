@@ -103,13 +103,14 @@ hg_ccg_basenames = [
   'togglegroup',
   'toolbarview',
   'viewstack',
-  'viewstackpage',
   'viewswitcher',
   'viewswitcherbar',
   'viewswitchersidebar',
   'viewswitchertitle',
   'window',
   'windowtitle',
+  'wrapbox',
+  'wraplayout',
 ]
 
 if libadwaita_has_1_10

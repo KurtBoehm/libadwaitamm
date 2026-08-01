@@ -22,12 +22,17 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(libadwaitamm/private/actionrow_p.h)
 
 #include <adwaita.h>
+#include <giomm/listmodel.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/expression.h>
+#include <gtkmm/listitemfactory.h>
 #include <gtkmm/stringfilter.h>
 #include <libadwaitamm/actionrow.h>
 
 namespace Adw {
-class ComboRow : public Adw::ActionRow {
-  _CLASS_GTKOBJECT(ComboRow, AdwComboRow, ADW_COMBO_ROW, Adw::ActionRow, AdwActionRow)
+class ComboRow : public ActionRow {
+  _CLASS_GTKOBJECT(ComboRow, AdwComboRow, ADW_COMBO_ROW, ActionRow, AdwActionRow)
   _STRUCT_NOT_HIDDEN
 
 public:

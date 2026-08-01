@@ -13,7 +13,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -21,65 +21,74 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class ToolbarView : public Gtk::Widget {
-  _CLASS_GOBJECT(ToolbarView, AdwToolbarView, ADW_TOOLBAR_VIEW, Gtk::Widget, GtkWidget)
+  _CLASS_GTKOBJECT(ToolbarView, AdwToolbarView, ADW_TOOLBAR_VIEW, Gtk::Widget, GtkWidget)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
 public:
   // Enumerations
-  _WRAP_ENUM(Style, AdwToolbarStyle)
+  _WRAP_ENUM(Style, AdwToolbarStyle, newin "1.4")
 
   // Creation
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(Gtk::Widget* get_content() const, adw_toolbar_view_get_content)
-  _WRAP_METHOD(void set_content(Gtk::Widget& content), adw_toolbar_view_set_content)
+  _WRAP_METHOD(Gtk::Widget* get_content() const, adw_toolbar_view_get_content, newin "1.4")
+  _WRAP_METHOD(void set_content(Gtk::Widget* content = nullptr), adw_toolbar_view_set_content,
+               newin "1.4")
 
-  _WRAP_METHOD(void add_top_bar(Gtk::Widget& widget), adw_toolbar_view_add_top_bar)
-  _WRAP_METHOD(void add_bottom_bar(Gtk::Widget& widget), adw_toolbar_view_add_bottom_bar)
+  _WRAP_METHOD(void add_top_bar(Gtk::Widget& widget), adw_toolbar_view_add_top_bar, newin "1.4")
 
-  _WRAP_METHOD(void remove(Gtk::Widget& widget), adw_toolbar_view_remove)
+  _WRAP_METHOD(void add_bottom_bar(Gtk::Widget& widget), adw_toolbar_view_add_bottom_bar,
+               newin "1.4")
 
-  _WRAP_METHOD(ToolbarView::Style get_top_bar_style() const, adw_toolbar_view_get_top_bar_style)
-  _WRAP_METHOD(void set_top_bar_style(Style style), adw_toolbar_view_set_top_bar_style)
+  _WRAP_METHOD(void remove(Gtk::Widget& widget), adw_toolbar_view_remove, newin "1.4")
+
+  _WRAP_METHOD(ToolbarView::Style get_top_bar_style() const, adw_toolbar_view_get_top_bar_style,
+               newin "1.4")
+  _WRAP_METHOD(void set_top_bar_style(Style style), adw_toolbar_view_set_top_bar_style, newin "1.4")
 
   _WRAP_METHOD(ToolbarView::Style get_bottom_bar_style() const,
-               adw_toolbar_view_get_bottom_bar_style)
-  _WRAP_METHOD(void set_bottom_bar_style(Style style), adw_toolbar_view_set_bottom_bar_style)
+               adw_toolbar_view_get_bottom_bar_style, newin "1.4")
+  _WRAP_METHOD(void set_bottom_bar_style(Style style), adw_toolbar_view_set_bottom_bar_style,
+               newin "1.4")
 
-  _WRAP_METHOD(bool get_reveal_top_bars() const, adw_toolbar_view_get_reveal_top_bars)
-  _WRAP_METHOD(void set_reveal_top_bars(bool reveal), adw_toolbar_view_set_reveal_top_bars)
+  _WRAP_METHOD(bool get_reveal_top_bars() const, adw_toolbar_view_get_reveal_top_bars, newin "1.4")
+  _WRAP_METHOD(void set_reveal_top_bars(bool reveal), adw_toolbar_view_set_reveal_top_bars,
+               newin "1.4")
 
-  _WRAP_METHOD(bool get_reveal_bottom_bars() const, adw_toolbar_view_get_reveal_bottom_bars)
-  _WRAP_METHOD(void set_reveal_bottom_bars(bool reveal), adw_toolbar_view_set_reveal_bottom_bars)
+  _WRAP_METHOD(bool get_reveal_bottom_bars() const, adw_toolbar_view_get_reveal_bottom_bars,
+               newin "1.4")
+  _WRAP_METHOD(void set_reveal_bottom_bars(bool reveal), adw_toolbar_view_set_reveal_bottom_bars,
+               newin "1.4")
 
   _WRAP_METHOD(bool get_extend_content_to_top_edge() const,
-               adw_toolbar_view_get_extend_content_to_top_edge)
+               adw_toolbar_view_get_extend_content_to_top_edge, newin "1.4")
   _WRAP_METHOD(void set_extend_content_to_top_edge(bool extend),
-               adw_toolbar_view_set_extend_content_to_top_edge)
+               adw_toolbar_view_set_extend_content_to_top_edge, newin "1.4")
 
   _WRAP_METHOD(bool get_extend_content_to_bottom_edge() const,
-               adw_toolbar_view_get_extend_content_to_bottom_edge)
+               adw_toolbar_view_get_extend_content_to_bottom_edge, newin "1.4")
   _WRAP_METHOD(void set_extend_content_to_bottom_edge(bool extend),
-               adw_toolbar_view_set_extend_content_to_bottom_edge)
+               adw_toolbar_view_set_extend_content_to_bottom_edge, newin "1.4")
 
-  _WRAP_METHOD(int get_top_bar_height() const, adw_toolbar_view_get_top_bar_height)
-  _WRAP_METHOD(int get_bottom_bar_height() const, adw_toolbar_view_get_bottom_bar_height)
+  _WRAP_METHOD(int get_top_bar_height() const, adw_toolbar_view_get_top_bar_height, newin "1.4")
+  _WRAP_METHOD(int get_bottom_bar_height() const, adw_toolbar_view_get_bottom_bar_height,
+               newin "1.4")
 
   // Properties
-  _WRAP_PROPERTY("content", Gtk::Widget*)
-  _WRAP_PROPERTY("top-bar-style", ToolbarView::Style)
-  _WRAP_PROPERTY("bottom-bar-style", ToolbarView::Style)
-  _WRAP_PROPERTY("reveal-top-bars", bool)
-  _WRAP_PROPERTY("reveal-bottom-bars", bool)
-  _WRAP_PROPERTY("extend-content-to-top-edge", bool)
-  _WRAP_PROPERTY("extend-content-to-bottom-edge", bool)
-  _WRAP_PROPERTY("top-bar-height", int)
-  _WRAP_PROPERTY("bottom-bar-height", int)
+  _WRAP_PROPERTY("content", Gtk::Widget*, newin "1.4")
+  _WRAP_PROPERTY("top-bar-style", ToolbarView::Style, newin "1.4")
+  _WRAP_PROPERTY("bottom-bar-style", ToolbarView::Style, newin "1.4")
+  _WRAP_PROPERTY("reveal-top-bars", bool, newin "1.4")
+  _WRAP_PROPERTY("reveal-bottom-bars", bool, newin "1.4")
+  _WRAP_PROPERTY("extend-content-to-top-edge", bool, newin "1.4")
+  _WRAP_PROPERTY("extend-content-to-bottom-edge", bool, newin "1.4")
+  _WRAP_PROPERTY("top-bar-height", int, newin "1.4")
+  _WRAP_PROPERTY("bottom-bar-height", int, newin "1.4")
 };
 } // namespace Adw

@@ -10,6 +10,8 @@
 
 #include <array>
 #include <cfloat>
+
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -204,13 +206,13 @@ static void test_adw_tab_view_shortcuts() {
 static void test_adw_tab_view_get_page() {
   Adw::TabView view;
 
-  Gtk::Widget* child1 = Gtk::make_managed<Gtk::Button>();
-  Gtk::Widget* child2 = Gtk::make_managed<Gtk::Button>();
-  Gtk::Widget* child3 = Gtk::make_managed<Gtk::Button>();
+  Gtk::Button child1;
+  Gtk::Button child2;
+  Gtk::Button child3;
 
-  Glib::RefPtr<Adw::TabPage> page1 = view.append_pinned(*child1);
-  Glib::RefPtr<Adw::TabPage> page2 = view.append(*child2);
-  Glib::RefPtr<Adw::TabPage> page3 = view.append(*child3);
+  Glib::RefPtr<Adw::TabPage> page1 = view.append_pinned(child1);
+  Glib::RefPtr<Adw::TabPage> page2 = view.append(child2);
+  Glib::RefPtr<Adw::TabPage> page3 = view.append(child3);
 
   g_assert_true(view.get_nth_page(0) == page1);
   g_assert_true(view.get_nth_page(1) == page2);
@@ -224,9 +226,9 @@ static void test_adw_tab_view_get_page() {
   g_assert_true(view.get_page_position(page2) == 1);
   g_assert_true(view.get_page_position(page3) == 2);
 
-  g_assert_true(page1->get_child() == child1);
-  g_assert_true(page2->get_child() == child2);
-  g_assert_true(page3->get_child() == child3);
+  g_assert_true(page1->get_child() == &child1);
+  g_assert_true(page2->get_child() == &child2);
+  g_assert_true(page3->get_child() == &child3);
 }
 
 static void test_adw_tab_view_select() {
@@ -699,12 +701,12 @@ static void test_adw_tab_view_transfer() {
   add_pages(view2, pages2, 4, 2);
   assert_page_positions(view2, pages2, 4, 2, {0, 1, 2, 3});
 
-  view1.transfer_page(pages1[1], &view2, 1);
+  view1.transfer_page(pages1[1], view2, 1);
   assert_page_positions(view1, pages1, 3, 1, {0, 2, 3});
   assert_page_positions(view2, pages2, 5, 3, {0, -1, 1, 2, 3});
   g_assert_true(view2.get_nth_page(1) == pages1[1]);
 
-  view2.transfer_page(pages2[3], &view1, 2);
+  view2.transfer_page(pages2[3], view1, 2);
   assert_page_positions(view1, pages1, 4, 1, {0, 2, -1, 3});
   assert_page_positions(view2, pages2, 4, 3, {0, -1, 1, 2});
   g_assert_true(view1.get_nth_page(2) == pages2[3]);

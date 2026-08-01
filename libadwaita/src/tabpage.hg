@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,16 +22,22 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <giomm/icon.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/accessible.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
-class TabPage : public Glib::Object {
+class TabPage : public Glib::Object, public Gtk::Accessible {
   _CLASS_GOBJECT(TabPage, AdwTabPage, ADW_TAB_PAGE, Glib::Object, GObject)
+  _IMPLEMENTS_INTERFACE(Gtk::Accessible)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
 protected:
+  // Creation
   _CTOR_DEFAULT
 
 public:
@@ -63,7 +69,7 @@ public:
 
   _WRAP_METHOD(Glib::ustring get_indicator_tooltip() const, adw_tab_page_get_indicator_tooltip,
                newin "1.2")
-  _WRAP_METHOD(void set_indicator_tooltip(const Glib::ustring& indicator_tooltip),
+  _WRAP_METHOD(void set_indicator_tooltip(const Glib::ustring& tooltip),
                adw_tab_page_set_indicator_tooltip, newin "1.2")
 
   _WRAP_METHOD(bool get_indicator_activatable() const, adw_tab_page_get_indicator_activatable)

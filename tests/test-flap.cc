@@ -8,6 +8,7 @@
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 

@@ -21,7 +21,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/actionable.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/tabview.h>
 
 namespace Adw {
@@ -37,9 +38,13 @@ public:
 
   // Methods
   _WRAP_METHOD(TabView* get_view() const, adw_tab_button_get_view, newin "1.3")
-  _WRAP_METHOD(void set_view(TabView* view), adw_tab_button_set_view, newin "1.3")
+  _WRAP_METHOD(void set_view(TabView* view = nullptr), adw_tab_button_set_view, newin "1.3")
 
   // Properties
   _WRAP_PROPERTY("view", TabView*, newin "1.3")
+
+  // Signals
+  _WRAP_SIGNAL(void clicked(), "clicked", no_default_handler, newin "1.3")
+  _WRAP_SIGNAL(void activate(), "activate", no_default_handler, newin "1.3")
 };
 } // namespace Adw

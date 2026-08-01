@@ -21,8 +21,9 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <glibmm/object.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/enums.h>
 
 namespace Adw {
 class ShortcutsItem : public Glib::Object {

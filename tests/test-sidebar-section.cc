@@ -6,6 +6,7 @@
  * Author: Alice Mikhaylenko <alicem@gnome.org>
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 

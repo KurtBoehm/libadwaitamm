@@ -21,11 +21,13 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gtkmm/widget.h>
+#include <libadwaitamm/swipeable.h>
 
 namespace Adw {
-class BottomSheet : public Gtk::Widget {
+class BottomSheet : public Gtk::Widget, public Swipeable {
   _CLASS_GTKOBJECT(BottomSheet, AdwBottomSheet, ADW_BOTTOM_SHEET, Gtk::Widget, GtkWidget)
+  _IMPLEMENTS_INTERFACE(Swipeable)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
 
@@ -35,14 +37,16 @@ public:
 
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_content() const, adw_bottom_sheet_get_content, newin "1.6")
-  _WRAP_METHOD(void set_content(Gtk::Widget* content), adw_bottom_sheet_set_content, newin "1.6")
+  _WRAP_METHOD(void set_content(Gtk::Widget* content = nullptr), adw_bottom_sheet_set_content,
+               newin "1.6")
 
   _WRAP_METHOD(Gtk::Widget* get_sheet() const, adw_bottom_sheet_get_sheet, newin "1.6")
-  _WRAP_METHOD(void set_sheet(Gtk::Widget* sheet), adw_bottom_sheet_set_sheet, newin "1.6")
+  _WRAP_METHOD(void set_sheet(Gtk::Widget* sheet = nullptr), adw_bottom_sheet_set_sheet,
+               newin "1.6")
 
   _WRAP_METHOD(Gtk::Widget* get_bottom_bar() const, adw_bottom_sheet_get_bottom_bar, newin "1.6")
-  _WRAP_METHOD(void set_bottom_bar(Gtk::Widget* bottom_bar), adw_bottom_sheet_set_bottom_bar,
-               newin "1.6")
+  _WRAP_METHOD(void set_bottom_bar(Gtk::Widget* bottom_bar = nullptr),
+               adw_bottom_sheet_set_bottom_bar, newin "1.6")
 
   _WRAP_METHOD(bool get_open() const, adw_bottom_sheet_get_open, newin "1.6")
   _WRAP_METHOD(void set_open(bool open), adw_bottom_sheet_set_open, newin "1.6")

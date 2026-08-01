@@ -21,7 +21,12 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <gdkmm/enums.h>
+#include <giomm/menumodel.h>
+#include <glibmm/refptr.h>
+#include <glibmm/value.h>
+#include <gtkmm/widget.h>
+#include <libadwaitamm/tabpage.h>
 #include <libadwaitamm/tabview.h>
 
 namespace Adw {
@@ -36,10 +41,11 @@ public:
 
   // Methods
   _WRAP_METHOD(TabView* get_view() const, adw_tab_overview_get_view, newin "1.3")
-  _WRAP_METHOD(void set_view(TabView* view), adw_tab_overview_set_view, newin "1.3")
+  _WRAP_METHOD(void set_view(TabView* view = nullptr), adw_tab_overview_set_view, newin "1.3")
 
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_tab_overview_get_child, newin "1.3")
-  _WRAP_METHOD(void set_child(Gtk::Widget* child), adw_tab_overview_set_child, newin "1.3")
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_tab_overview_set_child,
+               newin "1.3")
 
   _WRAP_METHOD(bool get_open() const, adw_tab_overview_get_open, newin "1.3")
   _WRAP_METHOD(void set_open(bool open), adw_tab_overview_set_open, newin "1.3")
@@ -102,7 +108,7 @@ public:
   _WRAP_PROPERTY("extra-drag-preload", bool, newin "1.3")
 
   // Signals
-  _WRAP_SIGNAL(TabPage* create_tab(), "create-tab", no_default_handler, newin "1.3")
+  _WRAP_SIGNAL(Glib::RefPtr<TabPage> create_tab(), "create-tab", no_default_handler, newin "1.3")
   _WRAP_SIGNAL(bool extra_drag_drop(const Glib::RefPtr<TabPage>& page, Glib::ValueBase& value),
                "extra-drag-drop", no_default_handler, newin "1.3")
   _WRAP_SIGNAL(Gdk::DragAction extra_drag_value(const Glib::RefPtr<TabPage>& page,

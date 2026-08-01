@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,7 +22,11 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <giomm/icon.h>
+#include <giomm/menumodel.h>
+#include <glibmm/refptr.h>
+#include <gtkmm/selectionmodel.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/tabpage.h>
 
 namespace Adw {
@@ -71,7 +75,7 @@ public:
   _WRAP_METHOD(void set_page_pinned(const Glib::RefPtr<TabPage>& page, bool pinned),
                adw_tab_view_set_page_pinned)
 
-  _WRAP_METHOD(Glib::RefPtr<TabPage> get_page(Gtk::Widget* child) const, adw_tab_view_get_page,
+  _WRAP_METHOD(Glib::RefPtr<TabPage> get_page(Gtk::Widget& child) const, adw_tab_view_get_page,
                refreturn)
 
   _WRAP_METHOD(Glib::RefPtr<TabPage> get_nth_page(int position) const, adw_tab_view_get_nth_page,
@@ -80,7 +84,9 @@ public:
   _WRAP_METHOD(int get_page_position(const Glib::RefPtr<TabPage>& page) const,
                adw_tab_view_get_page_position)
 
-  _WRAP_METHOD(Glib::RefPtr<TabPage> add_page(Gtk::Widget& child, const Glib::RefPtr<TabPage>& parent{:?}), adw_tab_view_add_page, refreturn)
+  _WRAP_METHOD(Glib::RefPtr<TabPage> add_page(Gtk::Widget& child,
+                                              const Glib::RefPtr<TabPage>& parent = nullptr),
+               adw_tab_view_add_page, refreturn)
 
   _WRAP_METHOD(Glib::RefPtr<TabPage> insert(Gtk::Widget& child, int position), adw_tab_view_insert,
                refreturn)
@@ -114,7 +120,7 @@ public:
   _WRAP_METHOD(bool reorder_first(const Glib::RefPtr<TabPage>& page), adw_tab_view_reorder_first)
   _WRAP_METHOD(bool reorder_last(const Glib::RefPtr<TabPage>& page), adw_tab_view_reorder_last)
 
-  _WRAP_METHOD(void transfer_page(const Glib::RefPtr<TabPage>& page, TabView* other_view,
+  _WRAP_METHOD(void transfer_page(const Glib::RefPtr<TabPage>& page, TabView& other_view,
                                   int position),
                adw_tab_view_transfer_page)
 

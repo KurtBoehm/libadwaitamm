@@ -14,7 +14,7 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
@@ -22,11 +22,15 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
-#include <gtkmm.h>
+#include <gdkmm/display.h>
+#include <gdkmm/rgba.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
 #include <libadwaitamm/accentcolor.h>
 
 namespace Adw {
+// Enumerations
 _WRAP_ENUM(ColorScheme, AdwColorScheme)
 
 class StyleManager : public Glib::Object {
@@ -35,6 +39,7 @@ class StyleManager : public Glib::Object {
   _DO_NOT_DERIVE_GTYPE
 
 protected:
+  // Creation
   _CTOR_DEFAULT
 
 public:

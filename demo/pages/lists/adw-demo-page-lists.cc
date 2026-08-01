@@ -20,8 +20,7 @@ void DemoPageLists::init_widget(Gtk::TemplateWidgetInit& i) {
 }
 
 void DemoPageLists::entry_apply_cb() {
-  auto toast = new Adw::Toast("Changes applied");
-
+  auto toast = Adw::Toast::create("Changes applied");
   g_signal_emit(gobj(), signal_add_toast, 0, toast->gobj());
 }
 } // namespace Adw

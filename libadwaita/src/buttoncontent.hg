@@ -22,7 +22,8 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
-#include <gtkmm.h>
+#include <glibmm/ustring.h>
+#include <gtkmm/widget.h>
 
 namespace Adw {
 class ButtonContent : public Gtk::Widget {

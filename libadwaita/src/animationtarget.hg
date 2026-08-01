@@ -22,7 +22,10 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
-#include <glibmm.h>
+#include <glibmm/object.h>
+#include <glibmm/refptr.h>
+#include <glibmm/ustring.h>
+#include <libadwaitamm/animationtarget.h>
 
 namespace Adw {
 class AnimationTarget : public Glib::Object {
@@ -75,12 +78,11 @@ class PropertyAnimationTarget : public AnimationTarget {
 
 protected:
   // Creation
+  _CTOR_DEFAULT
   PropertyAnimationTarget(const Glib::RefPtr<Glib::Object>& object,
                           const Glib::ustring& property_name);
   _WRAP_CTOR(PropertyAnimationTarget(const Glib::RefPtr<Glib::Object>& object, GParamSpec* pspec),
              adw_property_animation_target_new_for_pspec)
-
-  _CTOR_DEFAULT
 
 public:
   // Creation

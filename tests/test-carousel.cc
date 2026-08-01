@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -201,7 +202,7 @@ static void test_adw_carousel_scroll_params() {
   g_assert_true(default_params != nullptr);
 
   Glib::RefPtr<Adw::SpringParams> params =
-    Adw::SpringParams::create(Adw::DampingRatio{1.0}, 1.0, 100.0);
+    Adw::SpringParams::create(1.0, 1.0, 100.0);
   carousel.set_scroll_params(params);
   g_assert_true(carousel.get_scroll_params()->gobj() == params->gobj());
   g_assert_true(notified == 1);
