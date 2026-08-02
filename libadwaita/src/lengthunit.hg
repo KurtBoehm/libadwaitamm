@@ -20,19 +20,34 @@ _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
 
 #include <adwaita.h>
+#include <glibmm/refptr.h>
 #include <gtkmm/settings.h>
 
 namespace Adw {
 // Enumerations
 _WRAP_ENUM(LengthUnit, AdwLengthUnit, newin "1.4")
 
-// Functions
-inline double length_unit_to_px(LengthUnit unit, double value, Gtk::Settings* settings) {
-  return adw_length_unit_to_px(static_cast<AdwLengthUnit>(unit), value,
-                               settings ? settings->gobj() : nullptr);
-}
-inline double length_unit_from_px(LengthUnit unit, double value, Gtk::Settings* settings) {
-  return adw_length_unit_from_px(static_cast<AdwLengthUnit>(unit), value,
-                                 settings ? settings->gobj() : nullptr);
-}
+/** Converts @a value from pixels to @a unit.
+ *
+ * @newin{1,4}
+ *
+ * @param unit a length unit
+ * @param value a value in pixels
+ * @param settings settings to use, or <tt>nullptr</tt> for default settings
+ * @return the length in @a unit
+ */
+double from_px(LengthUnit unit, double value, const Glib::RefPtr<Gtk::Settings>& settings);
+_IGNORE(adw_length_unit_from_px)
+
+/** Converts @a value from @a unit to pixels.
+ *
+ * @newin{1,4}
+ *
+ * @param unit a length unit
+ * @param value a value in @a unit
+ * @param settings settings to use, or <tt>nullptr</tt> for default settings
+ * @return the length in pixels
+ */
+double to_px(LengthUnit unit, double value, const Glib::RefPtr<Gtk::Settings>& settings);
+_IGNORE(adw_length_unit_to_px)
 } // namespace Adw

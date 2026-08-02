@@ -31,19 +31,18 @@ _PINCLUDE(libadwaitamm/private/animation_p.h)
 namespace Adw {
 class SpringAnimation : public Animation {
   _CLASS_GOBJECT(SpringAnimation, AdwSpringAnimation, ADW_SPRING_ANIMATION, Animation, AdwAnimation)
-  _DO_NOT_DERIVE_GTYPE
 
 protected:
   // Creation
   _CTOR_DEFAULT
-  _WRAP_CTOR(SpringAnimation(Gtk::Widget& widget, double from, double to,
+  _WRAP_CTOR(SpringAnimation(Gtk::Widget& widget, double value_from, double value_to,
                              const Glib::RefPtr<SpringParams>& spring_params,
                              const Glib::RefPtr<AnimationTarget>& target),
              adw_spring_animation_new)
 
 public:
   // Creation
-  _WRAP_CREATE(Gtk::Widget& widget, double from, double to,
+  _WRAP_CREATE(Gtk::Widget& widget, double value_from, double value_to,
                const Glib::RefPtr<SpringParams>& spring_params,
                const Glib::RefPtr<AnimationTarget>& target)
 

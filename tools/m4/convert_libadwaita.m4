@@ -2,7 +2,6 @@ dnl Copyright (c) 2019 Roger Ferrer <rofirrim@gmail.com>,
 dnl               2026 Kurt Böhm  <kurbo96@gmail.com>
 dnl This file is part of libadwaitamm.
 
-
 dnl ============================================================================
 dnl Generic base conversions
 dnl ============================================================================
@@ -16,7 +15,9 @@ _CONVERSION(`const Glib::RefPtr<Gtk::Application>&', `GtkApplication*', __CONVER
 _CONVERSION(`GdkRGBA*', `Gdk::RGBA', `Gdk::RGBA($3)')
 
 _CONVERSION(`const char* const*', `std::vector<Glib::ustring>', `Glib::ArrayHandler<Glib::ustring>::array_to_vector($3, Glib::OWNERSHIP_NONE)')
-_CONVERSION(`const std::vector<Glib::ustring>&', `const char**', `Glib::ArrayHandler<Glib::ustring>::vector_to_array($3).data ()')
+_CONVERSION(`const std::vector<Glib::ustring>&', `const char**', `Glib::ArrayHandler<Glib::ustring>::vector_to_array($3).data()')
+
+_CONVERSION(`const std::vector<GType>&', `GType*', `Glib::ArrayHandler<GType>::vector_to_array($3).data()')
 
 dnl libadwaita's GValue-carrying signals (e.g. Adw::Sidebar::signal_drop())
 dnl declare their "value" parameter as a plain (non-const) GValue*, unlike
@@ -224,3 +225,14 @@ _CONV_INCLASS_ENUM(Adw, TabView, Shortcuts)
 _CONV_INCLASS_ENUM(Adw, Toast, Priority)
 _CONV_INCLASS_ENUM(Adw, ToolbarView, Style, AdwToolbarStyle)
 _CONV_INCLASS_ENUM(Adw, ViewSwitcher, Policy)
+
+dnl ============================================================================
+dnl Generated conversions
+dnl ============================================================================
+
+dnl Written by tools/gir_to_hg.py. Included last on purpose: m4 lets the last
+dnl definition of a conversion win, and where the generator and this file
+dnl disagree about a type it is the generator that has the ownership
+dnl annotation in front of it. Included by name, not by path: m4 resolves
+dnl includes against its -I directories, of which this one is the first.
+m4_include(`convert_libadwaitamm_generated.m4')

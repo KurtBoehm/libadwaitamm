@@ -17,11 +17,6 @@
  */
 
 namespace Adw {
-// adw_spin_row_new_with_range() is not a property-based constructor (min,
-// max and step are not GObject properties), so it can't be wrapped with
-// _WRAP_CTOR. Delegate to the generated cast constructor instead, and sink
-// the floating reference ourselves, since that constructor is normally
-// used for wrapping already-owned widgets.
 SpinRow::SpinRow(double min, double max, double step)
     : SpinRow(reinterpret_cast<AdwSpinRow*>(adw_spin_row_new_with_range(min, max, step))) {
   if (gobject_ && g_object_is_floating(gobject_)) {

@@ -59,7 +59,7 @@ public:
 
   _WRAP_METHOD(Glib::RefPtr<Gio::MenuModel> get_menu_model() const, adw_split_button_get_menu_model,
                refreturn)
-  _WRAP_METHOD(void set_menu_model(const Glib::RefPtr<Gio::MenuModel>& menu_model),
+  _WRAP_METHOD(void set_menu_model(const Glib::RefPtr<Gio::MenuModel>& menu_model = {}),
                adw_split_button_set_menu_model)
 
   _WRAP_METHOD(Gtk::Popover* get_popover() const, adw_split_button_get_popover)

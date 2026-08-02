@@ -31,7 +31,6 @@ namespace Adw {
 class PreferencesPage : public Gtk::Widget {
   _CLASS_GTKOBJECT(PreferencesPage, AdwPreferencesPage, ADW_PREFERENCES_PAGE, Gtk::Widget,
                    GtkWidget)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
@@ -48,7 +47,7 @@ public:
                newin "1.8")
 
   _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_preferences_page_get_icon_name)
-  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name),
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name{NULL}),
                adw_preferences_page_set_icon_name)
 
   _WRAP_METHOD(Glib::ustring get_title() const, adw_preferences_page_get_title)
@@ -60,11 +59,10 @@ public:
                adw_preferences_page_set_description, newin "1.4")
 
   _WRAP_METHOD(Glib::ustring get_name() const, adw_preferences_page_get_name)
-  _WRAP_METHOD(void set_name(const Glib::ustring& name), adw_preferences_page_set_name)
+  _WRAP_METHOD(void set_name(const Glib::ustring& name{NULL}), adw_preferences_page_set_name)
 
   _WRAP_METHOD(bool get_use_underline() const, adw_preferences_page_get_use_underline)
   _WRAP_METHOD(void set_use_underline(bool use_underline), adw_preferences_page_set_use_underline)
-
   _WRAP_METHOD(bool get_description_centered() const, adw_preferences_page_get_description_centered,
                newin "1.6")
   _WRAP_METHOD(void set_description_centered(bool centered),

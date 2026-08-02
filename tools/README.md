@@ -84,3 +84,50 @@ There are two separate, easily-confused “documentation” pipelines here:
    This consumes the Doxygen comments that step 1 helped fill in — it doesn’t read `libadwaita_docs.xml` directly.
 
 In short: step 1 is “how do C doc comments get into the generated C++ headers,” step 2 is “how do those C++ headers become an HTML reference manual.” Regenerating step 1’s output only matters if you’ve changed doc comments in the libadwaita C sources (e.g. after a libadwaita upgrade); step 2 rebuilds automatically from whatever’s currently in the `.hg`/`.h` files.
+
+## `gir_to_hg.py` — generating the `.hg`/`.ccg` sources themselves
+
+Everything above regenerates gmmproc’s *inputs*.
+`tools/gir_to_hg.py` generates the `libadwaita/src/*.hg` and `*.ccg` files, from `Adw-1.gir` plus the installed libadwaita headers and shared library.
+
+```sh
+tools/gir_to_hg.py
+# inspect a run without touching the tree:
+tools/gir_to_hg.py --out-dir /tmp/hg
+# one type at a time:
+tools/gir_to_hg.py --classes Sidebar,SidebarItem --out-dir /tmp/hg
+```
+
+Every gmmproc construct it emits follows [`doc/gmmproc-rules.md`](../doc/gmmproc-rules.md); the rule ids (`R1.2`, `R3.4`, …) in its comments refer to that document.
+
+The output is meant to be usable as generated, not a skeleton to fill in:
+
+* it wraps methods, constructors, properties, signals, vfuncs and enums, and picks the class macro, `_DO_NOT_DERIVE_GTYPE`/`_STRUCT_NOT_HIDDEN`/`_UNMANAGEABLE`/`_DERIVES_INITIALLY_UNOWNED` flags from what the C header and GIR actually say;
+* for the idioms gmmproc cannot express it writes the hand-written C++ into the matching `.ccg` — `Glib::ArrayHandler` array returns, counted-array parameters, reference-consuming methods, async pairs, and `bind_model`-style callback + `user_data` + `GDestroyNotify` triples (which become a public `Slot…` alias plus an `extern "C"` trampoline, as in gtkmm’s `Gtk::ListBox::bind_model()`);
+* it never declares anything it cannot also define.
+  Where no body can be generated the member is reduced to `_IGNORE` plus a comment carrying the intended signature, so nothing reaches the installed headers that would only fail at link time.
+
+Two things it reads besides the GIR:
+
+* **the installed libadwaita headers**, for the blank-line grouping between methods, for which header each enum and free function belongs to, and for `G_DECLARE_FINAL_TYPE` (GIR’s own `final="1"` is not reliable);
+* **the installed libadwaita shared library**, via `ctypes`, for the declaration order of properties and signals.
+  GIR alphabetizes both and records no source position for either, but the library knows the real order exactly: `g_object_class_list_properties()` returns pspecs sorted by the `PROP_*` enumerator, and signal ids are handed out in `g_signal_new()` order.
+  Nothing there initializes GTK, so it works headless.
+  `--no-runtime-order` skips it and falls back to heuristics if libadwaita cannot be loaded.
+
+Re-running it overwrites the tree, so review the diff.
+Existing license headers are preserved and merged across each `.hg`/`.ccg` pair rather than replaced.
+
+## Type-checking the tools
+
+The Python here is type-checked with [basedpyright](https://docs.basedpyright.com/) in `strict` mode; `pyrightconfig.json` at the repo root holds the settings, so the checker needs no arguments.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r tools/requirements-dev.txt
+.venv/bin/basedpyright
+```
+
+It runs clean, and it is worth keeping that way: it is what caught the `enum_owners` table being declared as a 2-tuple, a 3-tuple and a 4-tuple in three different signatures while actually holding 4-tuples.
+
+basedpyright's own `all` mode reports a further ~80 diagnostics, all of them either inherent to `ctypes` (`CDLL.__getattr__` is `Any` by construction) or rules this codebase deliberately does not follow — `reportImplicitStringConcatenation` fights the 88-column limit, and `reportUnusedCallResult` fires on every `list.append`. `strict` is the bar.

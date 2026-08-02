@@ -18,14 +18,13 @@ static void notify_cb() {
 
 static void check_items(const Glib::RefPtr<Adw::SidebarSection>& section,
                         std::initializer_list<Glib::ustring> titles) {
-  Glib::RefPtr<Gio::ListModel> items = section->get_items();
+  auto items = section->get_items();
 
-  g_assert_true(items->get_n_items() == titles.size());
+  g_assert_true(items.size() == titles.size());
 
   guint i = 0;
   for (const Glib::ustring& title : titles) {
-    Glib::RefPtr<Adw::SidebarItem> item =
-      std::dynamic_pointer_cast<Adw::SidebarItem>(items->get_object(i));
+    Glib::RefPtr<Adw::SidebarItem> item = items[i];
 
     g_assert_true(item == section->get_item(i));
 

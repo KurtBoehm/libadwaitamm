@@ -1,0 +1,2 @@
+# Type checker for the Python tools in this directory. See tools/README.md.
+basedpyright>=1.39

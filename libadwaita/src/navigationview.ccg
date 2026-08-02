@@ -16,33 +16,14 @@
  * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace {
-template<typename CppType, typename CType = typename CppType::BaseObjectType>
-std::vector<CppType*> listmodel_to_vector(GListModel* listmodel) {
-  if (!listmodel) {
-    return {};
-  }
-  std::vector<CppType*> result;
-  const guint n_items = g_list_model_get_n_items(listmodel);
-  for (guint pos = 0; pos < n_items; ++pos) {
-    // g_list_model_get_object() gives us a reference.
-    result.push_back(Glib::wrap((CType*)g_list_model_get_object(listmodel, pos)));
-  }
-  // The caller had a reference that's no longer needed.
-  g_object_unref(listmodel);
-  return result;
-}
-} // anonymous namespace
-
 namespace Adw {
 void NavigationView::replace(const std::vector<NavigationPage*>& pages) {
   std::vector<AdwNavigationPage*> c_pages;
   c_pages.reserve(pages.size());
-  for (auto* page : pages) {
-    c_pages.push_back(page ? page->gobj() : nullptr);
+  for (const auto& page : pages) {
+    c_pages.push_back(page->gobj());
   }
-
-  adw_navigation_view_replace(gobj(), c_pages.data(), static_cast<int>(c_pages.size()));
+  adw_navigation_view_replace(gobj(), c_pages.data(), static_cast<int>(pages.size()));
 }
 
 void NavigationView::replace_with_tags(const std::vector<Glib::ustring>& tags) {
@@ -51,7 +32,6 @@ void NavigationView::replace_with_tags(const std::vector<Glib::ustring>& tags) {
   for (const auto& tag : tags) {
     c_tags.push_back(tag.c_str());
   }
-
-  adw_navigation_view_replace_with_tags(gobj(), c_tags.data(), static_cast<int>(c_tags.size()));
+  adw_navigation_view_replace_with_tags(gobj(), c_tags.data(), static_cast<int>(tags.size()));
 }
 } // namespace Adw

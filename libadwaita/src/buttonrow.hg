@@ -37,12 +37,12 @@ public:
   // Methods
   _WRAP_METHOD(Glib::ustring get_start_icon_name() const, adw_button_row_get_start_icon_name,
                newin "1.6")
-  _WRAP_METHOD(void set_start_icon_name(const Glib::ustring& icon_name),
+  _WRAP_METHOD(void set_start_icon_name(const Glib::ustring& icon_name{NULL}),
                adw_button_row_set_start_icon_name, newin "1.6")
 
   _WRAP_METHOD(Glib::ustring get_end_icon_name() const, adw_button_row_get_end_icon_name,
                newin "1.6")
-  _WRAP_METHOD(void set_end_icon_name(const Glib::ustring& icon_name),
+  _WRAP_METHOD(void set_end_icon_name(const Glib::ustring& icon_name{NULL}),
                adw_button_row_set_end_icon_name, newin "1.6")
 
   // Properties

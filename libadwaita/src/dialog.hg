@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, 2026 Kurt Böhm <kurbo96@gmail.com>
+/* Copyright (c) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * This file is part of libadwaitamm.
  *
@@ -31,7 +31,6 @@ namespace Adw {
 class Dialog : public Gtk::Widget, public Gtk::ShortcutManager {
   _CLASS_GTKOBJECT(Dialog, AdwDialog, ADW_DIALOG, Gtk::Widget, GtkWidget)
   _IMPLEMENTS_INTERFACE(Gtk::ShortcutManager)
-  _UNMANAGEABLE
 
 public:
   // Enumerations
@@ -75,10 +74,18 @@ public:
                adw_dialog_set_default_widget, newin "1.5")
 
   _WRAP_METHOD(bool close(), adw_dialog_close, newin "1.5")
+
   _WRAP_METHOD(void force_close(), adw_dialog_force_close, newin "1.5")
 
-  _WRAP_METHOD(void add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint),
-               adw_dialog_add_breakpoint, newin "1.5")
+  /** Adds @a breakpoint to @a self.
+   *
+   * @newin{1,5}
+   *
+   * @param breakpoint the breakpoint to add
+   */
+  void add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint);
+  _IGNORE(adw_dialog_add_breakpoint)
+
   _WRAP_METHOD(Glib::RefPtr<Breakpoint> get_current_breakpoint() const,
                adw_dialog_get_current_breakpoint, refreturn, newin "1.5")
 
@@ -100,6 +107,7 @@ public:
   _WRAP_SIGNAL(void close_attempt(), "close-attempt", no_default_handler, newin "1.5")
   _WRAP_SIGNAL(void closed(), "closed", no_default_handler, newin "1.5")
 
+protected:
   // Virtual functions
   _WRAP_VFUNC(void close_attempt(), close_attempt)
   _WRAP_VFUNC(void closed(), closed)

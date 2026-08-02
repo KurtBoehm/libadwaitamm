@@ -19,6 +19,7 @@
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_IS_DEPRECATED
 _PINCLUDE(glibmm/private/object_p.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
@@ -54,7 +55,7 @@ public:
 
   _WRAP_METHOD(Glib::ustring get_name() const, adw_leaflet_page_get_name,
                deprecated "Adw::LeafletPage is deprecated in libadwaita 1.4.")
-  _WRAP_METHOD(void set_name(const Glib::ustring& name), adw_leaflet_page_set_name,
+  _WRAP_METHOD(void set_name(const Glib::ustring& name{NULL}), adw_leaflet_page_set_name,
                deprecated "Adw::LeafletPage is deprecated in libadwaita 1.4.")
 
   _WRAP_METHOD(bool get_navigatable() const, adw_leaflet_page_get_navigatable,
@@ -91,6 +92,7 @@ public:
                deprecated "Adw::Leaflet is deprecated in libadwaita 1.4.")
   _WRAP_METHOD(Glib::RefPtr<LeafletPage> prepend(Gtk::Widget& child), adw_leaflet_prepend,
                refreturn, deprecated "Adw::Leaflet is deprecated in libadwaita 1.4.")
+
   _WRAP_METHOD(Glib::RefPtr<LeafletPage> insert_child_after(Gtk::Widget& child,
                                                             Gtk::Widget* sibling = nullptr),
                adw_leaflet_insert_child_after, refreturn,
@@ -98,8 +100,10 @@ public:
   _WRAP_METHOD(void reorder_child_after(Gtk::Widget& child, Gtk::Widget* sibling = nullptr),
                adw_leaflet_reorder_child_after,
                deprecated "Adw::Leaflet is deprecated in libadwaita 1.4.")
+
   _WRAP_METHOD(void remove(Gtk::Widget& child), adw_leaflet_remove,
                deprecated "Adw::Leaflet is deprecated in libadwaita 1.4.")
+
   _WRAP_METHOD(Glib::RefPtr<LeafletPage> get_page(Gtk::Widget& child) const, adw_leaflet_get_page,
                refreturn, deprecated "Adw::Leaflet is deprecated in libadwaita 1.4.")
 
@@ -180,14 +184,11 @@ public:
   /** Returns a Gio::ListModel that contains the pages of the leaflet.
    *
    * This can be used to keep an up-to-date view. The model also implements
-   * Gtk::SelectionModel and can be used to track and change the visible
-   * page.
+   * Gtk::SelectionModel and can be used to track and change the visible page.
    *
-   * Deprecated: 1.4: See [the migration guide](migrating-to-breakpoints.html#replace-adwleaflet)
+   * @deprecated Adw::Leaflet is deprecated in libadwaita 1.4.
    *
-   * @deprecated AdwLeaflet is deprecated in libadwaita 1.4.
-   *
-   * @return A Gtk::SelectionModel for the leaflet's children.
+   * @return a Gtk::SelectionModel for the leaflet's children
    */
   Glib::RefPtr<Gtk::SelectionModel> get_pages() const;
   _IGNORE(adw_leaflet_get_pages)

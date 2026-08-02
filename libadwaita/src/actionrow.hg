@@ -29,7 +29,6 @@ _PINCLUDE(libadwaitamm/private/preferencesrow_p.h)
 namespace Adw {
 class ActionRow : public PreferencesRow {
   _CLASS_GTKOBJECT(ActionRow, AdwActionRow, ADW_ACTION_ROW, PreferencesRow, AdwPreferencesRow)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
@@ -44,9 +43,10 @@ public:
   _WRAP_METHOD(void set_subtitle(const Glib::ustring& subtitle), adw_action_row_set_subtitle)
 
   _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_action_row_get_icon_name,
-               deprecated "Use adw_action_row_add_prefix() to add an icon.")
-  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name), adw_action_row_set_icon_name,
-               deprecated "Use adw_action_row_add_prefix() to add an icon.")
+               deprecated "Use Adw::ActionRow::add_prefix() to add an icon.")
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name{NULL}),
+               adw_action_row_set_icon_name,
+               deprecated "Use Adw::ActionRow::add_prefix() to add an icon.")
 
   _WRAP_METHOD(Gtk::Widget* get_activatable_widget() const, adw_action_row_get_activatable_widget)
   _WRAP_METHOD(void set_activatable_widget(Gtk::Widget* widget = nullptr),
@@ -57,7 +57,6 @@ public:
 
   _WRAP_METHOD(int get_subtitle_lines() const, adw_action_row_get_subtitle_lines)
   _WRAP_METHOD(void set_subtitle_lines(int subtitle_lines), adw_action_row_set_subtitle_lines)
-
   _WRAP_METHOD(bool get_subtitle_selectable() const, adw_action_row_get_subtitle_selectable,
                newin "1.3")
   _WRAP_METHOD(void set_subtitle_selectable(bool subtitle_selectable),
@@ -68,7 +67,7 @@ public:
   // Properties
   _WRAP_PROPERTY("subtitle", Glib::ustring)
   _WRAP_PROPERTY("icon-name", Glib::ustring,
-                 deprecated "Use adw_action_row_add_prefix() to add an icon.")
+                 deprecated "Use Adw::ActionRow::add_prefix() to add an icon.")
   _WRAP_PROPERTY("activatable-widget", Gtk::Widget*)
   _WRAP_PROPERTY("title-lines", int)
   _WRAP_PROPERTY("subtitle-lines", int)
@@ -77,6 +76,7 @@ public:
   // Signals
   _WRAP_SIGNAL(void activated(), "activated", no_default_handler)
 
+protected:
   // Virtual functions
   _WRAP_VFUNC(void activate(), activate)
 };

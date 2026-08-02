@@ -19,13 +19,14 @@
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_IS_DEPRECATED
 _PINCLUDE(libadwaitamm/private/window_p.h)
 
 #include <adwaita.h>
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/widget.h>
-#include <libadwaitamm/navigationpage.h>
+#include <libadwaitamm/navigationview.h>
 #include <libadwaitamm/preferencespage.h>
 #include <libadwaitamm/toast.h>
 #include <libadwaitamm/window.h>
@@ -42,28 +43,26 @@ public:
 
   // Methods
   _WRAP_METHOD(void add(PreferencesPage& page), adw_preferences_window_add,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
   _WRAP_METHOD(void remove(PreferencesPage& page), adw_preferences_window_remove,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
 
   _WRAP_METHOD(PreferencesPage* get_visible_page() const, adw_preferences_window_get_visible_page,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
   _WRAP_METHOD(void set_visible_page(PreferencesPage& page),
-               adw_preferences_window_set_visible_page,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               adw_preferences_window_set_visible_page, deprecated "Use Adw::PreferencesDialog.")
 
   _WRAP_METHOD(Glib::ustring get_visible_page_name() const,
                adw_preferences_window_get_visible_page_name,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
   _WRAP_METHOD(void set_visible_page_name(const Glib::ustring& name),
                adw_preferences_window_set_visible_page_name,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
 
   _WRAP_METHOD(bool get_search_enabled() const, adw_preferences_window_get_search_enabled,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
   _WRAP_METHOD(void set_search_enabled(bool search_enabled),
-               adw_preferences_window_set_search_enabled,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               adw_preferences_window_set_search_enabled, deprecated "Use Adw::PreferencesDialog.")
 
   _WRAP_METHOD(bool get_can_navigate_back() const, adw_preferences_window_get_can_navigate_back,
                deprecated "Use Adw::NavigationPage::get_can_pop() instead.")
@@ -77,18 +76,17 @@ public:
                deprecated "Use Adw::PreferencesWindow::pop_subpage() instead.")
 
   _WRAP_METHOD(void push_subpage(NavigationPage& page), adw_preferences_window_push_subpage,
-               newin "1.4", deprecated "Use Adw::PreferencesDialog instead.")
+               newin "1.4", deprecated "Use Adw::PreferencesDialog.")
   _WRAP_METHOD(bool pop_subpage(), adw_preferences_window_pop_subpage, newin "1.4",
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
 
   _WRAP_METHOD(void add_toast(const Glib::RefPtr<Toast>& toast), adw_preferences_window_add_toast,
-               deprecated "Use Adw::PreferencesDialog instead.")
+               deprecated "Use Adw::PreferencesDialog.")
 
   // Properties
-  _WRAP_PROPERTY("visible-page", PreferencesPage*, deprecated "Use Adw::PreferencesDialog instead.")
-  _WRAP_PROPERTY("visible-page-name", Glib::ustring,
-                 deprecated "Use Adw::PreferencesDialog instead.")
-  _WRAP_PROPERTY("search-enabled", bool, deprecated "Use Adw::PreferencesDialog instead.")
-  _WRAP_PROPERTY("can-navigate-back", bool, deprecated "Use Adw::NavigationPage instead.")
+  _WRAP_PROPERTY("visible-page", PreferencesPage*, deprecated "Use Adw::PreferencesDialog.")
+  _WRAP_PROPERTY("visible-page-name", Glib::ustring, deprecated "Use Adw::PreferencesDialog.")
+  _WRAP_PROPERTY("search-enabled", bool, deprecated "Use Adw::PreferencesDialog.")
+  _WRAP_PROPERTY("can-navigate-back", bool, deprecated "Use NavigationPage::can-pop instead.")
 };
 } // namespace Adw

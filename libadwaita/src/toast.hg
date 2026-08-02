@@ -23,10 +23,8 @@ _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
 #include <glibmm/object.h>
-#include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <glibmm/variant.h>
-#include <glibmm/wrap.h>
 #include <gtkmm/widget.h>
 
 namespace Adw {
@@ -43,6 +41,10 @@ protected:
   // Creation
   _CTOR_DEFAULT
   _WRAP_CTOR(Toast(const Glib::ustring& title), adw_toast_new)
+  // Creates a new Adw::Toast. The toast will use the format string as its title. See also:
+  // Adw::Toast::create()
+  // TODO(gir_to_hg): variadic C constructor, no portable C++ forwarding form; wrap the va_list
+  // variant by hand if it is worth exposing.
   _IGNORE(adw_toast_new_format)
 
 public:
@@ -54,17 +56,24 @@ public:
   _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_toast_set_title)
 
   _WRAP_METHOD(Glib::ustring get_button_label() const, adw_toast_get_button_label)
-  _WRAP_METHOD(void set_button_label(const Glib::ustring& button_label), adw_toast_set_button_label)
+  _WRAP_METHOD(void set_button_label(const Glib::ustring& button_label{NULL}),
+               adw_toast_set_button_label)
 
   _WRAP_METHOD(Glib::ustring get_action_name() const, adw_toast_get_action_name)
-  _WRAP_METHOD(void set_action_name(const Glib::ustring& action_name), adw_toast_set_action_name)
+  _WRAP_METHOD(void set_action_name(const Glib::ustring& action_name{NULL}),
+               adw_toast_set_action_name)
 
-#m4 _CONVERSION(`GVariant*', `Glib::VariantBase', `Glib::wrap($3, true)')
   _WRAP_METHOD(Glib::VariantBase get_action_target_value() const, adw_toast_get_action_target_value)
   _WRAP_METHOD(void set_action_target_value(const Glib::VariantBase& action_target),
                adw_toast_set_action_target_value)
+  // Sets the parameter for action invocations. This is a convenience function that calls
+  // Glib::Variant::create() for @a format_string and uses the result to call
+  // Adw::Toast::set_action_target_value(). If you are setting a string-valued target and want to
+  // set the action name at the same time, you can use Adw::Toast::set_detailed_action_name().
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
   _IGNORE(adw_toast_set_action_target)
-  _WRAP_METHOD(void set_detailed_action_name(const Glib::ustring& detailed_action_name),
+  _WRAP_METHOD(void set_detailed_action_name(const Glib::ustring& detailed_action_name{NULL}),
                adw_toast_set_detailed_action_name)
 
   _WRAP_METHOD(Toast::Priority get_priority() const, adw_toast_get_priority)

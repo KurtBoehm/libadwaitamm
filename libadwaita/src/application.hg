@@ -31,17 +31,27 @@ _PINCLUDE(gtkmm/private/application_p.h)
 namespace Adw {
 class Application : public Gtk::Application {
   _CLASS_GOBJECT(Application, AdwApplication, ADW_APPLICATION, Gtk::Application, GtkApplication)
+  _CUSTOM_DTOR
 
   // Custom class initialization
   const Glib::Class& custom_class_init();
 
 protected:
-  // Lifetime management
-  _UNMANAGEABLE
-  _CUSTOM_DTOR
-
   // Creation
-  Application(const Glib::ustring& application_id, Gio::Application::Flags flags);
+  _CTOR_DEFAULT
+
+  /** Creates a new Adw::Application.
+   *
+   * If application_id is not <tt>nullptr</tt>, then it must be valid. See
+   * Gio::Application::id_is_valid().
+   *
+   * If no application ID is given then some features (most notably application
+   * uniqueness) will be disabled.
+   *
+   * @param application_id The application ID
+   * @param flags The application flags
+   */
+  explicit Application(const Glib::ustring& application_id, Gio::Application::Flags flags);
   _IGNORE(adw_application_new)
 
 public:

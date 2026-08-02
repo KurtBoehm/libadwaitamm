@@ -48,11 +48,11 @@ static void test_adw_banner_button_label() {
   g_assert_true(label == "");
 
   banner.set_button_label("");
-  g_assert_true(notified == 1);
+  g_assert_cmpint(notified, ==, 0);
 
   banner.set_button_label("Restart");
   g_assert_true(banner.get_button_label() == "Restart");
-  g_assert_true(notified == 2);
+  g_assert_cmpint(notified, ==, 1);
 }
 
 static void test_adw_banner_revealed() {

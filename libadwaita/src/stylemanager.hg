@@ -46,13 +46,14 @@ public:
   // Creation
   _WRAP_CREATE()
 
-  // Methods
+  // Factory methods
   _WRAP_METHOD(static Glib::RefPtr<StyleManager> get_default(), adw_style_manager_get_default,
                refreturn)
   _WRAP_METHOD(
     static Glib::RefPtr<StyleManager> get_for_display(const Glib::RefPtr<Gdk::Display>& display),
     adw_style_manager_get_for_display, refreturn)
 
+  // Methods
   _WRAP_METHOD(Glib::RefPtr<Gdk::Display> get_display() const, adw_style_manager_get_display,
                refreturn)
 

@@ -48,7 +48,7 @@ public:
 
   _WRAP_METHOD(Glib::RefPtr<Gtk::Filter> get_filter() const, adw_view_switcher_sidebar_get_filter,
                refreturn, newin "1.9")
-  _WRAP_METHOD(void set_filter(const Glib::RefPtr<Gtk::Filter>& filter),
+  _WRAP_METHOD(void set_filter(const Glib::RefPtr<Gtk::Filter>& filter = {}),
                adw_view_switcher_sidebar_set_filter, newin "1.9")
 
   _WRAP_METHOD(Gtk::Widget* get_placeholder() const, adw_view_switcher_sidebar_get_placeholder,
@@ -56,21 +56,11 @@ public:
   _WRAP_METHOD(void set_placeholder(Gtk::Widget* placeholder = nullptr),
                adw_view_switcher_sidebar_set_placeholder, newin "1.9")
 
-  _WRAP_METHOD(Gtk::Widget* get_prefix() const, adw_view_switcher_sidebar_get_prefix, newin "1.10")
-  _WRAP_METHOD(void set_prefix(Gtk::Widget* prefix), adw_view_switcher_sidebar_set_prefix,
-               newin "1.10")
-
-  _WRAP_METHOD(Gtk::Widget* get_suffix() const, adw_view_switcher_sidebar_get_suffix, newin "1.10")
-  _WRAP_METHOD(void set_suffix(Gtk::Widget* suffix), adw_view_switcher_sidebar_set_suffix,
-               newin "1.10")
-
   // Properties
   _WRAP_PROPERTY("stack", ViewStack*, newin "1.9")
   _WRAP_PROPERTY("mode", Sidebar::Mode, newin "1.9")
   _WRAP_PROPERTY("filter", Glib::RefPtr<Gtk::Filter>, newin "1.9")
   _WRAP_PROPERTY("placeholder", Gtk::Widget*, newin "1.9")
-  _WRAP_PROPERTY("prefix", Gtk::Widget*, newin "1.10")
-  _WRAP_PROPERTY("suffix", Gtk::Widget*, newin "1.10")
 
   // Signals
   _WRAP_SIGNAL(void activated(), "activated", no_default_handler, newin "1.9")

@@ -19,17 +19,47 @@
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_IS_DEPRECATED
+_PINCLUDE(glibmm/private/object_p.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
+#include <glibmm/object.h>
 #include <glibmm/refptr.h>
 #include <gtkmm/orientable.h>
 #include <gtkmm/selectionmodel.h>
 #include <gtkmm/widget.h>
 #include <libadwaitamm/foldthresholdpolicy.h>
-#include <libadwaitamm/squeezerpage.h>
 
 namespace Adw {
+class SqueezerPage : public Glib::Object {
+  _CLASS_GOBJECT(SqueezerPage, AdwSqueezerPage, ADW_SQUEEZER_PAGE, Glib::Object, GObject)
+  _STRUCT_NOT_HIDDEN
+  _DO_NOT_DERIVE_GTYPE
+
+protected:
+  // Creation
+  _CTOR_DEFAULT
+
+public:
+  // Creation
+  _WRAP_CREATE()
+
+  // Methods
+  _WRAP_METHOD(Gtk::Widget* get_child() const, adw_squeezer_page_get_child,
+               deprecated "Adw::SqueezerPage is deprecated in libadwaita 1.4.")
+
+  _WRAP_METHOD(bool get_enabled() const, adw_squeezer_page_get_enabled,
+               deprecated "Adw::SqueezerPage is deprecated in libadwaita 1.4.")
+  _WRAP_METHOD(void set_enabled(bool enabled), adw_squeezer_page_set_enabled,
+               deprecated "Adw::SqueezerPage is deprecated in libadwaita 1.4.")
+
+  // Properties
+  _WRAP_PROPERTY("child", Gtk::Widget*,
+                 deprecated "Adw::SqueezerPage is deprecated in libadwaita 1.4.")
+  _WRAP_PROPERTY("enabled", bool, deprecated "Adw::SqueezerPage is deprecated in libadwaita 1.4.")
+};
+
 class Squeezer : public Gtk::Widget, public Gtk::Orientable {
   _CLASS_GTKOBJECT(Squeezer, AdwSqueezer, ADW_SQUEEZER, Gtk::Widget, GtkWidget)
   _IMPLEMENTS_INTERFACE(Gtk::Orientable)
@@ -103,8 +133,17 @@ public:
   _WRAP_METHOD(void set_yalign(float yalign), adw_squeezer_set_yalign,
                deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
 
-  _WRAP_METHOD(Glib::RefPtr<Gtk::SelectionModel> get_pages() const, adw_squeezer_get_pages,
-               refreturn, deprecated "Adw::Squeezer is deprecated in libadwaita 1.4.")
+  /** Returns a Gio::ListModel that contains the pages of @a self.
+   *
+   * This can be used to keep an up-to-date view. The model also implements
+   * Gtk::SelectionModel and can be used to track the visible page.
+   *
+   * @deprecated Adw::Squeezer is deprecated in libadwaita 1.4.
+   *
+   * @return a Gtk::SelectionModel for the squeezer's children
+   */
+  Glib::RefPtr<Gtk::SelectionModel> get_pages() const;
+  _IGNORE(adw_squeezer_get_pages)
 
   // Properties
   _WRAP_PROPERTY("visible-child", Gtk::Widget*,

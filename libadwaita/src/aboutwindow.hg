@@ -19,6 +19,7 @@
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_IS_DEPRECATED
 _PINCLUDE(libadwaitamm/private/window_p.h)
 
 #include <adwaita.h>
@@ -37,201 +38,210 @@ public:
   // Creation
   _CTOR_DEFAULT
 
-  /** Creates a new AdwAboutWindow using AppStream metadata.
+  /** Creates a new Adw::AboutWindow using AppStream metadata.
    *
-   * This automatically sets several properties (application-icon,
-   * application-name, developer-name, version, website, support-url,
-   * issue-url and license-type) from the AppStream metadata found at
-   * @a appdata_resource_path.
+   * This automatically sets the following properties with the following AppStream
+   * values:
    *
-   * If @a release_notes_version is not empty, release-notes-version is set
-   * to match it, while release-notes is set from the AppStream release
+   * - Adw::AboutWindow::property_application_icon() is set from the <id>
+   * - Adw::AboutWindow::property_application_name() is set from the <name>
+   * - Adw::AboutWindow::property_developer_name() is set from the <name> within
+   *   <developer>
+   * - Adw::AboutWindow::property_version() is set from the version of the latest
+   *   release
+   * - Adw::AboutWindow::property_website() is set from the <url type="homepage">
+   * - Adw::AboutWindow::property_support_url() is set from the <url type="help">
+   * - Adw::AboutWindow::property_issue_url() is set from the <url
+   *   type="bugtracker">
+   * - Adw::AboutWindow::property_license_type() is set from the
+   *   <project_license>. If the license type retrieved from AppStream is not
+   *   listed in Gtk::License, it will be set to Gtk::License.custom.
+   *
+   * If @a release_notes_version is not <tt>nullptr</tt>,
+   * Adw::AboutWindow::property_release_notes_version() is set to match it, while
+   * Adw::AboutWindow::property_release_notes() is set from the AppStream release
    * description for that version.
    *
    * @newin{1,4}
+   * @deprecated Use Adw::AboutDialog.
    *
-   * @deprecated Use Adw::AboutDialog instead.
-   *
-   * @param appdata_resource_path The resource to use.
-   * @param release_notes_version The version to retrieve release notes for.
+   * @param resource_path The resource to use
+   * @param release_notes_version The version to retrieve release notes for
+   * @return the newly created Adw::AboutWindow
    */
-  AboutWindow(const Glib::ustring& appdata_resource_path,
-              const Glib::ustring& release_notes_version);
+  explicit AboutWindow(const Glib::ustring& resource_path,
+                       const Glib::ustring& release_notes_version);
   _IGNORE(adw_about_window_new_from_appdata)
 
   // Methods
   _WRAP_METHOD(Glib::ustring get_application_name() const, adw_about_window_get_application_name,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_application_name(const Glib::ustring& application_name),
                adw_about_window_set_application_name, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_application_icon() const, adw_about_window_get_application_icon,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_application_icon(const Glib::ustring& application_icon),
                adw_about_window_set_application_icon, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_developer_name() const, adw_about_window_get_developer_name,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_developer_name(const Glib::ustring& developer_name),
-               adw_about_window_set_developer_name, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_developer_name, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_version() const, adw_about_window_get_version, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_version(const Glib::ustring& version), adw_about_window_set_version,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_release_notes_version() const,
                adw_about_window_get_release_notes_version, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_release_notes_version(const Glib::ustring& version),
                adw_about_window_set_release_notes_version, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_release_notes() const, adw_about_window_get_release_notes,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_release_notes(const Glib::ustring& release_notes),
-               adw_about_window_set_release_notes, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_release_notes, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_comments() const, adw_about_window_get_comments, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_comments(const Glib::ustring& comments), adw_about_window_set_comments,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_website() const, adw_about_window_get_website, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_website(const Glib::ustring& website), adw_about_window_set_website,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_support_url() const, adw_about_window_get_support_url, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_support_url(const Glib::ustring& support_url),
-               adw_about_window_set_support_url, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_support_url, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_issue_url() const, adw_about_window_get_issue_url, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_issue_url(const Glib::ustring& issue_url), adw_about_window_set_issue_url,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(void add_link(const Glib::ustring& title, const Glib::ustring& url),
-               adw_about_window_add_link, newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_add_link, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_debug_info() const, adw_about_window_get_debug_info, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_debug_info(const Glib::ustring& debug_info),
-               adw_about_window_set_debug_info, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_debug_info, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_debug_info_filename() const,
                adw_about_window_get_debug_info_filename, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_debug_info_filename(const Glib::ustring& filename),
                adw_about_window_set_debug_info_filename, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(std::vector<Glib::ustring> get_developers() const, adw_about_window_get_developers,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_developers(const std::vector<Glib::ustring>& developers),
-               adw_about_window_set_developers, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_developers, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(std::vector<Glib::ustring> get_designers() const, adw_about_window_get_designers,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_designers(const std::vector<Glib::ustring>& designers),
-               adw_about_window_set_designers, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_designers, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(std::vector<Glib::ustring> get_artists() const, adw_about_window_get_artists,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_artists(const std::vector<Glib::ustring>& artists),
-               adw_about_window_set_artists, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_artists, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(std::vector<Glib::ustring> get_documenters() const, adw_about_window_get_documenters,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_documenters(const std::vector<Glib::ustring>& documenters),
-               adw_about_window_set_documenters, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               adw_about_window_set_documenters, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_translator_credits() const,
                adw_about_window_get_translator_credits, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_translator_credits(const Glib::ustring& translator_credits),
                adw_about_window_set_translator_credits, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
 
-  _WRAP_METHOD(void add_credit_section(const Glib::ustring& name,
+  _WRAP_METHOD(void add_credit_section(const Glib::ustring& name{NULL},
                                        const std::vector<Glib::ustring>& people),
-               adw_about_window_add_credit_section, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_METHOD(void add_acknowledgement_section(const Glib::ustring& name,
+               adw_about_window_add_credit_section, newin "1.2", deprecated "Use Adw::AboutDialog.")
+
+  _WRAP_METHOD(void add_acknowledgement_section(const Glib::ustring& name{NULL},
                                                 const std::vector<Glib::ustring>& people),
                adw_about_window_add_acknowledgement_section, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_copyright() const, adw_about_window_get_copyright, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_copyright(const Glib::ustring& copyright), adw_about_window_set_copyright,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Gtk::License get_license_type() const, adw_about_window_get_license_type,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_license_type(Gtk::License license_type), adw_about_window_set_license_type,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   _WRAP_METHOD(Glib::ustring get_license() const, adw_about_window_get_license, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+               deprecated "Use Adw::AboutDialog.")
   _WRAP_METHOD(void set_license(const Glib::ustring& license), adw_about_window_set_license,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 
-  _WRAP_METHOD(void add_legal_section(const Glib::ustring& title, const Glib::ustring& copyright,
-                                      Gtk::License license_type, const Glib::ustring& license),
-               adw_about_window_add_legal_section, newin "1.2",
-               deprecated "Use Adw::AboutDialog instead.")
+  _WRAP_METHOD(void add_legal_section(const Glib::ustring& title,
+                                      const Glib::ustring& copyright{NULL},
+                                      Gtk::License license_type,
+                                      const Glib::ustring& license{NULL}),
+               adw_about_window_add_legal_section, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   // Properties
-  _WRAP_PROPERTY("application-icon", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("application-name", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("developer-name", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("version", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+  _WRAP_PROPERTY("application-icon", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("application-name", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("developer-name", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("version", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_PROPERTY("release-notes-version", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("release-notes", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("comments", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("website", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("support-url", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("issue-url", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("debug-info", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
+                 deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("release-notes", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("comments", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("website", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("support-url", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("issue-url", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("debug-info", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
   _WRAP_PROPERTY("debug-info-filename", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
+                 deprecated "Use Adw::AboutDialog.")
   _WRAP_PROPERTY("developers", std::vector<Glib::ustring>, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
+                 deprecated "Use Adw::AboutDialog.")
   _WRAP_PROPERTY("designers", std::vector<Glib::ustring>, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("artists", std::vector<Glib::ustring>, deprecated "Use Adw::AboutDialog instead.")
+                 deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("artists", std::vector<Glib::ustring>, newin "1.2",
+                 deprecated "Use Adw::AboutDialog.")
   _WRAP_PROPERTY("documenters", std::vector<Glib::ustring>, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
+                 deprecated "Use Adw::AboutDialog.")
   _WRAP_PROPERTY("translator-credits", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("copyright", Glib::ustring, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("license-type", Gtk::License, newin "1.2",
-                 deprecated "Use Adw::AboutDialog instead.")
-  _WRAP_PROPERTY("license", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+                 deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("copyright", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("license-type", Gtk::License, newin "1.2", deprecated "Use Adw::AboutDialog.")
+  _WRAP_PROPERTY("license", Glib::ustring, newin "1.2", deprecated "Use Adw::AboutDialog.")
 
   // Signals
   _WRAP_SIGNAL(bool activate_link(const Glib::ustring& uri), "activate-link", no_default_handler,
-               newin "1.2", deprecated "Use Adw::AboutDialog instead.")
+               newin "1.2", deprecated "Use Adw::AboutDialog.")
 };
+
+// A convenience function for showing an application’s about window.
+// TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+// by hand if it is worth exposing.
+_IGNORE(adw_show_about_window)
+
+// A convenience function for showing an application’s about window from AppStream metadata.
+// See Adw::AboutWindow::create_from_appdata() for details.
+// TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+// by hand if it is worth exposing.
+_IGNORE(adw_show_about_window_from_appdata)
 } // namespace Adw

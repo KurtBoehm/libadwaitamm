@@ -80,7 +80,6 @@
 #include <libadwaitamm/messagedialog.h>
 #include <libadwaitamm/multilayoutview.h>
 #include <libadwaitamm/navigationdirection.h>
-#include <libadwaitamm/navigationpage.h>
 #include <libadwaitamm/navigationsplitview.h>
 #include <libadwaitamm/navigationview.h>
 #include <libadwaitamm/overlaysplitview.h>
@@ -104,7 +103,6 @@
 #include <libadwaitamm/springanimation.h>
 #include <libadwaitamm/springparams.h>
 #include <libadwaitamm/squeezer.h>
-#include <libadwaitamm/squeezerpage.h>
 #include <libadwaitamm/statuspage.h>
 #include <libadwaitamm/stylemanager.h>
 #include <libadwaitamm/swipeable.h>
@@ -113,12 +111,10 @@
 #include <libadwaitamm/tabbar.h>
 #include <libadwaitamm/tabbutton.h>
 #include <libadwaitamm/taboverview.h>
-#include <libadwaitamm/tabpage.h>
 #include <libadwaitamm/tabview.h>
 #include <libadwaitamm/timedanimation.h>
 #include <libadwaitamm/toast.h>
 #include <libadwaitamm/toastoverlay.h>
-#include <libadwaitamm/toggle.h>
 #include <libadwaitamm/togglegroup.h>
 #include <libadwaitamm/toolbarview.h>
 #include <libadwaitamm/viewstack.h>

@@ -18,17 +18,72 @@
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
+_PINCLUDE(glibmm/private/object_p.h)
 _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
+#include <glibmm/object.h>
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/orientable.h>
 #include <gtkmm/selectionmodel.h>
 #include <gtkmm/widget.h>
-#include <libadwaitamm/toggle.h>
 
 namespace Adw {
+class Toggle : public Glib::Object {
+  _CLASS_GOBJECT(Toggle, AdwToggle, ADW_TOGGLE, Glib::Object, GObject)
+  _STRUCT_NOT_HIDDEN
+  _DO_NOT_DERIVE_GTYPE
+
+protected:
+  // Creation
+  _CTOR_DEFAULT
+
+public:
+  // Creation
+  _WRAP_CREATE()
+
+  // Methods
+  _WRAP_METHOD(Glib::ustring get_name() const, adw_toggle_get_name, newin "1.7")
+  _WRAP_METHOD(void set_name(const Glib::ustring& name{NULL}), adw_toggle_set_name, newin "1.7")
+
+  _WRAP_METHOD(Glib::ustring get_label() const, adw_toggle_get_label, newin "1.7")
+  _WRAP_METHOD(void set_label(const Glib::ustring& label{NULL}), adw_toggle_set_label, newin "1.7")
+
+  _WRAP_METHOD(bool get_use_underline() const, adw_toggle_get_use_underline, newin "1.7")
+  _WRAP_METHOD(void set_use_underline(bool use_underline), adw_toggle_set_use_underline,
+               newin "1.7")
+
+  _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_toggle_get_icon_name, newin "1.7")
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name{NULL}), adw_toggle_set_icon_name,
+               newin "1.7")
+
+  _WRAP_METHOD(Glib::ustring get_tooltip() const, adw_toggle_get_tooltip, newin "1.7")
+  _WRAP_METHOD(void set_tooltip(const Glib::ustring& tooltip), adw_toggle_set_tooltip, newin "1.7")
+
+  _WRAP_METHOD(Glib::ustring get_description() const, adw_toggle_get_description, newin "1.9")
+  _WRAP_METHOD(void set_description(const Glib::ustring& description), adw_toggle_set_description,
+               newin "1.9")
+
+  _WRAP_METHOD(Gtk::Widget* get_child() const, adw_toggle_get_child, newin "1.7")
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_toggle_set_child, newin "1.7")
+
+  _WRAP_METHOD(bool get_enabled() const, adw_toggle_get_enabled, newin "1.7")
+  _WRAP_METHOD(void set_enabled(bool enabled), adw_toggle_set_enabled, newin "1.7")
+
+  _WRAP_METHOD(guint get_index() const, adw_toggle_get_index, newin "1.7")
+
+  // Properties
+  _WRAP_PROPERTY("name", Glib::ustring, newin "1.7")
+  _WRAP_PROPERTY("label", Glib::ustring, newin "1.7")
+  _WRAP_PROPERTY("use-underline", bool, newin "1.7")
+  _WRAP_PROPERTY("icon-name", Glib::ustring, newin "1.7")
+  _WRAP_PROPERTY("tooltip", Glib::ustring, newin "1.7")
+  _WRAP_PROPERTY("description", Glib::ustring, newin "1.9")
+  _WRAP_PROPERTY("child", Gtk::Widget*, newin "1.7")
+  _WRAP_PROPERTY("enabled", bool, newin "1.7")
+};
+
 class ToggleGroup : public Gtk::Widget, public Gtk::Orientable {
   _CLASS_GTKOBJECT(ToggleGroup, AdwToggleGroup, ADW_TOGGLE_GROUP, Gtk::Widget, GtkWidget)
   _IMPLEMENTS_INTERFACE(Gtk::Orientable)
@@ -40,9 +95,17 @@ public:
   _CTOR_DEFAULT
 
   // Methods
-  _WRAP_METHOD(void add(const Glib::RefPtr<Toggle>& toggle), adw_toggle_group_add, newin "1.7")
+  /** Adds a toggle to @a self.
+   *
+   * @newin{1,7}
+   *
+   * @param toggle the toggle to add
+   */
+  void add(const Glib::RefPtr<Toggle>& toggle);
+  _IGNORE(adw_toggle_group_add)
   _WRAP_METHOD(void remove(const Glib::RefPtr<Toggle>& toggle), adw_toggle_group_remove,
                newin "1.7")
+
   _WRAP_METHOD(void remove_all(), adw_toggle_group_remove_all, newin "1.7")
 
   _WRAP_METHOD(Glib::RefPtr<Toggle> get_toggle(guint index) const, adw_toggle_group_get_toggle,
@@ -56,8 +119,8 @@ public:
   _WRAP_METHOD(void set_active(guint active), adw_toggle_group_set_active, newin "1.7")
 
   _WRAP_METHOD(Glib::ustring get_active_name() const, adw_toggle_group_get_active_name, newin "1.7")
-  _WRAP_METHOD(void set_active_name(const Glib::ustring& name), adw_toggle_group_set_active_name,
-               newin "1.7")
+  _WRAP_METHOD(void set_active_name(const Glib::ustring& name{NULL}),
+               adw_toggle_group_set_active_name, newin "1.7")
 
   _WRAP_METHOD(bool get_homogeneous() const, adw_toggle_group_get_homogeneous, newin "1.7")
   _WRAP_METHOD(void set_homogeneous(bool homogeneous), adw_toggle_group_set_homogeneous,
@@ -66,6 +129,15 @@ public:
   _WRAP_METHOD(bool get_can_shrink() const, adw_toggle_group_get_can_shrink, newin "1.7")
   _WRAP_METHOD(void set_can_shrink(bool can_shrink), adw_toggle_group_set_can_shrink, newin "1.7")
 
+  /** Returns a Gio::ListModel that contains the toggles of the group.
+   *
+   * This can be used to keep an up-to-date view. The model also implements
+   * Gtk::SelectionModel and can be used to track and change the active toggle.
+   *
+   * @newin{1,7}
+   *
+   * @return a Gtk::SelectionModel for the group's toggles
+   */
   Glib::RefPtr<Gtk::SelectionModel> get_toggles() const;
   _IGNORE(adw_toggle_group_get_toggles)
 

@@ -46,7 +46,7 @@ public:
   _WRAP_METHOD(Gtk::Widget* get_content() const, adw_layout_get_content, newin "1.6")
 
   _WRAP_METHOD(Glib::ustring get_name() const, adw_layout_get_name, newin "1.6")
-  _WRAP_METHOD(void set_name(const Glib::ustring& name), adw_layout_set_name, newin "1.6")
+  _WRAP_METHOD(void set_name(const Glib::ustring& name{NULL}), adw_layout_set_name, newin "1.6")
 
   // Properties
   _WRAP_PROPERTY("content", Gtk::Widget*, newin "1.6")

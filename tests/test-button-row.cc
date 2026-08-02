@@ -27,11 +27,11 @@ static void test_adw_button_row_start_icon_name() {
   g_assert_true(name == "");
 
   row.set_start_icon_name("");
-  g_assert_true(notified == 0);
+  g_assert_cmpint(notified, ==, 1);
 
   row.set_start_icon_name("document-open-symbolic");
   g_assert_true(row.get_start_icon_name() == "document-open-symbolic");
-  g_assert_true(notified == 1);
+  g_assert_cmpint(notified, ==, 2);
 }
 
 static void test_adw_button_row_end_icon_name() {
@@ -44,11 +44,11 @@ static void test_adw_button_row_end_icon_name() {
   g_assert_true(name == "");
 
   row.set_end_icon_name("");
-  g_assert_true(notified == 0);
+  g_assert_cmpint(notified, ==, 1);
 
   row.set_end_icon_name("go-next-symbolic");
   g_assert_true(row.get_end_icon_name() == "go-next-symbolic");
-  g_assert_true(notified == 1);
+  g_assert_cmpint(notified, ==, 2);
 }
 
 static void test_adw_button_row_activated() {

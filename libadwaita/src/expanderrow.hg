@@ -29,7 +29,6 @@ _PINCLUDE(libadwaitamm/private/preferencesrow_p.h)
 namespace Adw {
 class ExpanderRow : public PreferencesRow {
   _CLASS_GTKOBJECT(ExpanderRow, AdwExpanderRow, ADW_EXPANDER_ROW, PreferencesRow, AdwPreferencesRow)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
@@ -37,9 +36,10 @@ public:
 
   // Methods
   _WRAP_METHOD(void add_action(Gtk::Widget& widget), adw_expander_row_add_action,
-               deprecated "Use ExpanderRow::add_suffix() instead.")
+               deprecated "Use Adw::ExpanderRow::add_suffix() to add a suffix.")
   _WRAP_METHOD(void add_prefix(Gtk::Widget& widget), adw_expander_row_add_prefix)
   _WRAP_METHOD(void add_suffix(Gtk::Widget& widget), adw_expander_row_add_suffix, newin "1.4")
+
   _WRAP_METHOD(void add_row(Gtk::Widget& child), adw_expander_row_add_row)
   _WRAP_METHOD(void remove(Gtk::Widget& child), adw_expander_row_remove)
 
@@ -47,9 +47,10 @@ public:
   _WRAP_METHOD(void set_subtitle(const Glib::ustring& subtitle), adw_expander_row_set_subtitle)
 
   _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_expander_row_get_icon_name,
-               deprecated "Use ExpanderRow::add_prefix() to add an icon.")
-  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name), adw_expander_row_set_icon_name,
-               deprecated "Use ExpanderRow::add_prefix() to add an icon.")
+               deprecated "Use Adw::ExpanderRow::add_prefix() to add an icon.")
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name{NULL}),
+               adw_expander_row_set_icon_name,
+               deprecated "Use Adw::ExpanderRow::add_prefix() to add an icon.")
 
   _WRAP_METHOD(bool get_expanded() const, adw_expander_row_get_expanded)
   _WRAP_METHOD(void set_expanded(bool expanded), adw_expander_row_set_expanded)
@@ -72,7 +73,7 @@ public:
   // Properties
   _WRAP_PROPERTY("subtitle", Glib::ustring)
   _WRAP_PROPERTY("icon-name", Glib::ustring,
-                 deprecated "Use ExpanderRow::add_prefix() to add an icon.")
+                 deprecated "Use Adw::ExpanderRow::add_prefix() to add an icon.")
   _WRAP_PROPERTY("expanded", bool)
   _WRAP_PROPERTY("enable-expansion", bool)
   _WRAP_PROPERTY("show-enable-switch", bool)

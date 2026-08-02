@@ -22,6 +22,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 
 #include <adwaita.h>
 #include <glibmm/object.h>
+#include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/enums.h>
 
@@ -41,11 +42,12 @@ public:
   // Creation
   _WRAP_CREATE(const Glib::ustring& title, const Glib::ustring& accelerator)
 
-  // Methods
+  // Factory methods
   _WRAP_METHOD(static Glib::RefPtr<ShortcutsItem> create_from_action(
                  const Glib::ustring& title, const Glib::ustring& action_name),
-               adw_shortcuts_item_new_from_action, refreturn, newin "1.8")
+               adw_shortcuts_item_new_from_action, newin "1.8")
 
+  // Methods
   _WRAP_METHOD(Glib::ustring get_title() const, adw_shortcuts_item_get_title, newin "1.8")
   _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_shortcuts_item_set_title,
                newin "1.8")

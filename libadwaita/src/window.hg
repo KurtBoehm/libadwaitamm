@@ -28,10 +28,9 @@ _PINCLUDE(gtkmm/private/window_p.h)
 #include <gtkmm/window.h>
 #include <libadwaitamm/breakpoint.h>
 #include <libadwaitamm/dialog.h>
+#include <libadwaitamm/listmodelview.h>
 
 namespace Adw {
-#m4 _CONVERSION(`GListModel*', `std::vector<Dialog*>', `listmodel_to_vector<Adw::Dialog>($3)')
-
 class Window : public Gtk::Window {
   _CLASS_GTKOBJECT(Window, AdwWindow, ADW_WINDOW, Gtk::Window, GtkWindow)
   _UNMANAGEABLE
@@ -44,13 +43,19 @@ public:
   _WRAP_METHOD(Gtk::Widget* get_content() const, adw_window_get_content)
   _WRAP_METHOD(void set_content(Gtk::Widget* content = nullptr), adw_window_set_content)
 
-  _WRAP_METHOD(void add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint),
-               adw_window_add_breakpoint, newin "1.4")
+  /** Adds @a breakpoint to @a self.
+   *
+   * @newin{1,4}
+   *
+   * @param breakpoint the breakpoint to add
+   */
+  void add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint);
+  _IGNORE(adw_window_add_breakpoint)
 
   _WRAP_METHOD(Glib::RefPtr<Breakpoint> get_current_breakpoint() const,
                adw_window_get_current_breakpoint, refreturn, newin "1.4")
 
-  _WRAP_METHOD(std::vector<Dialog*> get_dialogs() const, adw_window_get_dialogs, newin "1.5")
+  _WRAP_METHOD(ListModelView<Dialog> get_dialogs() const, adw_window_get_dialogs, newin "1.5")
 
   _WRAP_METHOD(Dialog* get_visible_dialog() const, adw_window_get_visible_dialog, newin "1.5")
 

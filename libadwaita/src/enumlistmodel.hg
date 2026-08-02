@@ -69,21 +69,19 @@ public:
   _WRAP_CREATE(GType enum_type)
 
   // Methods
-  _WRAP_METHOD(GType get_enum_type() const, adw_enum_list_model_get_enum_type,
-               deprecated "Use Gtk::EnumList::get_enum_type() instead.")
-  _WRAP_METHOD(guint find_position(int value) const, adw_enum_list_model_find_position,
-               deprecated "Use Gtk::EnumList::find_position() instead.")
+  _WRAP_METHOD(GType get_enum_type() const, adw_enum_list_model_get_enum_type)
+
+  _WRAP_METHOD(guint find_position(int value), adw_enum_list_model_find_position)
 
   // Properties
-  //
-  // "enum-type" and "item-type" are GType-valued. Because GType is a typedef
-  // for gsize/gulong, gmmproc would generate a Glib::Value<gulong> for them and
-  // g_object_get_property() aborts (property is G_TYPE_GTYPE, value is
-  // G_TYPE_ULONG). They are intentionally not wrapped as PropertyProxies;
-  // use get_enum_type() and Gio::ListModel::get_item_type() instead.
+  // “enum-type” is GType-valued: Glib::Value<GType> is Glib::Value<gulong>, which
+  // g_object_get_property() refuses to fill from a G_TYPE_GTYPE property. Use get_enum_type()
+  // instead.
   _IGNORE_PROPERTY("enum-type")
+  // “item-type” is GType-valued: Glib::Value<GType> is Glib::Value<gulong>, which
+  // g_object_get_property() refuses to fill from a G_TYPE_GTYPE property.
+  // Use Gio::ListModel::get_item_type() instead.
   _IGNORE_PROPERTY("item-type")
-
   _WRAP_PROPERTY("n-items", guint, newin "1.9")
 };
 } // namespace Adw

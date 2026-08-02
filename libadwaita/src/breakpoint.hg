@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, 2026 Kurt Böhm <kurbo96@gmail.com>
+/* Copyright (c) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * This file is part of libadwaitamm.
  *
@@ -25,6 +25,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <glibmm/value.h>
+#include <glibmm/vectorutils.h>
 #include <gtkmm/buildable.h>
 #include <libadwaitamm/lengthunit.h>
 
@@ -32,8 +33,6 @@ namespace Adw {
 class BreakpointCondition {
   _CLASS_BOXEDTYPE(BreakpointCondition, AdwBreakpointCondition, NONE, adw_breakpoint_condition_copy,
                    adw_breakpoint_condition_free)
-  _IGNORE(adw_breakpoint_condition_copy)
-  _IGNORE(adw_breakpoint_condition_free)
 
 public:
   // Enumerations
@@ -41,137 +40,39 @@ public:
   _WRAP_ENUM(RatioType, AdwBreakpointConditionRatioType, newin "1.4")
 
   // Factory methods
+  _WRAP_METHOD(static BreakpointCondition create_length(LengthType type, double value,
+                                                        LengthUnit unit),
+               adw_breakpoint_condition_new_length, newin "1.4")
 
-  /** Creates a condition that triggers on length changes.
-   *
-   * @newin{1,4}
-   *
-   * @param type The length type.
-   * @param value The length value.
-   * @param unit The length unit.
-   * @return The newly created condition.
-   */
-  static BreakpointCondition create_length(LengthType type, double value, LengthUnit unit);
-  _IGNORE(adw_breakpoint_condition_new_or)
+  _WRAP_METHOD(static BreakpointCondition create_ratio(RatioType type, int width, int height),
+               adw_breakpoint_condition_new_ratio, newin "1.4")
 
-  /** Creates a condition that triggers on ratio changes.
-   *
-   * The ratio is represented as @a width divided by @a height.
-   *
-   * @newin{1,4}
-   *
-   * @param type The ratio type.
-   * @param width Ratio width.
-   * @param height Ratio height.
-   * @return The newly created condition.
-   */
-  static BreakpointCondition create_ratio(RatioType type, int width, int height);
+  _WRAP_METHOD(static BreakpointCondition create_and(BreakpointCondition condition_1,
+                                                     BreakpointCondition condition_2),
+               adw_breakpoint_condition_new_and, newin "1.4")
 
-  /** Creates a condition that triggers when @a condition_1 and @a condition_2 are both
-   * true.
-   *
-   * @newin{1,4}
-   *
-   * @param condition_1 First condition.
-   * @param condition_2 Second condition.
-   * @return The newly created condition.
-   */
-  static BreakpointCondition create_and(BreakpointCondition condition_1,
-                                        BreakpointCondition condition_2);
-  _IGNORE(adw_breakpoint_condition_new_and)
+  _WRAP_METHOD(static BreakpointCondition create_or(BreakpointCondition condition_1,
+                                                    BreakpointCondition condition_2),
+               adw_breakpoint_condition_new_or, newin "1.4")
 
-  /** Creates a condition that triggers when either @a condition_1 or @a condition_2 is
-   * true.
-   *
-   * @newin{1,4}
-   *
-   * @param condition_1 First condition.
-   * @param condition_2 Second condition.
-   * @return The newly created condition.
-   */
-  static BreakpointCondition create_or(BreakpointCondition condition_1,
-                                       BreakpointCondition condition_2);
-
-  /** Parses a condition from a string.
-   *
-   * Length conditions are specified as `<type>: <value>[<unit>]`, where:
-   *
-   * - `<type>` can be `min-width`, `max-width`, `min-height` or `max-height`
-   * - `<value>` is a fractional number
-   * - `<unit>` can be `px`, `pt` or `sp`
-   *
-   * If the unit is omitted, `px` is assumed.
-   *
-   * See create_length().
-   *
-   * Examples:
-   *
-   * - `min-width: 500px`
-   * - `min-height: 400pt`
-   * - `max-width: 100sp`
-   * - `max-height: 500`
-   *
-   * Ratio conditions are specified as `<type>: <width>[/<height>]`, where:
-   *
-   * - `<type>` can be `min-aspect-ratio` or `max-aspect-ratio`
-   * - `<width>` and `<height>` are integer numbers
-   *
-   * See create_ratio().
-   *
-   * The ratio is represented as `<width>` divided by `<height>`.
-   *
-   * If `<height>` is omitted, it's assumed to be 1.
-   *
-   * Examples:
-   *
-   * - `min-aspect-ratio: 4/3`
-   * - `max-aspect-ratio: 1`
-   *
-   * The logical operators `and`, `or` can be used to compose a complex condition
-   * as follows:
-   *
-   * - `<condition> and <condition>`: the condition is true when both
-   * `<condition>`s are true, same as when using
-   * create_and()
-   * - `<condition> or <condition>`: the condition is true when either of the
-   * `<condition>`s is true, same as when using
-   * create_or()
-   *
-   * Examples:
-   *
-   * - `min-width: 400px and max-aspect-ratio: 4/3`
-   * - `max-width: 360sp or max-width: 360px`
-   *
-   * Conditions can be further nested using parentheses, for example:
-   *
-   * - `min-width: 400px and (max-aspect-ratio: 4/3 or max-height: 400px)`
-   *
-   * If parentheses are omitted, the first operator takes priority.
-   *
-   * @newin{1,4}
-   *
-   * @param str The string specifying the condition.
-   * @return The parsed condition.
-   */
-  static BreakpointCondition parse(const Glib::ustring& str);
+  _WRAP_METHOD(static BreakpointCondition parse(const Glib::ustring& str),
+               adw_breakpoint_condition_parse, newin "1.4")
 
   // Methods
   _WRAP_METHOD(Glib::ustring to_string() const, adw_breakpoint_condition_to_string, newin "1.4")
 
-  /** Releases ownership of the underlying AdwBreakpointCondition and
-   * returns it, leaving this wrapper empty.
+  /** Relinquishes ownership of the underlying instance.
    *
-   * This exists only to support create_and() and create_or(), which call
-   * adw_breakpoint_condition_new_and()/adw_breakpoint_condition_new_or() on throwaway
-   * copies of their arguments; those C functions take ownership of both conditions
-   * passed to them, so the copies must be steal()'d rather than left to free
-   * themselves normally. Not intended for use outside this file.
+   * The wrapper is left empty, so its destructor will not free the
+   * instance: use this when handing it to a C function that takes
+   * ownership of it.
+   *
+   * @return The underlying instance, now owned by the caller.
    */
-  AdwBreakpointCondition* steal() {
-    AdwBreakpointCondition* tmp = gobject_;
-    gobject_ = nullptr;
-    return tmp;
-  }
+  AdwBreakpointCondition* steal();
+
+  _IGNORE(adw_breakpoint_condition_copy)
+  _IGNORE(adw_breakpoint_condition_free)
 };
 
 class Breakpoint : public Glib::Object, public Gtk::Buildable {
@@ -198,9 +99,19 @@ public:
                                const Glib::ValueBase& value),
                adw_breakpoint_add_setter, newin "1.4")
 
-  // TODO Add adw_breakpoint_add_settersv?
+  // Adds multiple setters to @a self. See Adw::Breakpoint::add_setter().
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
   _IGNORE(adw_breakpoint_add_setters)
+  // Adds @a n_setters setters to @a self. This is a convenience function for adding multiple
+  // setters at once. See Adw::Breakpoint::add_setter(). This function is meant to be used by
+  // language bindings.
+  // TODO(gir_to_hg): takes a counted array, which no _CONVERSION can express (R4.2). Wrap by hand
+  // in the .hg/.ccg as: void add_settersv(const std::vector<Glib::RefPtr<Glib::Object>>& objects,
+  // const std::vector<Glib::ustring>& names, const std::vector<Glib::ValueBase>& values)
   _IGNORE(adw_breakpoint_add_settersv)
+  // Adds multiple setters to @a self. See Adw::Breakpoint::add_setters().
+  // TODO(gir_to_hg): parameter 'args' has an unsupported type.
   _IGNORE(adw_breakpoint_add_setters_valist)
 
   // Properties

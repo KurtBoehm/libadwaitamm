@@ -40,15 +40,15 @@ class ShortcutsSection : public Glib::Object, public Gio::ListModel, public Gtk:
 protected:
   // Creation
   _CTOR_DEFAULT
-  _WRAP_CTOR(ShortcutsSection(const Glib::ustring& title), adw_shortcuts_section_new)
+  _WRAP_CTOR(ShortcutsSection(const Glib::ustring& title{NULL}), adw_shortcuts_section_new)
 
 public:
   // Creation
-  _WRAP_CREATE(const Glib::ustring& title)
+  _WRAP_CREATE(const Glib::ustring& title{NULL})
 
   // Methods
   _WRAP_METHOD(Glib::ustring get_title() const, adw_shortcuts_section_get_title, newin "1.8")
-  _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_shortcuts_section_set_title,
+  _WRAP_METHOD(void set_title(const Glib::ustring& title{NULL}), adw_shortcuts_section_set_title,
                newin "1.8")
 
   _WRAP_METHOD(void add(const Glib::RefPtr<ShortcutsItem>& item), adw_shortcuts_section_add,
@@ -56,14 +56,10 @@ public:
 
   // Properties
   _WRAP_PROPERTY("title", Glib::ustring, newin "1.8")
-
-  // "item-type" is GType-valued. Because GType is a typedef for gsize/gulong,
-  // gmmproc would generate a Glib::Value<gulong> for it and
-  // g_object_get_property() aborts (property is G_TYPE_GTYPE, value is
-  // G_TYPE_ULONG). It is intentionally not wrapped as a PropertyProxy; use
-  // Gio::ListModel::get_item_type() instead.
+  // “item-type” is GType-valued: Glib::Value<GType> is Glib::Value<gulong>, which
+  // g_object_get_property() refuses to fill from a G_TYPE_GTYPE property.
+  // Use Gio::ListModel::get_item_type() instead.
   _IGNORE_PROPERTY("item-type")
-
-  _WRAP_PROPERTY("n-items", guint, newin "1.8")
+  _WRAP_PROPERTY("n-items", guint, newin "1.9")
 };
 } // namespace Adw

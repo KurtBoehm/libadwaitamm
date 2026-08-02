@@ -27,13 +27,12 @@ _PINCLUDE(glibmm/private/object_p.h)
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/buildable.h>
-#include <libadwaitamm/sidebaritem.h>
+#include <libadwaitamm/listmodelview.h>
+#include <sigc++/slot.h>
 
 namespace Adw {
-// Sidebar is forward-declared here (rather than fully included) to break
-// the circularity between Sidebar, SidebarSection and SidebarItem; see the
-// matching forward typedef in adw-sidebar-section.h.
 class Sidebar;
+class SidebarItem;
 
 class SidebarSection : public Glib::Object, public Gtk::Buildable {
   _CLASS_GOBJECT(SidebarSection, AdwSidebarSection, ADW_SIDEBAR_SECTION, Glib::Object, GObject)
@@ -51,63 +50,64 @@ public:
 
   // Methods
   _WRAP_METHOD(Glib::ustring get_title() const, adw_sidebar_section_get_title, newin "1.9")
-  _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_sidebar_section_set_title,
+  _WRAP_METHOD(void set_title(const Glib::ustring& title{NULL}), adw_sidebar_section_set_title,
                newin "1.9")
-
-  _WRAP_METHOD(Gtk::Widget* get_suffix() const, adw_sidebar_section_get_suffix, newin "1.10")
-  _WRAP_METHOD(void set_suffix(Gtk::Widget* suffix), adw_sidebar_section_set_suffix, newin "1.10")
 
   _WRAP_METHOD(Glib::RefPtr<Gio::MenuModel> get_menu_model() const,
                adw_sidebar_section_get_menu_model, refreturn, newin "1.9")
-  _WRAP_METHOD(void set_menu_model(const Glib::RefPtr<Gio::MenuModel>& menu_model),
+  _WRAP_METHOD(void set_menu_model(const Glib::RefPtr<Gio::MenuModel>& menu_model = {}),
                adw_sidebar_section_set_menu_model, newin "1.9")
 
-  _WRAP_METHOD(Glib::RefPtr<Gio::ListModel> get_items() const, adw_sidebar_section_get_items,
-               refreturn, newin "1.9")
+  _WRAP_METHOD(ListModelView<SidebarItem> get_items() const, adw_sidebar_section_get_items,
+               newin "1.9")
 
   _WRAP_METHOD(Glib::RefPtr<SidebarItem> get_item(guint index) const, adw_sidebar_section_get_item,
                refreturn, newin "1.9")
 
-  /** Appends @a item to the section.
+  /** Appends @a item to @a self.
    *
-   * Cannot be used while a model is bound via
-   * SidebarSection::bind_model().
+   * Cannot be used while a model is bound via Adw::SidebarSection::bind_model().
    *
    * @newin{1,9}
-   * @param item An item to append.
+   *
+   * @param item an item to append
    */
   void append(const Glib::RefPtr<SidebarItem>& item);
   _IGNORE(adw_sidebar_section_append)
 
-  /** Prepends @a item to the section.
+  /** Prepends @a item to @a self.
    *
-   * Cannot be used while a model is bound via
-   * SidebarSection::bind_model().
+   * Cannot be used while a model is bound via Adw::SidebarSection::bind_model().
    *
    * @newin{1,9}
-   * @param item An item to prepend.
+   *
+   * @param item an item to prepend
    */
   void prepend(const Glib::RefPtr<SidebarItem>& item);
   _IGNORE(adw_sidebar_section_prepend)
 
-  /** Inserts @a item at @a position in the section.
+  /** Inserts @a item at @a position to @a self.
    *
-   * If @a position is -1, or larger than the total number of items in the
-   * section, the item will be appended to the end.
+   * If @a position is -1, or larger than the total number of items in @a self,
+   * the item will be appended to the end.
    *
-   * Cannot be used while a model is bound via
-   * SidebarSection::bind_model().
+   * Cannot be used while a model is bound via Adw::SidebarSection::bind_model().
    *
    * @newin{1,9}
-   * @param item An item to insert.
-   * @param position The position to insert @a item at.
+   *
+   * @param item an item to insert
+   * @param position position to insert @a item at
    */
   void insert(const Glib::RefPtr<SidebarItem>& item, int position);
   _IGNORE(adw_sidebar_section_insert)
 
   _WRAP_METHOD(void remove(const Glib::RefPtr<SidebarItem>& item), adw_sidebar_section_remove,
                newin "1.9")
+
   _WRAP_METHOD(void remove_all(), adw_sidebar_section_remove_all, newin "1.9")
+
+  /** The type of slot bind_model() takes. */
+  using SlotCreateItem = sigc::slot<Glib::RefPtr<SidebarItem>(const Glib::RefPtr<Glib::Object>&)>;
 
   /** Binds @a model to @a self.
    *
@@ -116,49 +116,31 @@ public:
    * The contents of @a self are cleared and then filled with items that represent
    * items from @a model. @a self is updated whenever @a model changes.
    *
-   * If @a model is NULL, @a self is left empty.
+   * If @a model is <tt>nullptr</tt>, @a self is left empty.
    *
-   * Calling prepend, insert, append, remove or remove_all while a model is bound
-   * is not allowed.
+   * Calling Adw::SidebarSection::prepend(), Adw::SidebarSection::insert(),
+   * Adw::SidebarSection::append(), Adw::SidebarSection::remove() or
+   * Adw::SidebarSection::remove_all() while a model is bound is not allowed.
    *
    * Accessing items and modifying them is allowed, but the changes will be erased
    * whenever that part of the model changes, so it's not recommended.
    *
    * @newin{1,9}
+   *
    * @param model the model to be bound
-   * @param create_item_func a function that creates SidebarItem for model items,
-   * or NULL in case @a model is also NULL
-   * @param user_data user data passed to @a create_widget_func
-   * @param user_data_free_func function for freeing @a user_data
+   * @param create_item_func a function that creates Adw::SidebarItem for model
+   * items, or <tt>nullptr</tt> in case @a model is also <tt>nullptr</tt>
    */
   void bind_model(const Glib::RefPtr<Gio::ListModel>& model,
-                  const sigc::slot<Glib::RefPtr<SidebarItem>(const Glib::RefPtr<Glib::Object>&)>&
-                    slot_create_item);
+                  const SlotCreateItem& create_item_func);
   _IGNORE(adw_sidebar_section_bind_model)
 
-  /** Gets the sidebar @a self is in.
-   *
-   * @newin{1,9}
-   */
-  Sidebar* get_sidebar() const;
-  _IGNORE(adw_sidebar_section_get_sidebar)
+  _WRAP_METHOD(Sidebar* get_sidebar() const, adw_sidebar_section_get_sidebar, newin "1.9")
 
   // Properties
   _WRAP_PROPERTY("title", Glib::ustring, newin "1.9")
-  _WRAP_PROPERTY("suffix", Gtk::Widget*, newin "1.10")
   _WRAP_PROPERTY("menu-model", Glib::RefPtr<Gio::MenuModel>, newin "1.9")
   _WRAP_PROPERTY("items", Glib::RefPtr<Gio::ListModel>, newin "1.9")
-
-  /** Sidebar proxy.
-   *
-   * This can't be generated by _WRAP_PROPERTY: Sidebar can only be
-   * forward-declared here (its own header fully includes ours, to break
-   * the circularity between Sidebar, SidebarSection and SidebarItem), and
-   * gmmproc's generated property accessor needs the complete type. The
-   * proxy constructor itself does not, so this can still be hand-written.
-   *
-   * @newin{1,9}
-   */
-  Glib::PropertyProxy_ReadOnly<Sidebar*> property_sidebar() const;
+  _WRAP_PROPERTY("sidebar", Sidebar*, newin "1.9")
 };
 } // namespace Adw

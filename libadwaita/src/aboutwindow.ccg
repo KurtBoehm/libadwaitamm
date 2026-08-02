@@ -18,9 +18,13 @@
  */
 
 namespace Adw {
-AboutWindow::AboutWindow(const Glib::ustring& appdata_resource_path,
+AboutWindow::AboutWindow(const Glib::ustring& resource_path,
                          const Glib::ustring& release_notes_version)
-    : AboutWindow(ADW_ABOUT_WINDOW(adw_about_window_new_from_appdata(
-        appdata_resource_path.c_str(),
-        release_notes_version.empty() ? nullptr : release_notes_version.c_str()))) {}
+    : AboutWindow(reinterpret_cast<AdwAboutWindow*>(adw_about_window_new_from_appdata(
+        resource_path.c_str(),
+        release_notes_version.empty() ? nullptr : release_notes_version.c_str()))) {
+  if (gobject_ && g_object_is_floating(gobject_)) {
+    g_object_ref_sink(gobject_);
+  }
+}
 } // namespace Adw

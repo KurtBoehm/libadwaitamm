@@ -61,7 +61,7 @@ public:
                adw_header_bar_set_show_back_button, newin "1.4")
 
   _WRAP_METHOD(Glib::ustring get_decoration_layout() const, adw_header_bar_get_decoration_layout)
-  _WRAP_METHOD(void set_decoration_layout(const Glib::ustring& layout),
+  _WRAP_METHOD(void set_decoration_layout(const Glib::ustring& layout{NULL}),
                adw_header_bar_set_decoration_layout)
 
   _WRAP_METHOD(CenteringPolicy get_centering_policy() const, adw_header_bar_get_centering_policy)

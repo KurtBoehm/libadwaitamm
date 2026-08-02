@@ -35,9 +35,11 @@ public:
   // Enumerations
   _WRAP_ENUM(State, AdwAnimationState)
 
+protected:
   // Creation
-  // Abstract base class: no _CTOR_DEFAULT / _WRAP_CTOR().
+  _CTOR_DEFAULT
 
+public:
   // Methods
   _WRAP_METHOD(Gtk::Widget* get_widget() const, adw_animation_get_widget)
 

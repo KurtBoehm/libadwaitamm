@@ -26,51 +26,45 @@ namespace Adw {
 // Enumerations
 _WRAP_ENUM(AccentColor, AdwAccentColor, newin "1.6")
 
-// Free functions
-
-/** Converts an accent color to a Gdk::RGBA representing its background color.
+/** Converts @a self to a Gdk::RGBA representing its background color.
  *
- * The returned color is intended to be used as a background; the matching
- * foreground color is white.
+ * The matching foreground color is white.
  *
  * @newin{1,6}
  *
- * @param self An accent color.
- * @param rgba Return location for the resulting color.
+ * @param self an accent color
+ * @return color
  */
-inline void accent_color_to_rgba(AccentColor self, Gdk::RGBA& rgba) {
-  adw_accent_color_to_rgba(static_cast<AdwAccentColor>(self), rgba.gobj());
-}
+Gdk::RGBA to_rgba(AccentColor self);
+_IGNORE(adw_accent_color_to_rgba)
 
-/** Converts an accent color to a standalone Gdk::RGBA.
+/** Converts @a self to a Gdk::RGBA representing its standalone color.
  *
- * The standalone color is adjusted to ensure sufficient contrast on either
- * light or dark backgrounds: typically darker on light backgrounds, and
- * lighter on dark backgrounds.
+ * It will typically be darker for light background, and lighter for dark
+ * background, ensuring contrast.
  *
  * @newin{1,6}
  *
- * @param self An accent color.
- * @param dark Whether to calculate a standalone color for a dark background.
- * @param rgba Return location for the resulting color.
+ * @param self an accent color
+ * @param dark Whether to calculate standalone color for light or dark
+ * background
+ * @return color
  */
-inline void accent_color_to_standalone_rgba(AccentColor self, bool dark, Gdk::RGBA& rgba) {
-  adw_accent_color_to_standalone_rgba(static_cast<AdwAccentColor>(self), dark, rgba.gobj());
-}
+Gdk::RGBA to_standalone_rgba(AccentColor self, bool dark);
+_IGNORE(adw_accent_color_to_standalone_rgba)
 
-/** Adjusts a color to be suitable as a standalone color.
+/** Adjusts @a rgba to be suitable as a standalone color.
  *
- * The color is adjusted to ensure sufficient contrast on either light or dark
- * backgrounds: typically darker on light backgrounds, and lighter on dark
- * backgrounds.
+ * It will typically be darker for light background, and lighter for dark
+ * background, ensuring contrast.
  *
  * @newin{1,6}
  *
- * @param rgba A background color.
- * @param dark Whether to calculate a standalone color for a dark background.
- * @param standalone_rgba Return location for the standalone color.
+ * @param rgba a background color
+ * @param dark Whether to calculate standalone color for light or dark
+ * background
+ * @return standalone color
  */
-inline void rgba_to_standalone(const Gdk::RGBA& rgba, bool dark, Gdk::RGBA& standalone_rgba) {
-  adw_rgba_to_standalone(rgba.gobj(), dark, standalone_rgba.gobj());
-}
+Gdk::RGBA rgba_to_standalone(const Gdk::RGBA& rgba, bool dark);
+_IGNORE(adw_rgba_to_standalone)
 } // namespace Adw

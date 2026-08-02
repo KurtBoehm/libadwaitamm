@@ -18,8 +18,8 @@
 
 namespace Adw {
 namespace {
-static void alert_dialog_choose_callback(GObject* source_object, GAsyncResult* res, void* data) {
-  auto slot = static_cast<Gio::SlotAsyncReady*>(data);
+void alert_dialog_choose_callback(GObject* source_object, GAsyncResult* res, void* data) {
+  auto* slot = static_cast<Gio::SlotAsyncReady*>(data);
   auto result = Glib::wrap(res, true);
 
   try {
@@ -34,8 +34,7 @@ static void alert_dialog_choose_callback(GObject* source_object, GAsyncResult* r
 
 void AlertDialog::choose(Gtk::Widget* parent, const Glib::RefPtr<Gio::Cancellable>& cancellable,
                          const Gio::SlotAsyncReady& slot) {
-  auto slot_copy = new Gio::SlotAsyncReady(slot);
-
+  auto* slot_copy = new Gio::SlotAsyncReady(slot);
   adw_alert_dialog_choose(gobj(), parent ? parent->gobj() : nullptr, Glib::unwrap(cancellable),
                           &alert_dialog_choose_callback, slot_copy);
 }

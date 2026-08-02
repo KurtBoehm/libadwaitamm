@@ -185,7 +185,9 @@ def format_new_block(type_name: str, min_version: tuple[int, int] | None,
     return Block(type_name, [line])
 
 
-def update(cc_file: Path, hg_dir: Path, header_dir: Path, meson_file: Path):
+def update(
+    cc_file: Path, hg_dir: Path, header_dir: Path, meson_file: Path
+) -> tuple[str, list[str], list[str], list[str]]:
     warnings: list[str] = []
     header_macros = parse_header_macros(header_dir)
     wanted = parse_wanted_types(hg_dir)
@@ -206,7 +208,7 @@ def update(cc_file: Path, hg_dir: Path, header_dir: Path, meson_file: Path):
     existing_types = {b.type_name for b in blocks if b.type_name}
 
     candidates = sorted(set(wanted) - existing_types)
-    added = []
+    added: list[str] = []
     for t in candidates:
         if t in header_macros:
             added.append(t)

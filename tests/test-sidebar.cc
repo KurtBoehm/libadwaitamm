@@ -60,7 +60,7 @@ static void check_items(const Adw::Sidebar& sidebar, guint selected,
 
 static void check_sections(const Adw::Sidebar& sidebar,
                            std::initializer_list<Glib::ustring> titles) {
-  std::vector<Glib::RefPtr<Adw::SidebarSection>> sections = sidebar.get_sections();
+  auto sections = sidebar.get_sections();
   Glib::RefPtr<Gtk::SelectionModel> items = sidebar.get_items();
   Glib::RefPtr<Gio::ListModel> items_model = std::dynamic_pointer_cast<Gio::ListModel>(items);
   Glib::RefPtr<Gtk::SectionModel> items_sections =
@@ -72,17 +72,16 @@ static void check_sections(const Adw::Sidebar& sidebar,
   guint section_start = 0;
   for (const Glib::ustring& title : titles) {
     Glib::RefPtr<Adw::SidebarSection> section = sections[i];
-    Glib::RefPtr<Gio::ListModel> section_items = section->get_items();
+    auto section_items = section->get_items();
 
     g_assert_true(section == sidebar.get_section(i));
 
     g_assert_true(section->get_title() == title);
     g_assert_true(section->get_sidebar() == &sidebar);
 
-    guint n_items = section_items->get_n_items();
+    guint n_items = section_items.size();
     for (guint j = 0; j < n_items; j++) {
-      Glib::RefPtr<Adw::SidebarItem> item1 =
-        std::dynamic_pointer_cast<Adw::SidebarItem>(section_items->get_object(j));
+      Glib::RefPtr<Adw::SidebarItem> item1 = section_items[j];
       Glib::RefPtr<Adw::SidebarItem> item2 =
         std::dynamic_pointer_cast<Adw::SidebarItem>(items_model->get_object(section_start + j));
 

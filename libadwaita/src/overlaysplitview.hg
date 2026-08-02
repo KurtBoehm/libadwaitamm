@@ -95,11 +95,11 @@ public:
                adw_overlay_split_view_set_sidebar_width_unit, newin "1.4")
 
   // Properties
-  _WRAP_PROPERTY("sidebar", Gtk::Widget*, newin "1.4")
   _WRAP_PROPERTY("content", Gtk::Widget*, newin "1.4")
-  _WRAP_PROPERTY("collapsed", bool, newin "1.4")
+  _WRAP_PROPERTY("sidebar", Gtk::Widget*, newin "1.4")
   _WRAP_PROPERTY("sidebar-position", Gtk::PackType, newin "1.4")
   _WRAP_PROPERTY("show-sidebar", bool, newin "1.4")
+  _WRAP_PROPERTY("collapsed", bool, newin "1.4")
   _WRAP_PROPERTY("pin-sidebar", bool, newin "1.4")
   _WRAP_PROPERTY("enable-show-gesture", bool, newin "1.4")
   _WRAP_PROPERTY("enable-hide-gesture", bool, newin "1.4")

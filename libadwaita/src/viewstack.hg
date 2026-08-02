@@ -51,16 +51,16 @@ public:
   _WRAP_METHOD(Gtk::Widget* get_child() const, adw_view_stack_page_get_child)
 
   _WRAP_METHOD(Glib::ustring get_name() const, adw_view_stack_page_get_name)
-  _WRAP_METHOD(void set_name(const Glib::ustring& name), adw_view_stack_page_set_name)
+  _WRAP_METHOD(void set_name(const Glib::ustring& name{NULL}), adw_view_stack_page_set_name)
 
   _WRAP_METHOD(Glib::ustring get_title() const, adw_view_stack_page_get_title)
-  _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_view_stack_page_set_title)
+  _WRAP_METHOD(void set_title(const Glib::ustring& title{NULL}), adw_view_stack_page_set_title)
 
   _WRAP_METHOD(bool get_use_underline() const, adw_view_stack_page_get_use_underline)
   _WRAP_METHOD(void set_use_underline(bool use_underline), adw_view_stack_page_set_use_underline)
 
   _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_view_stack_page_get_icon_name)
-  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name),
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name{NULL}),
                adw_view_stack_page_set_icon_name)
 
   _WRAP_METHOD(bool get_needs_attention() const, adw_view_stack_page_get_needs_attention)
@@ -79,7 +79,7 @@ public:
 
   _WRAP_METHOD(Glib::ustring get_section_title() const, adw_view_stack_page_get_section_title,
                newin "1.9")
-  _WRAP_METHOD(void set_section_title(const Glib::ustring& section_title),
+  _WRAP_METHOD(void set_section_title(const Glib::ustring& section_title{NULL}),
                adw_view_stack_page_set_section_title, newin "1.9")
 
   // Properties
@@ -106,13 +106,15 @@ public:
 
   // Methods
   _WRAP_METHOD(Glib::RefPtr<ViewStackPage> add(Gtk::Widget& child), adw_view_stack_add, refreturn)
-  _WRAP_METHOD(Glib::RefPtr<ViewStackPage> add_named(Gtk::Widget& child, const Glib::ustring& name),
+  _WRAP_METHOD(Glib::RefPtr<ViewStackPage> add_named(Gtk::Widget& child,
+                                                     const Glib::ustring& name{NULL}),
                adw_view_stack_add_named, refreturn)
-  _WRAP_METHOD(Glib::RefPtr<ViewStackPage> add_titled(Gtk::Widget& child, const Glib::ustring& name,
+  _WRAP_METHOD(Glib::RefPtr<ViewStackPage> add_titled(Gtk::Widget& child,
+                                                      const Glib::ustring& name{NULL},
                                                       const Glib::ustring& title),
                adw_view_stack_add_titled, refreturn)
   _WRAP_METHOD(Glib::RefPtr<ViewStackPage> add_titled_with_icon(Gtk::Widget& child,
-                                                                const Glib::ustring& name,
+                                                                const Glib::ustring& name{NULL},
                                                                 const Glib::ustring& title,
                                                                 const Glib::ustring& icon_name),
                adw_view_stack_add_titled_with_icon, refreturn, newin "1.2")
@@ -151,8 +153,20 @@ public:
   _WRAP_METHOD(bool get_transition_running() const, adw_view_stack_get_transition_running,
                newin "1.7")
 
-  _WRAP_METHOD(Glib::RefPtr<Gtk::SelectionModel> get_pages() const, adw_view_stack_get_pages,
-               refreturn)
+  /** Returns a Gio::ListModel that contains the pages of the stack.
+   *
+   * This can be used to keep an up-to-date view.
+   *
+   * The model implements Gtk::SectionModel and creates sections based on
+   * Adw::ViewStackPage::property_starts_section() values.
+   *
+   * The model also implements Gtk::SelectionModel and can be used to track and
+   * change the visible page.
+   *
+   * @return a Gtk::SelectionModel for the stack's children
+   */
+  Glib::RefPtr<Gtk::SelectionModel> get_pages() const;
+  _IGNORE(adw_view_stack_get_pages)
 
   // Properties
   _WRAP_PROPERTY("hhomogeneous", bool)
@@ -191,7 +205,10 @@ public:
                adw_view_stack_pages_set_selected_page, newin "1.4")
 
   // Properties
-  _WRAP_PROPERTY("item-type", GType, newin "1.9")
+  // “item-type” is GType-valued: Glib::Value<GType> is Glib::Value<gulong>, which
+  // g_object_get_property() refuses to fill from a G_TYPE_GTYPE property.
+  // Use Gio::ListModel::get_item_type() instead.
+  _IGNORE_PROPERTY("item-type")
   _WRAP_PROPERTY("n-items", guint, newin "1.9")
   _WRAP_PROPERTY("selected-page", Glib::RefPtr<ViewStackPage>, newin "1.4")
 };

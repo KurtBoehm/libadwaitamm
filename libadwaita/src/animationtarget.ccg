@@ -17,30 +17,30 @@
  * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <adwaita.h>
-#include <glibmm.h>
-
 namespace Adw {
-// CallbackAnimationTarget
-void CallbackAnimationTarget::callback_function(double value, gpointer user_data) {
-  auto the_slot = static_cast<SlotTarget*>(user_data);
+namespace {
+void callback_animation_target_callback_callback(double value, gpointer user_data) {
+  auto& slot = *static_cast<sigc::slot<void(double)>*>(user_data);
   try {
-    (*the_slot)(value);
+    slot(value);
   } catch (...) {
     Glib::exception_handlers_invoke();
   }
 }
+} // anonymous namespace
 
-CallbackAnimationTarget::CallbackAnimationTarget(const SlotTarget& slot_target) {
-  auto slot_copy = new SlotTarget(slot_target);
-  gobject_ = G_OBJECT(adw_callback_animation_target_new(callback_function, slot_copy,
-                                                        Glib::destroy_notify_delete<SlotTarget>));
+CallbackAnimationTarget::CallbackAnimationTarget(const sigc::slot<void(double)>& callback)
+    : Glib::ObjectBase(nullptr) {
+  auto* slot_copy = new sigc::slot<void(double)>(callback);
+  gobject_ = G_OBJECT(
+    adw_callback_animation_target_new(&callback_animation_target_callback_callback, slot_copy,
+                                      Glib::destroy_notify_delete<sigc::slot<void(double)>>));
 }
 
-// PropertyAnimationTarget
 PropertyAnimationTarget::PropertyAnimationTarget(const Glib::RefPtr<Glib::Object>& object,
                                                  const Glib::ustring& property_name)
-    : _CONSTRUCT(
-        "object", Glib::unwrap(object), "pspec",
-        g_object_class_find_property(G_OBJECT_GET_CLASS(object->gobj()), property_name.c_str())) {}
+    : Glib::ObjectBase(nullptr) {
+  gobject_ =
+    G_OBJECT(adw_property_animation_target_new(Glib::unwrap(object), property_name.c_str()));
+}
 } // namespace Adw

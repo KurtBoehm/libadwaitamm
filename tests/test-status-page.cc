@@ -23,18 +23,18 @@ static void test_adw_status_page_icon_name() {
   g_assert_true(icon_name == "");
 
   status_page.set_icon_name("");
-  g_assert_cmpint(notified, ==, 1);
+  g_assert_cmpint(notified, ==, 0);
 
   status_page.set_icon_name("some-icon-symbolic");
   g_assert_true(status_page.get_icon_name() == "some-icon-symbolic");
-  g_assert_cmpint(notified, ==, 2);
+  g_assert_cmpint(notified, ==, 1);
 
   status_page.set_icon_name("some-icon-symbolic");
-  g_assert_cmpint(notified, ==, 2);
+  g_assert_cmpint(notified, ==, 1);
 
   status_page.set_property<Glib::ustring>("icon-name", "other-icon-symbolic");
   g_assert_true(status_page.get_icon_name() == "other-icon-symbolic");
-  g_assert_cmpint(notified, ==, 3);
+  g_assert_cmpint(notified, ==, 2);
 }
 
 static void test_adw_status_page_title() {
@@ -68,15 +68,15 @@ static void test_adw_status_page_description() {
   g_assert_true(description == "");
 
   status_page.set_description("");
-  g_assert_true(notified == 0);
+  g_assert_true(notified == 1);
 
   status_page.set_description("Some description");
   g_assert_true(status_page.get_description() == "Some description");
-  g_assert_true(notified == 1);
+  g_assert_true(notified == 2);
 
   status_page.set_property<Glib::ustring>("description", "Other description");
   g_assert_true(status_page.get_description() == "Other description");
-  g_assert_true(notified == 2);
+  g_assert_true(notified == 3);
 }
 
 int main(int argc, char* argv[]) {

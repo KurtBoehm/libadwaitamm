@@ -14,13 +14,13 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 namespace Adw {
 namespace {
-static void message_dialog_choose_callback(GObject* source_object, GAsyncResult* res, void* data) {
-  auto slot = static_cast<Gio::SlotAsyncReady*>(data);
+void message_dialog_choose_callback(GObject* source_object, GAsyncResult* res, void* data) {
+  auto* slot = static_cast<Gio::SlotAsyncReady*>(data);
   auto result = Glib::wrap(res, true);
 
   try {
@@ -35,8 +35,7 @@ static void message_dialog_choose_callback(GObject* source_object, GAsyncResult*
 
 void MessageDialog::choose(const Glib::RefPtr<Gio::Cancellable>& cancellable,
                            const Gio::SlotAsyncReady& slot) {
-  auto slot_copy = new Gio::SlotAsyncReady(slot);
-
+  auto* slot_copy = new Gio::SlotAsyncReady(slot);
   adw_message_dialog_choose(gobj(), Glib::unwrap(cancellable), &message_dialog_choose_callback,
                             slot_copy);
 }

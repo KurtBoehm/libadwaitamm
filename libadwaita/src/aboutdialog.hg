@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, 2026 Kurt Böhm <kurbo96@gmail.com>
+/* Copyright (c) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * This file is part of libadwaitamm.
  *
@@ -30,13 +30,12 @@ class AboutDialog : public Dialog {
   _CLASS_GTKOBJECT(AboutDialog, AdwAboutDialog, ADW_ABOUT_DIALOG, Dialog, AdwDialog)
   _STRUCT_NOT_HIDDEN
   _DO_NOT_DERIVE_GTYPE
-  _UNMANAGEABLE
 
 public:
   // Creation
   _CTOR_DEFAULT
   _WRAP_CTOR(AboutDialog(const Glib::ustring& appdata_resource_path,
-                         const Glib::ustring& release_notes_version),
+                         const Glib::ustring& release_notes_version{NULL}),
              adw_about_dialog_new_from_appdata)
 
   // Methods
@@ -125,10 +124,11 @@ public:
   _WRAP_METHOD(void set_translator_credits(const Glib::ustring& translator_credits),
                adw_about_dialog_set_translator_credits, newin "1.5")
 
-  _WRAP_METHOD(void add_credit_section(const Glib::ustring& name,
+  _WRAP_METHOD(void add_credit_section(const Glib::ustring& name{NULL},
                                        const std::vector<Glib::ustring>& people),
                adw_about_dialog_add_credit_section, newin "1.5")
-  _WRAP_METHOD(void add_acknowledgement_section(const Glib::ustring& name,
+
+  _WRAP_METHOD(void add_acknowledgement_section(const Glib::ustring& name{NULL},
                                                 const std::vector<Glib::ustring>& people),
                adw_about_dialog_add_acknowledgement_section, newin "1.5")
 
@@ -145,14 +145,11 @@ public:
   _WRAP_METHOD(void set_license(const Glib::ustring& license), adw_about_dialog_set_license,
                newin "1.5")
 
-  _WRAP_METHOD(void add_legal_section(const Glib::ustring& title, const Glib::ustring& copyright,
-                                      Gtk::License license_type, const Glib::ustring& license),
+  _WRAP_METHOD(void add_legal_section(const Glib::ustring& title,
+                                      const Glib::ustring& copyright{NULL},
+                                      Gtk::License license_type,
+                                      const Glib::ustring& license{NULL}),
                adw_about_dialog_add_legal_section, newin "1.5")
-
-  _WRAP_METHOD(Glib::ustring get_other_apps_title() const, adw_about_dialog_get_other_apps_title,
-               newin "1.10")
-  _WRAP_METHOD(void set_other_apps_title(const Glib::ustring& title),
-               adw_about_dialog_set_other_apps_title, newin "1.10")
 
   _WRAP_METHOD(void add_other_app(const Glib::ustring& appid, const Glib::ustring& name,
                                   const Glib::ustring& summary),
@@ -160,8 +157,8 @@ public:
 
   // Properties
   _WRAP_PROPERTY("appdata-resource-path", Glib::ustring, newin "1.9")
-  _WRAP_PROPERTY("application-name", Glib::ustring, newin "1.5")
   _WRAP_PROPERTY("application-icon", Glib::ustring, newin "1.5")
+  _WRAP_PROPERTY("application-name", Glib::ustring, newin "1.5")
   _WRAP_PROPERTY("developer-name", Glib::ustring, newin "1.5")
   _WRAP_PROPERTY("version", Glib::ustring, newin "1.5")
   _WRAP_PROPERTY("release-notes-version", Glib::ustring, newin "1.5")
@@ -180,10 +177,20 @@ public:
   _WRAP_PROPERTY("copyright", Glib::ustring, newin "1.5")
   _WRAP_PROPERTY("license-type", Gtk::License, newin "1.5")
   _WRAP_PROPERTY("license", Glib::ustring, newin "1.5")
-  _WRAP_PROPERTY("other-apps-title", Glib::ustring, newin "1.10")
 
   // Signals
   _WRAP_SIGNAL(bool activate_link(const Glib::ustring& uri), "activate-link", no_default_handler,
                newin "1.5")
 };
+
+// A convenience function for showing an application’s about dialog.
+// TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+// by hand if it is worth exposing.
+_IGNORE(adw_show_about_dialog)
+
+// A convenience function for showing an application’s about dialog from AppStream metadata.
+// See Adw::AboutDialog::create_from_appdata() for details.
+// TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+// by hand if it is worth exposing.
+_IGNORE(adw_show_about_dialog_from_appdata)
 } // namespace Adw

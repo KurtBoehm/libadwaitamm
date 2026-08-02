@@ -24,5 +24,6 @@ _CONFIGINCLUDE(libadwaitammconfig.h)
 
 namespace Adw {
 // Enumerations
-_WRAP_ENUM(FoldThresholdPolicy, AdwFoldThresholdPolicy)
+_WRAP_ENUM(FoldThresholdPolicy, AdwFoldThresholdPolicy,
+           deprecated "Stop using AdwLeaflet and AdwFlap.")
 } // namespace Adw

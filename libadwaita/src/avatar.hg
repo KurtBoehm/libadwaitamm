@@ -37,28 +37,28 @@ class Avatar : public Gtk::Widget {
 public:
   // Creation
   _CTOR_DEFAULT
-  _WRAP_CTOR(Avatar(int size, const Glib::ustring& text, bool show_initials), adw_avatar_new)
+  _WRAP_CTOR(Avatar(int size, const Glib::ustring& text{NULL}, bool show_initials), adw_avatar_new)
 
   // Methods
   _WRAP_METHOD(Glib::ustring get_icon_name() const, adw_avatar_get_icon_name)
-  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name), adw_avatar_set_icon_name)
+  _WRAP_METHOD(void set_icon_name(const Glib::ustring& icon_name{NULL}), adw_avatar_set_icon_name)
 
   _WRAP_METHOD(Glib::ustring get_text() const, adw_avatar_get_text)
-  _WRAP_METHOD(void set_text(const Glib::ustring& text), adw_avatar_set_text)
+  _WRAP_METHOD(void set_text(const Glib::ustring& text{NULL}), adw_avatar_set_text)
 
   _WRAP_METHOD(bool get_show_initials() const, adw_avatar_get_show_initials)
   _WRAP_METHOD(void set_show_initials(bool show_initials), adw_avatar_set_show_initials)
 
   _WRAP_METHOD(Glib::RefPtr<Gdk::Paintable> get_custom_image() const, adw_avatar_get_custom_image,
                refreturn)
-  _WRAP_METHOD(void set_custom_image(const Glib::RefPtr<Gdk::Paintable>& custom_image),
+  _WRAP_METHOD(void set_custom_image(const Glib::RefPtr<Gdk::Paintable>& custom_image = {}),
                adw_avatar_set_custom_image)
 
   _WRAP_METHOD(int get_size() const, adw_avatar_get_size)
   _WRAP_METHOD(void set_size(int size), adw_avatar_set_size)
 
   _WRAP_METHOD(Glib::RefPtr<Gdk::Texture> draw_to_texture(int scale_factor),
-               adw_avatar_draw_to_texture, refreturn)
+               adw_avatar_draw_to_texture)
 
   // Properties
   _WRAP_PROPERTY("icon-name", Glib::ustring)

@@ -23,9 +23,8 @@ _PINCLUDE(libadwaitamm/private/dialog_p.h)
 #include <adwaita.h>
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
-#include <gtkmm/widget.h>
 #include <libadwaitamm/dialog.h>
-#include <libadwaitamm/navigationpage.h>
+#include <libadwaitamm/navigationview.h>
 #include <libadwaitamm/preferencespage.h>
 #include <libadwaitamm/toast.h>
 
@@ -33,7 +32,6 @@ namespace Adw {
 class PreferencesDialog : public Dialog {
   _CLASS_GTKOBJECT(PreferencesDialog, AdwPreferencesDialog, ADW_PREFERENCES_DIALOG, Dialog,
                    AdwDialog)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation

@@ -109,7 +109,7 @@ def find_class_blocks(text: str) -> Iterable[tuple[str, str]]:
             i += 1
         depth = lines[i].count("{") - lines[i].count("}") if i < n else 0
         i += 1
-        block_lines = []
+        block_lines: list[str] = []
         while i < n and depth > 0:
             depth += lines[i].count("{") - lines[i].count("}")
             if depth <= 0:
@@ -202,7 +202,7 @@ def generate(headers: list[str]) -> tuple[str, int]:
         if not path.is_file() or path.name.endswith("-private.h"):
             continue
         text = path.read_text()
-        entries = []
+        entries: list[str] = []
         for class_name, block in find_class_blocks(text):
             for ret, name, params in parse_vfuncs(block):
                 entries.append(format_vfunc(class_name, ret, name, params))

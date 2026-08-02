@@ -16,33 +16,30 @@
  * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <glibmm.h>
-#include <gtkmm.h>
 #include <libadwaitamm/sidebar.h>
+#include <libadwaitamm/sidebaritem.h>
 
+namespace Adw {
 namespace {
-using SlotCreateItem =
-  sigc::slot<Glib::RefPtr<Adw::SidebarItem>(const Glib::RefPtr<Glib::Object>&)>;
-
-AdwSidebarItem* sidebar_section_create_item_callback(gpointer item, gpointer user_data) {
-  auto slot = static_cast<SlotCreateItem*>(user_data);
+extern "C" {
+AdwSidebarItem* sidebar_section_create_item_func_callback(gpointer item, gpointer user_data) {
+  auto* slot = static_cast<SidebarSection::SlotCreateItem*>(user_data);
 
   try {
-    Glib::RefPtr<Adw::SidebarItem> new_item =
-      (*slot)(Glib::wrap(static_cast<GObject*>(item), true));
-    return static_cast<AdwSidebarItem*>(g_object_ref(new_item->gobj()));
+    auto result = (*slot)(Glib::wrap(static_cast<GObject*>(item), true));
+    return static_cast<AdwSidebarItem*>(g_object_ref(result->gobj()));
   } catch (...) {
     Glib::exception_handlers_invoke();
   }
   return nullptr;
 }
 
-void sidebar_section_create_item_callback_destroy(gpointer data) {
-  delete static_cast<SlotCreateItem*>(data);
+void sidebar_section_create_item_func_callback_destroy(gpointer data) {
+  delete static_cast<SidebarSection::SlotCreateItem*>(data);
 }
+} // extern "C"
 } // anonymous namespace
 
-namespace Adw {
 void SidebarSection::append(const Glib::RefPtr<SidebarItem>& item) {
   // adw_sidebar_section_append() takes ownership of the reference passed to it.
   adw_sidebar_section_append(gobj(), static_cast<AdwSidebarItem*>(g_object_ref(item->gobj())));
@@ -60,17 +57,10 @@ void SidebarSection::insert(const Glib::RefPtr<SidebarItem>& item, int position)
 }
 
 void SidebarSection::bind_model(const Glib::RefPtr<Gio::ListModel>& model,
-                                const SlotCreateItem& slot_create_item) {
-  auto slot_copy = new SlotCreateItem(slot_create_item);
-  adw_sidebar_section_bind_model(gobj(), Glib::unwrap(model), &sidebar_section_create_item_callback,
-                                 slot_copy, &sidebar_section_create_item_callback_destroy);
-}
-
-Sidebar* SidebarSection::get_sidebar() const {
-  return Glib::wrap(adw_sidebar_section_get_sidebar(const_cast<AdwSidebarSection*>(gobj())));
-}
-
-Glib::PropertyProxy_ReadOnly<Sidebar*> SidebarSection::property_sidebar() const {
-  return Glib::PropertyProxy_ReadOnly<Sidebar*>(this, "sidebar");
+                                const SlotCreateItem& create_item_func) {
+  auto* slot_copy = new SlotCreateItem(create_item_func);
+  adw_sidebar_section_bind_model(gobj(), Glib::unwrap(model),
+                                 &sidebar_section_create_item_func_callback, slot_copy,
+                                 &sidebar_section_create_item_func_callback_destroy);
 }
 } // namespace Adw

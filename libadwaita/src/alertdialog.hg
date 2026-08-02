@@ -34,16 +34,16 @@ _WRAP_ENUM(ResponseAppearance, AdwResponseAppearance, newin "1.2")
 
 class AlertDialog : public Dialog {
   _CLASS_GTKOBJECT(AlertDialog, AdwAlertDialog, ADW_ALERT_DIALOG, Dialog, AdwDialog)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
-  _WRAP_CTOR(AlertDialog(const Glib::ustring& heading, const Glib::ustring& body),
+  _CTOR_DEFAULT
+  _WRAP_CTOR(AlertDialog(const Glib::ustring& heading{NULL}, const Glib::ustring& body{NULL}),
              adw_alert_dialog_new)
 
   // Methods
   _WRAP_METHOD(Glib::ustring get_heading() const, adw_alert_dialog_get_heading, newin "1.5")
-  _WRAP_METHOD(void set_heading(const Glib::ustring& heading), adw_alert_dialog_set_heading,
+  _WRAP_METHOD(void set_heading(const Glib::ustring& heading{NULL}), adw_alert_dialog_set_heading,
                newin "1.5")
 
   _WRAP_METHOD(bool get_heading_use_markup() const, adw_alert_dialog_get_heading_use_markup,
@@ -51,7 +51,18 @@ public:
   _WRAP_METHOD(void set_heading_use_markup(bool use_markup),
                adw_alert_dialog_set_heading_use_markup, newin "1.5")
 
-  _IGNORE(adw_alert_dialog_format_heading, adw_alert_dialog_format_heading_markup)
+  // Sets the formatted heading of @a self. See Adw::AlertDialog::property_heading().
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
+  _IGNORE(adw_alert_dialog_format_heading)
+
+  // Sets the formatted heading of @a self with Pango markup. The @a format is assumed to contain
+  // Pango markup. Special XML characters in the printf() arguments passed to this function will
+  // automatically be escaped as necessary, see Glib::markup_printf_escaped().
+  // See Adw::AlertDialog::property_heading().
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
+  _IGNORE(adw_alert_dialog_format_heading_markup)
 
   _WRAP_METHOD(Glib::ustring get_body() const, adw_alert_dialog_get_body, newin "1.5")
   _WRAP_METHOD(void set_body(const Glib::ustring& body), adw_alert_dialog_set_body, newin "1.5")
@@ -60,7 +71,18 @@ public:
   _WRAP_METHOD(void set_body_use_markup(bool use_markup), adw_alert_dialog_set_body_use_markup,
                newin "1.5")
 
-  _IGNORE(adw_alert_dialog_format_body, adw_alert_dialog_format_body_markup)
+  // Sets the formatted body text of @a self. See Adw::AlertDialog::property_body().
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
+  _IGNORE(adw_alert_dialog_format_body)
+
+  // Sets the formatted body text of @a self with Pango markup. The @a format is assumed to contain
+  // Pango markup. Special XML characters in the printf() arguments passed to this function will
+  // automatically be escaped as necessary, see Glib::markup_printf_escaped().
+  // See Adw::AlertDialog::property_body().
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
+  _IGNORE(adw_alert_dialog_format_body_markup)
 
   _WRAP_METHOD(Gtk::Widget* get_extra_child() const, adw_alert_dialog_get_extra_child, newin "1.5")
   _WRAP_METHOD(void set_extra_child(Gtk::Widget* child = nullptr), adw_alert_dialog_set_extra_child,
@@ -73,7 +95,14 @@ public:
 
   _WRAP_METHOD(void add_response(const Glib::ustring& id, const Glib::ustring& label),
                adw_alert_dialog_add_response, newin "1.5")
+
+  // Adds multiple responses to @a self. This is the same as calling
+  // Adw::AlertDialog::add_response() repeatedly. The variable argument list should be
+  // <tt>nullptr</tt>-terminated list of response IDs and labels.
+  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
+  // by hand if it is worth exposing.
   _IGNORE(adw_alert_dialog_add_responses)
+
   _WRAP_METHOD(void remove_response(const Glib::ustring& id), adw_alert_dialog_remove_response,
                newin "1.5")
 
@@ -95,7 +124,7 @@ public:
 
   _WRAP_METHOD(Glib::ustring get_default_response() const, adw_alert_dialog_get_default_response,
                newin "1.5")
-  _WRAP_METHOD(void set_default_response(const Glib::ustring& response),
+  _WRAP_METHOD(void set_default_response(const Glib::ustring& response{NULL}),
                adw_alert_dialog_set_default_response, newin "1.5")
 
   _WRAP_METHOD(Glib::ustring get_close_response() const, adw_alert_dialog_get_close_response,
@@ -106,18 +135,20 @@ public:
   _WRAP_METHOD(bool has_response(const Glib::ustring& response) const,
                adw_alert_dialog_has_response, newin "1.5")
 
-  /** Shows the dialog to the user and calls @a slot when a response is chosen.
+  /** This function shows @a self to the user.
+   *
+   * If the window is an Adw::Window or Adw::ApplicationWindow, the dialog will be
+   * shown within it. Otherwise, it will be a separate window.
    *
    * @newin{1,5}
    *
-   * @param parent The parent widget.
-   * @param cancellable A cancellable object to cancel the operation.
-   * @param slot A callback to call when the operation is complete.
+   * @param parent the parent widget
+   * @param cancellable a Gio::Cancellable to cancel the operation
+   * @param slot a callback to call when the operation is complete
    */
   void choose(Gtk::Widget* parent, const Glib::RefPtr<Gio::Cancellable>& cancellable,
               const Gio::SlotAsyncReady& slot);
   _IGNORE(adw_alert_dialog_choose)
-
   _WRAP_METHOD(Glib::ustring choose_finish(const Glib::RefPtr<Gio::AsyncResult>& result),
                adw_alert_dialog_choose_finish, newin "1.5")
 
@@ -135,6 +166,7 @@ public:
   _WRAP_SIGNAL(void response(const Glib::ustring& response), "response", no_default_handler,
                newin "1.5")
 
+protected:
   // Virtual functions
   _WRAP_VFUNC(void response(const Glib::ustring& response), response)
 };

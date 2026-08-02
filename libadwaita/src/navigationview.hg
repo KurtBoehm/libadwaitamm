@@ -25,11 +25,58 @@ _PINCLUDE(gtkmm/private/widget_p.h)
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/widget.h>
-#include <libadwaitamm/navigationpage.h>
+#include <libadwaitamm/listmodelview.h>
 #include <libadwaitamm/swipeable.h>
 
 namespace Adw {
-#m4 _CONVERSION(`GListModel*', `std::vector<NavigationPage*>', `listmodel_to_vector<Adw::NavigationPage>($3)')
+class NavigationPage : public Gtk::Widget {
+  _CLASS_GTKOBJECT(NavigationPage, AdwNavigationPage, ADW_NAVIGATION_PAGE, Gtk::Widget, GtkWidget)
+
+public:
+  // Creation
+  _CTOR_DEFAULT
+  _WRAP_CTOR(NavigationPage(Gtk::Widget& child, const Glib::ustring& title),
+             adw_navigation_page_new)
+
+  _WRAP_CTOR(NavigationPage(Gtk::Widget& child, const Glib::ustring& title,
+                            const Glib::ustring& tag),
+             adw_navigation_page_new_with_tag)
+
+  // Methods
+  _WRAP_METHOD(Gtk::Widget* get_child() const, adw_navigation_page_get_child, newin "1.4")
+  _WRAP_METHOD(void set_child(Gtk::Widget* child = nullptr), adw_navigation_page_set_child,
+               newin "1.4")
+
+  _WRAP_METHOD(Glib::ustring get_tag() const, adw_navigation_page_get_tag, newin "1.4")
+  _WRAP_METHOD(void set_tag(const Glib::ustring& tag{NULL}), adw_navigation_page_set_tag,
+               newin "1.4")
+
+  _WRAP_METHOD(Glib::ustring get_title() const, adw_navigation_page_get_title, newin "1.4")
+  _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_navigation_page_set_title,
+               newin "1.4")
+
+  _WRAP_METHOD(bool get_can_pop() const, adw_navigation_page_get_can_pop, newin "1.4")
+  _WRAP_METHOD(void set_can_pop(bool can_pop), adw_navigation_page_set_can_pop, newin "1.4")
+
+  // Properties
+  _WRAP_PROPERTY("child", Gtk::Widget*, newin "1.4")
+  _WRAP_PROPERTY("tag", Glib::ustring, newin "1.4")
+  _WRAP_PROPERTY("title", Glib::ustring, newin "1.4")
+  _WRAP_PROPERTY("can-pop", bool, newin "1.4")
+
+  // Signals
+  _WRAP_SIGNAL(void showing(), "showing", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void shown(), "shown", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void hiding(), "hiding", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void hidden(), "hidden", no_default_handler, newin "1.4")
+
+protected:
+  // Virtual functions
+  _WRAP_VFUNC(void showing(), showing)
+  _WRAP_VFUNC(void shown(), shown)
+  _WRAP_VFUNC(void hiding(), hiding)
+  _WRAP_VFUNC(void hidden(), hidden)
+};
 
 class NavigationView : public Gtk::Widget, public Swipeable {
   _CLASS_GTKOBJECT(NavigationView, AdwNavigationView, ADW_NAVIGATION_VIEW, Gtk::Widget, GtkWidget)
@@ -43,17 +90,21 @@ public:
 
   // Methods
   _WRAP_METHOD(void add(NavigationPage& page), adw_navigation_view_add, newin "1.4")
+
   _WRAP_METHOD(void remove(NavigationPage& page), adw_navigation_view_remove, newin "1.4")
 
-  _WRAP_METHOD(NavigationPage* find_page(const Glib::ustring& tag) const,
-               adw_navigation_view_find_page, newin "1.4")
+  _WRAP_METHOD(NavigationPage* find_page(const Glib::ustring& tag), adw_navigation_view_find_page,
+               newin "1.4")
 
   _WRAP_METHOD(void push(NavigationPage& page), adw_navigation_view_push, newin "1.4")
+
   _WRAP_METHOD(void push_by_tag(const Glib::ustring& tag), adw_navigation_view_push_by_tag,
                newin "1.4")
 
   _WRAP_METHOD(bool pop(), adw_navigation_view_pop, newin "1.4")
+
   _WRAP_METHOD(bool pop_to_page(NavigationPage& page), adw_navigation_view_pop_to_page, newin "1.4")
+
   _WRAP_METHOD(bool pop_to_tag(const Glib::ustring& tag), adw_navigation_view_pop_to_tag,
                newin "1.4")
 
@@ -63,20 +114,19 @@ public:
    *
    * Replacing the navigation stack has no animation.
    *
-   * If add hasn't been called for any pages that are no longer in the navigation
-   * stack, they are automatically removed.
+   * If Adw::NavigationView::add() hasn't been called for any pages that are no
+   * longer in the navigation stack, they are automatically removed.
    *
    * @a n_pages can be 0, in that case no page will be visible after calling this
    * method. This can be useful for removing all pages from @a self.
    *
-   * The replaced signal will be emitted.
+   * The Adw::NavigationView::signal_replaced() signal will be emitted.
    *
-   * See replace_with_tags.
+   * See Adw::NavigationView::replace_with_tags().
    *
    * @newin{1,4}
    *
-   * @param pages The new navigation stack.
-   * @param n_pages The number of pages in @a pages.
+   * @param pages the new navigation stack
    */
   void replace(const std::vector<NavigationPage*>& pages);
   _IGNORE(adw_navigation_view_replace)
@@ -87,20 +137,19 @@ public:
    *
    * Replacing the navigation stack has no animation.
    *
-   * If add hasn't been called for any pages that are no longer in the navigation
-   * stack, they are automatically removed.
+   * If Adw::NavigationView::add() hasn't been called for any pages that are no
+   * longer in the navigation stack, they are automatically removed.
    *
    * @a n_tags can be 0, in that case no page will be visible after calling this
    * method. This can be useful for removing all pages from @a self.
    *
-   * The replaced signal will be emitted.
+   * The Adw::NavigationView::signal_replaced() signal will be emitted.
    *
-   * See replace and tag.
+   * See Adw::NavigationView::replace() and Adw::NavigationPage::property_tag().
    *
    * @newin{1,4}
    *
-   * @param tags Tags of the pages in the navigation stack.
-   * @param n_tags The number of tags.
+   * @param tags tags of the pages in the navigation stack
    */
   void replace_with_tags(const std::vector<Glib::ustring>& tags);
   _IGNORE(adw_navigation_view_replace_with_tags)
@@ -130,21 +179,21 @@ public:
   _WRAP_METHOD(void set_pop_on_escape(bool pop_on_escape), adw_navigation_view_set_pop_on_escape,
                newin "1.4")
 
-  _WRAP_METHOD(std::vector<NavigationPage*> get_navigation_stack() const,
+  _WRAP_METHOD(ListModelView<NavigationPage> get_navigation_stack() const,
                adw_navigation_view_get_navigation_stack, newin "1.4")
 
   // Properties
-  _WRAP_PROPERTY("animate-transitions", bool, newin "1.4")
-  _WRAP_PROPERTY("pop-on-escape", bool, newin "1.4")
   _WRAP_PROPERTY("visible-page", NavigationPage*, newin "1.4")
   _WRAP_PROPERTY("visible-page-tag", Glib::ustring, newin "1.7")
   _WRAP_PROPERTY("hhomogeneous", bool, newin "1.7")
   _WRAP_PROPERTY("vhomogeneous", bool, newin "1.7")
+  _WRAP_PROPERTY("animate-transitions", bool, newin "1.4")
+  _WRAP_PROPERTY("pop-on-escape", bool, newin "1.4")
   _WRAP_PROPERTY("navigation-stack", Glib::RefPtr<Gio::ListModel>, newin "1.4")
 
   // Signals
   _WRAP_SIGNAL(void pushed(), "pushed", no_default_handler, newin "1.4")
-  _WRAP_SIGNAL(void popped(NavigationPage& page), "popped", no_default_handler, newin "1.4")
+  _WRAP_SIGNAL(void popped(NavigationPage* page), "popped", no_default_handler, newin "1.4")
   _WRAP_SIGNAL(void replaced(), "replaced", no_default_handler, newin "1.4")
   _WRAP_SIGNAL(NavigationPage* get_next_page(), "get-next-page", no_default_handler, newin "1.4")
 };

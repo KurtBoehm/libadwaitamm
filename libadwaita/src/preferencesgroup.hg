@@ -23,15 +23,16 @@ _PINCLUDE(gtkmm/private/widget_p.h)
 
 #include <adwaita.h>
 #include <giomm/listmodel.h>
+#include <glibmm/object.h>
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/widget.h>
+#include <sigc++/slot.h>
 
 namespace Adw {
 class PreferencesGroup : public Gtk::Widget {
   _CLASS_GTKOBJECT(PreferencesGroup, AdwPreferencesGroup, ADW_PREFERENCES_GROUP, Gtk::Widget,
                    GtkWidget)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
@@ -47,7 +48,7 @@ public:
   _WRAP_METHOD(void set_title(const Glib::ustring& title), adw_preferences_group_set_title)
 
   _WRAP_METHOD(Glib::ustring get_description() const, adw_preferences_group_get_description)
-  _WRAP_METHOD(void set_description(const Glib::ustring& description),
+  _WRAP_METHOD(void set_description(const Glib::ustring& description{NULL}),
                adw_preferences_group_set_description)
 
   _WRAP_METHOD(Gtk::Widget* get_header_suffix() const, adw_preferences_group_get_header_suffix,
@@ -59,21 +60,20 @@ public:
   _WRAP_METHOD(void set_separate_rows(bool separate_rows), adw_preferences_group_set_separate_rows,
                newin "1.6")
 
-  /** Binds @a model to the group.
+  /** The type of slot bind_model() takes. */
+  using SlotCreateRow = sigc::slot<Gtk::Widget*(const Glib::RefPtr<Glib::Object>&)>;
+
+  /** Binds @a model to @a self.
    *
-   * If the group was already bound to a model, that previous binding is
-   * destroyed.
-   *
-   * The contents of the group are cleared and then filled with widgets that
-   * represent items from @a model, created with @a slot_create_widget.
+   * See Gtk::ListBox::bind_model().
    *
    * @newin{1,8}
-   * @param model The list model to bind.
-   * @param slot_create_widget A slot that creates a widget for each item.
+   *
+   * @param model a list model to bind
+   * @param create_row_func a function creating a row for each item, or
+   * <tt>nullptr</tt> in case @a model is <tt>nullptr</tt>
    */
-  void
-  bind_model(const Glib::RefPtr<Gio::ListModel>& model,
-             const sigc::slot<Gtk::Widget*(const Glib::RefPtr<Glib::Object>&)>& slot_create_widget);
+  void bind_model(const Glib::RefPtr<Gio::ListModel>& model, const SlotCreateRow& create_row_func);
   _IGNORE(adw_preferences_group_bind_model)
 
   // Properties

@@ -32,7 +32,6 @@ namespace Adw {
 class EntryRow : public PreferencesRow, public Gtk::Editable {
   _CLASS_GTKOBJECT(EntryRow, AdwEntryRow, ADW_ENTRY_ROW, PreferencesRow, AdwPreferencesRow)
   _IMPLEMENTS_INTERFACE(Gtk::Editable)
-  _STRUCT_NOT_HIDDEN
 
 public:
   // Creation
@@ -62,7 +61,7 @@ public:
                adw_entry_row_set_enable_emoji_completion, newin "1.2")
 
   _WRAP_METHOD(Pango::AttrList get_attributes() const, adw_entry_row_get_attributes, newin "1.2")
-  _WRAP_METHOD(void set_attributes(Pango::AttrList& attributes), adw_entry_row_set_attributes,
+  _WRAP_METHOD(void set_attributes(const Pango::AttrList& attributes), adw_entry_row_set_attributes,
                newin "1.2")
 
   _WRAP_METHOD(bool get_activates_default() const, adw_entry_row_get_activates_default, newin "1.2")
@@ -81,8 +80,8 @@ public:
   _WRAP_PROPERTY("show-apply-button", bool, newin "1.2")
   _WRAP_PROPERTY("input-hints", Gtk::InputHints, newin "1.2")
   _WRAP_PROPERTY("input-purpose", Gtk::InputPurpose, newin "1.2")
-  _WRAP_PROPERTY("enable-emoji-completion", bool, newin "1.2")
   _WRAP_PROPERTY("attributes", Pango::AttrList, newin "1.2")
+  _WRAP_PROPERTY("enable-emoji-completion", bool, newin "1.2")
   _WRAP_PROPERTY("activates-default", bool, newin "1.2")
   _WRAP_PROPERTY("text-length", guint, newin "1.5")
   _WRAP_PROPERTY("max-length", int, newin "1.6")

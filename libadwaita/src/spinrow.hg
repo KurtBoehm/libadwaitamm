@@ -41,18 +41,23 @@ public:
                      guint digits),
              adw_spin_row_new)
 
-  /** Creates a new SpinRow with the given properties.
+  /** Creates a new Adw::SpinRow with the given properties.
    *
    * This is a convenience constructor that allows creation of a numeric
-   * SpinRow without manually creating an adjustment. The value is
-   * initially set to @a min and a page increment of 10 * @a step is the
-   * default. The precision of the spin row is equivalent to the precision
-   * of @a step.
+   * Adw::SpinRow without manually creating an adjustment. The value is initially
+   * set to the minimum value and a page increment of 10 * @a step is the default.
+   * The precision of the spin row is equivalent to the precisions of @a step.
+   *
+   * ::: note The way in which the precision is derived works best if @a step is a
+   * power of ten. If the resulting precision is not suitable for your needs, use
+   * Adw::SpinRow::set_digits() to correct it.
    *
    * @newin{1,4}
-   * @param min The minimum allowable value.
-   * @param max The maximum allowable value.
-   * @param step The step increment.
+   *
+   * @param min minimum allowable value
+   * @param max maximum allowable value
+   * @param step increment added or subtracted by spinning the widget
+   * @return the new Adw::SpinRow
    */
   explicit SpinRow(double min, double max, double step);
   _IGNORE(adw_spin_row_new_with_range)
@@ -64,7 +69,7 @@ public:
 
   _WRAP_METHOD(Glib::RefPtr<Gtk::Adjustment> get_adjustment() const, adw_spin_row_get_adjustment,
                refreturn, newin "1.4")
-  _WRAP_METHOD(void set_adjustment(const Glib::RefPtr<Gtk::Adjustment>& adjustment),
+  _WRAP_METHOD(void set_adjustment(const Glib::RefPtr<Gtk::Adjustment>& adjustment = {}),
                adw_spin_row_set_adjustment, newin "1.4")
 
   _WRAP_METHOD(double get_climb_rate() const, adw_spin_row_get_climb_rate, newin "1.4")

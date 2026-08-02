@@ -14,44 +14,26 @@
  * See the GNU Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 _DEFS(libadwaitamm, libadwaita)
 _CONFIGINCLUDE(libadwaitammconfig.h)
 
 #include <adwaita.h>
-#include <gtkmm/widget.h>
 
 namespace Adw {
+// Enumerations
 _WRAP_ENUM(Easing, AdwEasing)
 
-/** Computes easing with @a ease for @a d.
+/** Computes easing with @a easing for @a value.
  *
- * @a d should generally be in the [0, 1] range.
+ * @a value should generally be in the [0, 1] range.
  *
- * @param ease An easing value.
- * @param d A value to ease.
- * @return The easing for @a d.
+ * @param self an easing value
+ * @param value a value to ease
+ * @return the easing for @a value
  */
-double ease(Adw::Easing ease, double d);
-
-/** Computes the linear interpolation between @a a and @a b for @a t.
- *
- * @param a The start.
- * @param b The end.
- * @param t The interpolation rate.
- * @return The computed value.
- */
-double lerp(double a, double b, double t);
-
-/** Checks whether animations are enabled for @a widget.
- *
- * This should be used when implementing an animated widget to know whether
- * to animate it or not.
- *
- * @param widget A widget.
- * @return Whether animations are enabled for @a widget.
- */
-bool get_enable_animations(Gtk::Widget& widget);
+double ease(Easing self, double value);
+_IGNORE(adw_easing_ease)
 } // namespace Adw

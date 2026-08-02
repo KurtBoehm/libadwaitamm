@@ -18,7 +18,7 @@ static void notify_cb() {
 
 static void check_navigation_stack(Adw::NavigationView& view,
                                    const std::vector<Glib::ustring>& tags) {
-  std::vector<Adw::NavigationPage*> stack = view.get_navigation_stack();
+  auto stack = view.get_navigation_stack();
 
   g_assert_cmpint((int)stack.size(), ==, (int)tags.size());
 
@@ -29,13 +29,13 @@ static void check_navigation_stack(Adw::NavigationView& view,
 
 static void test_adw_navigation_view_add_remove() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 2 again", "page-2");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Page 2 again", "page-2");
   int local_notified = 0, notified_tag = 0, pushed = 0, popped = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
   view.property_visible_page().signal_changed().connect([&local_notified]() { local_notified++; });
   view.property_visible_page_tag().signal_changed().connect([&notified_tag]() { notified_tag++; });
 
@@ -82,15 +82,15 @@ static void test_adw_navigation_view_add_remove() {
 
 static void test_adw_navigation_view_push_pop() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 3");
-  Adw::NavigationPage page_4(Gtk::make_managed<Gtk::Button>(), "Page 4");
-  Adw::NavigationPage page_5(Gtk::make_managed<Gtk::Button>(), "Page 2 again", "page-2");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Page 3");
+  Adw::NavigationPage page_4(*Gtk::make_managed<Gtk::Button>(), "Page 4");
+  Adw::NavigationPage page_5(*Gtk::make_managed<Gtk::Button>(), "Page 2 again", "page-2");
   int local_notified = 0, notified_tag = 0, pushed = 0, popped = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
   view.property_visible_page().signal_changed().connect([&local_notified]() { local_notified++; });
   view.property_visible_page_tag().signal_changed().connect([&notified_tag]() { notified_tag++; });
 
@@ -186,14 +186,14 @@ static void test_adw_navigation_view_push_pop() {
 
 static void test_adw_navigation_view_push_pop_by_tag() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
-  Adw::NavigationPage page_4(Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
+  Adw::NavigationPage page_4(*Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
   int pushed = 0, popped = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
 
   view.add(page_1);
   view.add(page_2);
@@ -253,14 +253,14 @@ static void test_adw_navigation_view_push_pop_by_tag() {
 
 static void test_adw_navigation_view_pop_to_page() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
-  Adw::NavigationPage page_4(Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
-  Adw::NavigationPage page_5(Gtk::make_managed<Gtk::Button>(), "Page 5", "page-5");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
+  Adw::NavigationPage page_4(*Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
+  Adw::NavigationPage page_5(*Gtk::make_managed<Gtk::Button>(), "Page 5", "page-5");
   int popped = 0;
 
-  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
 
   view.add(page_1);
   view.add(page_3);
@@ -295,13 +295,13 @@ static void test_adw_navigation_view_pop_to_page() {
 
 static void test_adw_navigation_view_replace() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
   int pushed = 0, popped = 0, replaced = 0;
 
   view.signal_pushed().connect([&pushed]() { pushed++; });
-  view.signal_popped().connect([&popped](Adw::NavigationPage&) { popped++; });
+  view.signal_popped().connect([&popped](Adw::NavigationPage*) { popped++; });
   view.signal_replaced().connect([&replaced]() { replaced++; });
 
   check_navigation_stack(view, {});
@@ -352,10 +352,10 @@ static void test_adw_navigation_view_replace() {
 
 static void test_adw_navigation_view_previous_page() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
-  Adw::NavigationPage page_4(Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Page 3", "page-3");
+  Adw::NavigationPage page_4(*Gtk::make_managed<Gtk::Button>(), "Page 4", "page-4");
 
   view.add(page_1);
   view.add(page_2);
@@ -372,8 +372,8 @@ static void test_adw_navigation_view_previous_page() {
 
 static void test_adw_navigation_view_find_page() {
   Adw::NavigationView view;
-  Adw::NavigationPage page_1(Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
+  Adw::NavigationPage page_1(*Gtk::make_managed<Gtk::Button>(), "Page 1", "page-1");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Page 2", "page-2");
   g_assert_true(view.find_page("page-1") == nullptr);
   g_assert_true(view.find_page("page-2") == nullptr);
 
@@ -443,7 +443,7 @@ static void test_adw_navigation_view_pop_on_escape() {
 
 static void test_adw_navigation_page_child() {
   Gtk::Widget* button = Gtk::make_managed<Gtk::Button>();
-  Adw::NavigationPage page(button, "Title");
+  Adw::NavigationPage page(*button, "Title");
   Gtk::Widget* widget;
 
   notified = 0;
@@ -464,7 +464,7 @@ static void test_adw_navigation_page_child() {
 }
 
 static void test_adw_navigation_page_title() {
-  Adw::NavigationPage page(Gtk::make_managed<Gtk::Button>(), "Title");
+  Adw::NavigationPage page(*Gtk::make_managed<Gtk::Button>(), "Title");
 
   notified = 0;
   page.property_title().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -483,7 +483,7 @@ static void test_adw_navigation_page_title() {
 }
 
 static void test_adw_navigation_page_tag() {
-  Adw::NavigationPage page(Gtk::make_managed<Gtk::Button>(), "Title");
+  Adw::NavigationPage page(*Gtk::make_managed<Gtk::Button>(), "Title");
 
   notified = 0;
   page.property_tag().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -502,7 +502,7 @@ static void test_adw_navigation_page_tag() {
 }
 
 static void test_adw_navigation_page_can_pop() {
-  Adw::NavigationPage page(Gtk::make_managed<Gtk::Button>(), "Title");
+  Adw::NavigationPage page(*Gtk::make_managed<Gtk::Button>(), "Title");
 
   notified = 0;
   page.property_can_pop().signal_changed().connect(sigc::ptr_fun(notify_cb));
@@ -523,9 +523,9 @@ static void test_adw_navigation_page_can_pop() {
 
 static void test_adw_navigation_page_signals() {
   Adw::NavigationView view;
-  Adw::NavigationPage page(Gtk::make_managed<Gtk::Button>(), "Title");
-  Adw::NavigationPage page_2(Gtk::make_managed<Gtk::Button>(), "Title");
-  Adw::NavigationPage page_3(Gtk::make_managed<Gtk::Button>(), "Title");
+  Adw::NavigationPage page(*Gtk::make_managed<Gtk::Button>(), "Title");
+  Adw::NavigationPage page_2(*Gtk::make_managed<Gtk::Button>(), "Title");
+  Adw::NavigationPage page_3(*Gtk::make_managed<Gtk::Button>(), "Title");
   int showing = 0, shown = 0, hiding = 0, hidden = 0;
 
   page.signal_showing().connect([&showing]() { showing++; });

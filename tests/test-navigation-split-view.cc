@@ -25,7 +25,7 @@ static void test_adw_navigation_split_view_sidebar() {
   split_view.set_sidebar(nullptr);
   g_assert_true(local_notified == 0);
 
-  Adw::NavigationPage sidebar(Gtk::make_managed<Gtk::Button>(), "Sidebar");
+  Adw::NavigationPage sidebar(*Gtk::make_managed<Gtk::Button>(), "Sidebar");
   sidebar.signal_showing().connect([&showing]() { showing++; });
   sidebar.signal_hiding().connect([&hiding]() { hiding++; });
   sidebar.signal_shown().connect([&shown]() { shown++; });
@@ -59,7 +59,7 @@ static void test_adw_navigation_split_view_content() {
   split_view.set_content(nullptr);
   g_assert_true(local_notified == 0);
 
-  Adw::NavigationPage content(Gtk::make_managed<Gtk::Button>(), "Content");
+  Adw::NavigationPage content(*Gtk::make_managed<Gtk::Button>(), "Content");
   content.signal_showing().connect([&showing]() { showing++; });
   content.signal_hiding().connect([&hiding]() { hiding++; });
   content.signal_shown().connect([&shown]() { shown++; });
@@ -124,13 +124,13 @@ static void test_adw_navigation_split_view_collapsed() {
   g_assert_false(split_view.get_collapsed());
   g_assert_true(local_notified == 2);
 
-  Adw::NavigationPage sidebar(Gtk::make_managed<Gtk::Button>(), "Sidebar");
+  Adw::NavigationPage sidebar(*Gtk::make_managed<Gtk::Button>(), "Sidebar");
   sidebar.signal_showing().connect([&sidebar_showing]() { sidebar_showing++; });
   sidebar.signal_hiding().connect([&sidebar_hiding]() { sidebar_hiding++; });
   sidebar.signal_shown().connect([&sidebar_shown]() { sidebar_shown++; });
   sidebar.signal_hidden().connect([&sidebar_hidden]() { sidebar_hidden++; });
 
-  Adw::NavigationPage content(Gtk::make_managed<Gtk::Button>(), "Content");
+  Adw::NavigationPage content(*Gtk::make_managed<Gtk::Button>(), "Content");
   content.signal_showing().connect([&content_showing]() { content_showing++; });
   content.signal_hiding().connect([&content_hiding]() { content_hiding++; });
   content.signal_shown().connect([&content_shown]() { content_shown++; });
@@ -247,7 +247,7 @@ static void test_adw_navigation_split_view_show_content() {
   g_assert_false(split_view.get_show_content());
   g_assert_true(notified == 2);
 
-  Adw::NavigationPage sidebar(Gtk::make_managed<Gtk::Button>(), "Sidebar");
+  Adw::NavigationPage sidebar(*Gtk::make_managed<Gtk::Button>(), "Sidebar");
   split_view.set_sidebar(&sidebar);
 
   split_view.set_show_content(true);
@@ -341,9 +341,9 @@ static void test_adw_navigation_split_view_sidebar_width_unit() {
 
 static void test_adw_navigation_split_view_page_tags() {
   Adw::NavigationSplitView split_view;
-  Adw::NavigationPage sidebar(Gtk::make_managed<Gtk::Button>(), "Sidebar", "sidebar");
-  Adw::NavigationPage content(Gtk::make_managed<Gtk::Button>(), "Content", "sidebar");
-  Adw::NavigationPage content2(Gtk::make_managed<Gtk::Button>(), "Content", "content");
+  Adw::NavigationPage sidebar(*Gtk::make_managed<Gtk::Button>(), "Sidebar", "sidebar");
+  Adw::NavigationPage content(*Gtk::make_managed<Gtk::Button>(), "Content", "sidebar");
+  Adw::NavigationPage content2(*Gtk::make_managed<Gtk::Button>(), "Content", "content");
 
   split_view.set_sidebar(&sidebar);
 
@@ -366,8 +366,8 @@ static void test_adw_navigation_split_view_page_tags() {
 
 static void test_adw_navigation_split_view_actions() {
   Adw::NavigationSplitView split_view;
-  Adw::NavigationPage sidebar(Gtk::make_managed<Gtk::Button>(), "Sidebar", "sidebar");
-  Adw::NavigationPage content(Gtk::make_managed<Gtk::Button>(), "Content", "content");
+  Adw::NavigationPage sidebar(*Gtk::make_managed<Gtk::Button>(), "Sidebar", "sidebar");
+  Adw::NavigationPage content(*Gtk::make_managed<Gtk::Button>(), "Content", "content");
 
   notified = 0;
   split_view.property_show_content().signal_changed().connect(sigc::ptr_fun(notify_cb));

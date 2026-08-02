@@ -72,7 +72,6 @@ public:
   _WRAP_METHOD(void set_can_close(bool can_close), adw_bottom_sheet_set_can_close, newin "1.6")
 
   _WRAP_METHOD(int get_sheet_height() const, adw_bottom_sheet_get_sheet_height, newin "1.6")
-
   _WRAP_METHOD(int get_bottom_bar_height() const, adw_bottom_sheet_get_bottom_bar_height,
                newin "1.6")
 

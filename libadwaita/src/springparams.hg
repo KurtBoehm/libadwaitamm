@@ -27,17 +27,18 @@ namespace Adw {
 class SpringParams {
   _CLASS_OPAQUE_REFCOUNTED(SpringParams, AdwSpringParams, NONE, adw_spring_params_ref,
                            adw_spring_params_unref)
+  _IS_REFCOUNTED_BOXEDTYPE()
 
 public:
-  // Methods
+  // Factory methods
   _WRAP_METHOD(static Glib::RefPtr<SpringParams> create(double damping_ratio, double mass,
                                                         double stiffness),
                adw_spring_params_new)
-
   _WRAP_METHOD(static Glib::RefPtr<SpringParams> create_full(double damping, double mass,
                                                              double stiffness),
                adw_spring_params_new_full)
 
+  // Methods
   _WRAP_METHOD(double get_damping() const, adw_spring_params_get_damping)
   _WRAP_METHOD(double get_damping_ratio() const, adw_spring_params_get_damping_ratio)
   _WRAP_METHOD(double get_mass() const, adw_spring_params_get_mass)
@@ -47,18 +48,3 @@ public:
   _IGNORE(adw_spring_params_unref)
 };
 } // namespace Adw
-
-namespace Glib {
-// Needed to use SpringParams in properties.
-template<>
-class Value<Glib::RefPtr<Adw::SpringParams>> : public ValueBase_Boxed {
-public:
-  typedef Glib::RefPtr<Adw::SpringParams> CppType;
-  typedef AdwSpringParams* CType;
-
-  static GType value_type();
-
-  void set(const CppType& data);
-  CppType get() const;
-};
-} // namespace Glib

@@ -61,7 +61,6 @@ hg_ccg_basenames = [
   'messagedialog',
   'multilayoutview',
   'navigationdirection',
-  'navigationpage',
   'navigationsplitview',
   'navigationview',
   'overlaysplitview',
@@ -85,7 +84,6 @@ hg_ccg_basenames = [
   'springanimation',
   'springparams',
   'squeezer',
-  'squeezerpage',
   'statuspage',
   'stylemanager',
   'swipeable',
@@ -94,12 +92,10 @@ hg_ccg_basenames = [
   'tabbar',
   'tabbutton',
   'taboverview',
-  'tabpage',
   'tabview',
   'timedanimation',
   'toast',
   'toastoverlay',
-  'toggle',
   'togglegroup',
   'toolbarview',
   'viewstack',
@@ -125,6 +121,7 @@ extra_cc_files = [
 extra_h_files = [
   'init.h',
   'wrap_init.h',
+  'listmodelview.h',
   'selectionlistmodelimpl.h',
 ]
 

@@ -48,8 +48,15 @@ public:
   _WRAP_METHOD(void set_layout_name(const Glib::ustring& name),
                adw_multi_layout_view_set_layout_name, newin "1.6")
 
-  _WRAP_METHOD(void add_layout(const Glib::RefPtr<Layout>& layout),
-               adw_multi_layout_view_add_layout, newin "1.6")
+  /** Adds @a layout to @a self.
+   *
+   * @newin{1,6}
+   *
+   * @param layout the layout to add
+   */
+  void add_layout(const Glib::RefPtr<Layout>& layout);
+  _IGNORE(adw_multi_layout_view_add_layout)
+
   _WRAP_METHOD(void remove_layout(const Glib::RefPtr<Layout>& layout),
                adw_multi_layout_view_remove_layout, newin "1.6")
   _WRAP_METHOD(Glib::RefPtr<Layout> get_layout_by_name(const Glib::ustring& name) const,

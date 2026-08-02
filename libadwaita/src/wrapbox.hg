@@ -93,14 +93,11 @@ public:
 
   _WRAP_METHOD(void insert_child_after(Gtk::Widget& child, Gtk::Widget* sibling = nullptr),
                adw_wrap_box_insert_child_after, newin "1.7")
-
   _WRAP_METHOD(void reorder_child_after(Gtk::Widget& child, Gtk::Widget* sibling = nullptr),
                adw_wrap_box_reorder_child_after, newin "1.7")
 
   _WRAP_METHOD(void append(Gtk::Widget& child), adw_wrap_box_append, newin "1.7")
-
   _WRAP_METHOD(void prepend(Gtk::Widget& child), adw_wrap_box_prepend, newin "1.7")
-
   _WRAP_METHOD(void remove(Gtk::Widget& child), adw_wrap_box_remove, newin "1.7")
 
   _WRAP_METHOD(void remove_all(), adw_wrap_box_remove_all, newin "1.8")

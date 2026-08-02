@@ -26,89 +26,89 @@ static inline Gdk::RGBA hex_to_rgba(int hex) {
 static void test_adw_accent_color_to_rgba() {
   Gdk::RGBA rgba;
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::BLUE, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::BLUE);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x3584e4);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::TEAL, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::TEAL);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x2190a4);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::GREEN, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::GREEN);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x3a944a);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::YELLOW, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::YELLOW);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xc88800);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::ORANGE, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::ORANGE);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xed5b00);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::RED, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::RED);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xe62d42);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::PINK, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::PINK);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xd56199);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::PURPLE, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::PURPLE);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x9141ac);
 
-  Adw::accent_color_to_rgba(Adw::AccentColor::SLATE, rgba);
+  rgba = Adw::to_rgba(Adw::AccentColor::SLATE);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x6f8396);
 }
 
 static void test_adw_accent_color_to_standalone_rgba() {
   Gdk::RGBA rgba;
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::BLUE, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::BLUE, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x0461be);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::TEAL, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::TEAL, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x007184);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::GREEN, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::GREEN, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x15772e);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::YELLOW, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::YELLOW, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x905300);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::ORANGE, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::ORANGE, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xb62200);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::RED, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::RED, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xc00023);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::PINK, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::PINK, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xa2326c);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::PURPLE, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::PURPLE, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x8939a4);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::SLATE, false, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::SLATE, false);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x526678);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::BLUE, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::BLUE, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x81d0ff);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::TEAL, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::TEAL, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x7bdff4);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::GREEN, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::GREEN, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0x8de698);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::YELLOW, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::YELLOW, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xffc057);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::ORANGE, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::ORANGE, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xff9c5b);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::RED, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::RED, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xff888c);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::PINK, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::PINK, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xffa0d8);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::PURPLE, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::PURPLE, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xfba7ff);
 
-  Adw::accent_color_to_standalone_rgba(Adw::AccentColor::SLATE, true, rgba);
+  rgba = Adw::to_standalone_rgba(Adw::AccentColor::SLATE, true);
   g_assert_cmphex(rgba_to_hex(rgba), ==, 0xbbd1e5);
 }
 
@@ -116,28 +116,28 @@ static void test_adw_accent_color_rgba_to_standalone() {
   Gdk::RGBA rgba = hex_to_rgba(0x3584e4);
   Gdk::RGBA standalone;
 
-  Adw::rgba_to_standalone(rgba, false, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, false);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0x0461be);
 
-  Adw::rgba_to_standalone(rgba, true, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, true);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0x81d0ff);
 
   rgba = hex_to_rgba(0xffffff);
-  Adw::rgba_to_standalone(rgba, false, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, false);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0x636363);
-  Adw::rgba_to_standalone(rgba, true, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, true);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0xffffff);
 
   rgba = hex_to_rgba(0x000000);
-  Adw::rgba_to_standalone(rgba, false, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, false);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0x000000);
-  Adw::rgba_to_standalone(rgba, true, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, true);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0xcecece);
 
   rgba = hex_to_rgba(0x959595);
-  Adw::rgba_to_standalone(rgba, false, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, false);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0x636363);
-  Adw::rgba_to_standalone(rgba, true, standalone);
+  standalone = Adw::rgba_to_standalone(rgba, true);
   g_assert_cmphex(rgba_to_hex(standalone), ==, 0xcecece);
 }
 

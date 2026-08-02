@@ -17,23 +17,9 @@
  * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <adwaita.h>
-#include <gtkmm.h>
-
-namespace {
-template<typename CppType, typename CType = typename CppType::BaseObjectType>
-std::vector<CppType*> listmodel_to_vector(GListModel* listmodel) {
-  if (!listmodel) {
-    return {};
-  }
-  std::vector<CppType*> result;
-  const guint n_items = g_list_model_get_n_items(listmodel);
-  for (guint pos = 0; pos < n_items; ++pos) {
-    // g_list_model_get_object() gives us a reference.
-    result.push_back(Glib::wrap((CType*)g_list_model_get_object(listmodel, pos)));
-  }
-  // The caller had a reference that's no longer needed.
-  g_object_unref(listmodel);
-  return result;
+namespace Adw {
+void Window::add_breakpoint(const Glib::RefPtr<Breakpoint>& breakpoint) {
+  // adw_window_add_breakpoint() takes ownership of the reference passed to it.
+  adw_window_add_breakpoint(gobj(), static_cast<AdwBreakpoint*>(g_object_ref(breakpoint->gobj())));
 }
-} // anonymous namespace
+} // namespace Adw

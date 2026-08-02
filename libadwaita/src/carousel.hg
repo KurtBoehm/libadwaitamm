@@ -44,7 +44,9 @@ public:
   _WRAP_METHOD(void prepend(Gtk::Widget& child), adw_carousel_prepend)
   _WRAP_METHOD(void append(Gtk::Widget& child), adw_carousel_append)
   _WRAP_METHOD(void insert(Gtk::Widget& child, int position), adw_carousel_insert)
+
   _WRAP_METHOD(void reorder(Gtk::Widget& child, int position), adw_carousel_reorder)
+
   _WRAP_METHOD(void remove(Gtk::Widget& child), adw_carousel_remove)
 
   _WRAP_METHOD(void scroll_to(Gtk::Widget& widget, bool animate), adw_carousel_scroll_to)
