@@ -8,9 +8,13 @@
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <adwaita.h>
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -164,7 +168,7 @@ static void test_adw_view_switcher_sidebar_suffix() {
 #endif
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/ViewSwitcherSidebar/stack", test_adw_view_switcher_sidebar_stack);

@@ -5,9 +5,14 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <memory>
+
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -211,7 +216,7 @@ static void test_adw_combo_row_search_match_mode() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/ComboRow/set_for_enum", test_adw_combo_row_set_for_enum);

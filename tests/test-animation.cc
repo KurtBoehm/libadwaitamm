@@ -4,13 +4,16 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Author: Alexander Mikhaylenko <alexander.mikhaylenko@puri.sm>
+ * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 static double last_value;
 static int done_count;
@@ -121,7 +124,7 @@ static void test_adw_animation_follow_enable_animations_setting() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/Animation/general", test_adw_animation_general);

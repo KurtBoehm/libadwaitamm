@@ -1,14 +1,19 @@
 /*
  * Copyright (C) 2021 Purism SPC
+ * Copyright (C) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Author: Alexander Mikhaylenko <alexander.mikhaylenko@puri.sm>
+ * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
+ * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -38,7 +43,7 @@ static void test_adw_bin_child() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/Bin/child", test_adw_bin_child);

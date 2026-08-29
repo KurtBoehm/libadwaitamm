@@ -5,9 +5,12 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 static void notify_cb() {
@@ -155,7 +158,7 @@ static void test_adw_expander_row_show_enable_switch() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/ExpanderRow/add_remove", test_adw_expander_row_add_remove);

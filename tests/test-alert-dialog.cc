@@ -1,12 +1,21 @@
 /*
+ * Copyright (C) 2022 Purism SPC
+ * Copyright (C) 2024 GNOME Foundation Inc.
  * Copyright (C) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
+ *
+ * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
+ * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <glib-object.h>
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 int responses;
@@ -327,14 +336,14 @@ static void test_adw_alert_dialog_choose() {
   g_signal_emit_by_name(dialog.gobj(), "response", "save");
 
   while (!got_result) {
-    g_main_context_iteration(nullptr, TRUE);
+    g_main_context_iteration(nullptr, 1);
   }
 
   g_assert_true(chosen_response == "save");
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/AlertDialog/heading", test_adw_alert_dialog_heading);

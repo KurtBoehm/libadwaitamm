@@ -8,9 +8,12 @@
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -235,7 +238,7 @@ static void test_adw_tab_overview_actions() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/TabOverview/view", test_adw_tab_overview_view);

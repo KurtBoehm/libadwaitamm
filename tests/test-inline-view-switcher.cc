@@ -6,8 +6,12 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <glib.h>
+#include <gtk/gtk.h>
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -110,7 +114,7 @@ static void test_adw_inline_view_switcher_can_shrink() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/InlineViewSwitcher/stack", test_adw_inline_view_switcher_stack);

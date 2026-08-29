@@ -1,14 +1,22 @@
 /*
  * Copyright (C) 2022 Purism SPC
+ * Copyright (C) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Author: Alexander Mikhaylenko <alexander.mikhaylenko@puri.sm>
+ * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
+ * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <vector>
+
+#include <gio/gio.h>
+#include <glib.h>
+#include <glibmm.h>
+#include <gtk/gtk.h>
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
-#include <vector>
 
 #include "adwaita-test-resources.h"
 
@@ -19,7 +27,7 @@ static void test_adw_about_window_from_appdata() {
   {
     Adw::AboutWindow window(resource_path, "1.0");
 
-    g_assert_true(window.get_release_notes() == "<p>Testing Build</p>\n");
+    g_assert_true(window.get_release_notes() == "<p>Testing Build</p>");
     g_assert_true(window.get_release_notes_version() == "1.0");
     g_assert_true(window.get_version() == "1.0");
     g_assert_true(window.get_application_icon() == "org.gnome.Adwaita1.Test");
@@ -34,7 +42,7 @@ static void test_adw_about_window_from_appdata() {
   {
     Adw::AboutWindow window(resource_path, "0.1");
 
-    g_assert_true(window.get_release_notes() == "<p>Testing Build Older</p>\n");
+    g_assert_true(window.get_release_notes() == "<p>Testing Build Older</p>");
     g_assert_true(window.get_release_notes_version() == "0.1");
     g_assert_true(window.get_version() == "1.0");
   }
@@ -114,7 +122,7 @@ static void test_adw_about_window_create() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   GResource* test_resources = test_get_resource();

@@ -1,4 +1,8 @@
+#include <vector>
+
 #include <glib/gi18n.h>
+#include <glibmm/ustring.h>
+#include <gtk/gtk.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
@@ -7,7 +11,7 @@
 #include "adw-demo-window.h"
 
 static void show_inspector() {
-  gtk_window_set_interactive_debugging(TRUE);
+  gtk_window_set_interactive_debugging(1);
 }
 
 static void show_preferences(const Glib::RefPtr<Gtk::Application>& app) {
@@ -41,7 +45,7 @@ static void show_about(const Glib::RefPtr<Gtk::Application>& app) {
   about->set_developer_name("Roger Ferrer Ibáñez");
   about->set_version(ADW_VERSION_S);
   about->set_debug_info(debug_info);
-  about->set_copyright("© 2017–2022 Purism SPC, © 2022 Roger Ferrer Ibáñez");
+  about->set_copyright("© 2017–2022 Purism SPC, © 2022 Roger Ferrer Ibáñez, © 2024–2026 Kurt Böhm");
   about->set_license_type(Gtk::License::LGPL_2_1);
   about->set_developers(developers);
   about->set_designers(designers);

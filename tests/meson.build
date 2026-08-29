@@ -107,6 +107,7 @@ test_names = [
   'test-view-switcher-sidebar',
   'test-window',
   'test-window-title',
+  'test-wrap-layout',
 ]
 
 if libadwaita_has_1_10

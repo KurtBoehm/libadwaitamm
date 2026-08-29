@@ -1,27 +1,27 @@
 /*
+ * Copyright (C) 2022 Purism SPC
+ * Copyright (C) 2024 GNOME Foundation Inc.
  * Copyright (C) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
+ *
+ * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
+ * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
+#include <vector>
+
+#include <adwaita.h>
+#include <giomm.h>
+#include <glib.h>
+#include <glibmm.h>
+#include <gobject/gobject.h>
+#include <gtk/gtk.h>
+#include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
 
 #include "adwaita-test-resources.h"
-
-int notified;
-int activated_links;
-Glib::ustring last_activated_uri;
-
-static void notify_cb() {
-  ++notified;
-}
-
-static bool activate_link_cb(const Glib::ustring& uri) {
-  activated_links++;
-  last_activated_uri = uri;
-  return true;
-}
 
 static void test_adw_about_dialog_from_appdata() {
   const Glib::ustring resource_path =
@@ -31,7 +31,7 @@ static void test_adw_about_dialog_from_appdata() {
     Adw::AboutDialog dialog(resource_path, "1.0");
 
     g_assert_true(dialog.get_appdata_resource_path() == resource_path);
-    g_assert_true(dialog.get_release_notes() == "<p>Testing Build</p>\n");
+    g_assert_true(dialog.get_release_notes() == "<p>Testing Build</p>");
     g_assert_true(dialog.get_release_notes_version() == "1.0");
     g_assert_true(dialog.get_version() == "1.0");
     g_assert_true(dialog.get_application_icon() == "org.gnome.Adwaita1.Test");
@@ -46,7 +46,7 @@ static void test_adw_about_dialog_from_appdata() {
   {
     Adw::AboutDialog dialog(resource_path, "0.1");
 
-    g_assert_true(dialog.get_release_notes() == "<p>Testing Build Older</p>\n");
+    g_assert_true(dialog.get_release_notes() == "<p>Testing Build Older</p>");
     g_assert_true(dialog.get_release_notes_version() == "0.1");
     g_assert_true(dialog.get_version() == "1.0");
   }
@@ -65,8 +65,8 @@ static void test_adw_about_dialog_from_appdata() {
 static void test_adw_about_dialog_application_name() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_application_name().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_application_name().signal_changed().connect([&notified] { ++notified; });
 
   Glib::ustring name = dialog.get_property<Glib::ustring>("application-name");
   g_assert_true(name == "");
@@ -83,8 +83,8 @@ static void test_adw_about_dialog_application_name() {
 static void test_adw_about_dialog_application_icon() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_application_icon().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_application_icon().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_application_icon("test-icon-symbolic");
   g_assert_true(dialog.get_application_icon() == "test-icon-symbolic");
@@ -98,8 +98,8 @@ static void test_adw_about_dialog_application_icon() {
 static void test_adw_about_dialog_developer_name() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_developer_name().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_developer_name().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_developer_name("A Developer");
   g_assert_true(dialog.get_developer_name() == "A Developer");
@@ -113,8 +113,8 @@ static void test_adw_about_dialog_developer_name() {
 static void test_adw_about_dialog_version() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_version().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_version().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_version("1.0.0");
   g_assert_true(dialog.get_version() == "1.0.0");
@@ -128,8 +128,8 @@ static void test_adw_about_dialog_version() {
 static void test_adw_about_dialog_release_notes() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_release_notes().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_release_notes().signal_changed().connect([&notified] { ++notified; });
 
   Glib::ustring notes = dialog.get_property<Glib::ustring>("release-notes");
   g_assert_true(notes == "");
@@ -142,8 +142,8 @@ static void test_adw_about_dialog_release_notes() {
 static void test_adw_about_dialog_release_notes_version() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_release_notes_version().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_release_notes_version().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_release_notes_version("1.5.0");
   g_assert_true(dialog.get_release_notes_version() == "1.5.0");
@@ -153,8 +153,8 @@ static void test_adw_about_dialog_release_notes_version() {
 static void test_adw_about_dialog_comments() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_comments().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_comments().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_comments("Some comments");
   g_assert_true(dialog.get_comments() == "Some comments");
@@ -164,8 +164,8 @@ static void test_adw_about_dialog_comments() {
 static void test_adw_about_dialog_website() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_website().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_website().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_website("https://example.com");
   g_assert_true(dialog.get_website() == "https://example.com");
@@ -175,8 +175,8 @@ static void test_adw_about_dialog_website() {
 static void test_adw_about_dialog_support_url() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_support_url().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_support_url().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_support_url("https://example.com/support");
   g_assert_true(dialog.get_support_url() == "https://example.com/support");
@@ -186,8 +186,8 @@ static void test_adw_about_dialog_support_url() {
 static void test_adw_about_dialog_issue_url() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_issue_url().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_issue_url().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_issue_url("https://example.com/issues");
   g_assert_true(dialog.get_issue_url() == "https://example.com/issues");
@@ -197,8 +197,8 @@ static void test_adw_about_dialog_issue_url() {
 static void test_adw_about_dialog_debug_info() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_debug_info().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_debug_info().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_debug_info("debug: ok");
   g_assert_true(dialog.get_debug_info() == "debug: ok");
@@ -208,8 +208,8 @@ static void test_adw_about_dialog_debug_info() {
 static void test_adw_about_dialog_debug_info_filename() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_debug_info_filename().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_debug_info_filename().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_debug_info_filename("debug-info.txt");
   g_assert_true(dialog.get_debug_info_filename() == "debug-info.txt");
@@ -219,8 +219,8 @@ static void test_adw_about_dialog_debug_info_filename() {
 static void test_adw_about_dialog_copyright() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_copyright().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_copyright().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_copyright("© 2026 Someone");
   g_assert_true(dialog.get_copyright() == "© 2026 Someone");
@@ -230,8 +230,8 @@ static void test_adw_about_dialog_copyright() {
 static void test_adw_about_dialog_license() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_license().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_license().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_license("Custom license text");
   g_assert_true(dialog.get_license() == "Custom license text");
@@ -241,8 +241,8 @@ static void test_adw_about_dialog_license() {
 static void test_adw_about_dialog_license_type() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_license_type().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_license_type().signal_changed().connect([&notified] { ++notified; });
 
   Gtk::License license_type = dialog.get_property<Gtk::License>("license-type");
   g_assert_true(license_type == Gtk::License::UNKNOWN);
@@ -259,8 +259,8 @@ static void test_adw_about_dialog_license_type() {
 static void test_adw_about_dialog_translator_credits() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_translator_credits().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_translator_credits().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_translator_credits("Translator One");
   g_assert_true(dialog.get_translator_credits() == "Translator One");
@@ -270,13 +270,13 @@ static void test_adw_about_dialog_translator_credits() {
 static void test_adw_about_dialog_developers() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_developers().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_developers().signal_changed().connect([&notified] { ++notified; });
 
   std::vector<Glib::ustring> devs = dialog.get_developers();
   g_assert_true(devs.empty());
 
-  std::vector<Glib::ustring> new_devs = {"Dev One", "Dev Two"};
+  std::vector<Glib::ustring> new_devs{"Dev One", "Dev Two"};
   dialog.set_developers(new_devs);
   g_assert_true(dialog.get_developers() == new_devs);
   g_assert_true(notified == 1);
@@ -285,7 +285,7 @@ static void test_adw_about_dialog_developers() {
 static void test_adw_about_dialog_designers() {
   Adw::AboutDialog dialog;
 
-  std::vector<Glib::ustring> designers = {"Designer One"};
+  std::vector<Glib::ustring> designers{"Designer One"};
   dialog.set_designers(designers);
   g_assert_true(dialog.get_designers() == designers);
 }
@@ -293,7 +293,7 @@ static void test_adw_about_dialog_designers() {
 static void test_adw_about_dialog_artists() {
   Adw::AboutDialog dialog;
 
-  std::vector<Glib::ustring> artists = {"Artist One"};
+  std::vector<Glib::ustring> artists{"Artist One"};
   dialog.set_artists(artists);
   g_assert_true(dialog.get_artists() == artists);
 }
@@ -301,7 +301,7 @@ static void test_adw_about_dialog_artists() {
 static void test_adw_about_dialog_documenters() {
   Adw::AboutDialog dialog;
 
-  std::vector<Glib::ustring> documenters = {"Documenter One"};
+  std::vector<Glib::ustring> documenters{"Documenter One"};
   dialog.set_documenters(documenters);
   g_assert_true(dialog.get_documenters() == documenters);
 }
@@ -310,8 +310,8 @@ static void test_adw_about_dialog_documenters() {
 static void test_adw_about_dialog_other_apps_title() {
   Adw::AboutDialog dialog;
 
-  notified = 0;
-  dialog.property_other_apps_title().signal_changed().connect(sigc::ptr_fun(notify_cb));
+  int notified = 0;
+  dialog.property_other_apps_title().signal_changed().connect([&notified] { ++notified; });
 
   dialog.set_other_apps_title("Other Apps");
   g_assert_true(dialog.get_other_apps_title() == "Other Apps");
@@ -329,14 +329,14 @@ static void test_adw_about_dialog_add_link() {
 static void test_adw_about_dialog_add_credit_section() {
   Adw::AboutDialog dialog;
 
-  std::vector<Glib::ustring> people = {"Contributor One"};
+  std::vector<Glib::ustring> people{"Contributor One"};
   dialog.add_credit_section("Contributors", people);
 }
 
 static void test_adw_about_dialog_add_acknowledgement_section() {
   Adw::AboutDialog dialog;
 
-  std::vector<Glib::ustring> people = {"Sponsor One"};
+  std::vector<Glib::ustring> people{"Sponsor One"};
   dialog.add_acknowledgement_section("Sponsors", people);
 }
 
@@ -356,9 +356,15 @@ static void test_adw_about_dialog_add_other_app() {
 static void test_adw_about_dialog_activate_link_signal() {
   Adw::AboutDialog dialog;
 
-  activated_links = 0;
-  last_activated_uri = "";
-  dialog.signal_activate_link().connect(sigc::ptr_fun(activate_link_cb), false);
+  int activated_links = 0;
+  Glib::ustring last_activated_uri = "";
+  dialog.signal_activate_link().connect(
+    [&activated_links, &last_activated_uri](const Glib::ustring& uri) {
+      activated_links++;
+      last_activated_uri = uri;
+      return true;
+    },
+    false);
 
   bool handled = false;
   g_signal_emit_by_name(dialog.gobj(), "activate-link", "https://example.com", &handled);
@@ -369,7 +375,7 @@ static void test_adw_about_dialog_activate_link_signal() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   GResource* test_resources = test_get_resource();

@@ -5,9 +5,15 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <initializer_list>
+#include <memory>
+
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -706,7 +712,7 @@ static void test_adw_toggle_enabled() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/ToggleGroup/add", test_adw_toggle_group_add);

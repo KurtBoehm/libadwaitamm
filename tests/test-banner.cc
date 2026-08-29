@@ -1,11 +1,17 @@
 /*
+ * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
  * Copyright (C) 2026 Kurt Böhm <kurbo96@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
+#include <glib-object.h>
+#include <glib.h>
+#include <glibmm.h>
+#include <gtk/gtk.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 static void notify_cb() {
@@ -123,7 +129,7 @@ static void test_adw_banner_new() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/Banner/title", test_adw_banner_title);

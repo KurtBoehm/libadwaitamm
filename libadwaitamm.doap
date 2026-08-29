@@ -13,9 +13,8 @@
 
   <maintainer>
     <foaf:Person>
-      <foaf:name>Roger Ferrer</foaf:name>
-      <foaf:mbox rdf:resource="mailto:rofirrim@gmail.com" />
-      <gnome:userid>jhacker</gnome:userid>
+      <foaf:name>Kurt Böhm</foaf:name>
+      <foaf:mbox rdf:resource="mailto:kurbo96@gmail.com" />
     </foaf:Person>
   </maintainer>
 </Project>

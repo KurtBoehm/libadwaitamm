@@ -4,16 +4,24 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Author: Alexander Mikhaylenko <alexander.mikhaylenko@puri.sm>
+ * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
  * Author: Kurt Böhm <kurbo96@gmail.com>
  */
 
 #include <array>
 #include <cfloat>
+#include <cstddef>
+#include <functional>
+#include <initializer_list>
+#include <memory>
 
+#include <gdk/gdk.h>
+#include <glib.h>
+#include <gtk/gtk.h>
 #include <gtkmm.h>
 #include <libadwaitamm.h>
 #include <libadwaitamm/init.h> // Adw::init
+#include <sigc++/sigc++.h>
 
 int notified;
 
@@ -1053,7 +1061,7 @@ static void test_adw_tab_view_pages_to_list_view() {
 }
 
 int main(int argc, char* argv[]) {
-  gtk_test_init(&argc, &argv, NULL);
+  gtk_test_init(&argc, &argv, nullptr);
   Adw::init();
 
   g_test_add_func("/Adwaita/TabView/n_pages", test_adw_tab_view_n_pages);
