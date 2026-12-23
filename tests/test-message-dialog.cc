@@ -182,12 +182,7 @@ static void test_adw_message_dialog_add_response() {
 static void test_adw_message_dialog_add_responses() {
   Adw::MessageDialog dialog(nullptr, "", "");
 
-  // FIXME: The convenience to add many responses at once has not been
-  // wrapped. Emulate.
-  // --
-  dialog.add_response("response1", "Response 1");
-  dialog.add_response("response2", "Response 2");
-  // --
+  dialog.add_responses({{"response1", "Response 1"}, {"response2", "Response 2"}});
 
   g_assert_true(dialog.get_response_label("response1") == "Response 1");
   g_assert_true(dialog.get_response_enabled("response1"));

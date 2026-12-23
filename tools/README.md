@@ -85,7 +85,7 @@ The comment at the top of the script explains how to use other locations.
 
 ### `generate_vfuncs_defs.py`
 
-Finds the virtual functions in the class structs of the `libadwaita` headers.
+Finds the virtual functions in the class and interface structs of the `libadwaita` headers.
 If `gmmproc` rejects one of the types, add it to `TYPE_ALIASES` in the script.
 
 ### Helpers

@@ -166,17 +166,10 @@ static void test_adw_toast_dismiss() {
   auto toast = Adw::Toast::create("Title");
   Adw::ToastOverlay overlay;
 
-  // This is not obvious: dismiss will emit the "dismiss" signal. When a toast
-  // is added to an overlay, it stays in a queue until dismissed. At that point
-  // the overlay won't own the reference to the toast anymore, so the toast
-  // would be freed.
-  // Avoid this if we want to keep using the toast after calling dismiss.
-  toast->reference();
   overlay.add_toast(toast);
   toast->dismiss();
 
   /* Repeat dismiss() calls should no-op */
-  toast->reference();
   overlay.add_toast(toast);
   toast->dismiss();
   toast->dismiss();
@@ -217,11 +210,9 @@ static void test_adw_toast_custom_title_overlay() {
 
   toast->set_custom_title(&widget);
 
-  toast->reference();
   first_overlay.add_toast(toast);
   toast->dismiss();
 
-  toast->reference();
   second_overlay.add_toast(toast);
 }
 
@@ -229,7 +220,6 @@ static void test_adw_toast_use_markup() {
   Adw::ToastOverlay toast_overlay;
   auto toast = Adw::Toast::create("");
 
-  toast->reference();
   toast_overlay.add_toast(toast);
   toast->set_use_markup(false);
   toast->set_title("<span false>bad markup</sp>");

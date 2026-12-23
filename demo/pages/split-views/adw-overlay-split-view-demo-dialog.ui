@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <object class="AdwDialog" id="dialog">
+    <property name="width-request">360</property>
+    <property name="height-request">200</property>
+    <property name="content-width">640</property>
+    <property name="content-height">480</property>
+    <property name="title" translatable="yes">Overlay Split View</property>
+    <child>
+      <object class="AdwBreakpoint">
+        <condition>max-width: 400sp</condition>
+        <setter object="split_view" property="collapsed">True</setter>
+      </object>
+    </child>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child type="start">
+              <object class="GtkToggleButton" id="sidebar_button">
+                <property name="icon-name">view-sidebar-start-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Toggle Sidebar</property>
+                <property name="active">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwOverlaySplitView" id="split_view">
+            <property name="show-sidebar" bind-source="sidebar_button" bind-property="active" bind-flags="sync-create|bidirectional"/>
+            <property name="sidebar">
+              <object class="AdwStatusPage">
+                <property name="title" translatable="yes">Sidebar</property>
+              </object>
+            </property>
+            <property name="content">
+              <object class="AdwStatusPage">
+                <property name="title" translatable="yes">Content</property>
+                <property name="child">
+                  <object class="AdwToggleGroup" id="position_group">
+                    <property name="halign">center</property>
+                    <child>
+                      <object class="AdwToggle">
+                        <property name="name">start</property>
+                        <property name="label" translatable="yes">Start</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwToggle">
+                        <property name="name">end</property>
+                        <property name="label" translatable="yes">End</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </property>
+      </object>
+    </property>
+  </object>
+</interface>

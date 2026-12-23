@@ -1,8 +1,6 @@
 #include "adw-demo-page-view-switcher.h"
 
-#include <glib/gi18n.h>
-
-#include "adw-view-switcher-demo-window.h"
+#include "adw-demo-utils.h"
 
 namespace Adw {
 const char DemoPageViewSwitcher::class_name[] = "AdwDemoPageViewSwitcher";
@@ -18,10 +16,6 @@ void DemoPageViewSwitcher::init_widget(Gtk::TemplateWidgetInit& i) {
 }
 
 void DemoPageViewSwitcher::demo_run_cb() {
-  Gtk::Window& root = *dynamic_cast<Gtk::Window*>(get_root());
-
-  ViewSwitcherDemoWindow* window = ViewSwitcherDemoWindow::create();
-  window->set_transient_for(root);
-  window->present();
+  show_demo_dialog(*this, "view-switcher/adw-view-switcher-demo-dialog.ui");
 }
 } // namespace Adw

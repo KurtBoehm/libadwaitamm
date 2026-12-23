@@ -10,7 +10,7 @@ class DemoPageViewSwitcher : public Gtk::TemplateWidget<DemoPageViewSwitcher, Ad
   friend CppClassType;
 
 protected:
-  DemoPageViewSwitcher(GtkWidget* obj) : TemplateWidgetBase(obj) {}
+  explicit DemoPageViewSwitcher(GtkWidget* obj) : TemplateWidgetBase(obj) {}
 
 private:
   static const char class_name[];

@@ -39,4 +39,11 @@ void MessageDialog::choose(const Glib::RefPtr<Gio::Cancellable>& cancellable,
   adw_message_dialog_choose(gobj(), Glib::unwrap(cancellable), &message_dialog_choose_callback,
                             slot_copy);
 }
+
+void MessageDialog::add_responses(
+  const std::vector<std::pair<Glib::ustring, Glib::ustring>>& responses) {
+  for (const auto& [id, label] : responses) {
+    add_response(id, label);
+  }
+}
 } // namespace Adw

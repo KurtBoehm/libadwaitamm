@@ -100,8 +100,10 @@ target_system = target_machine.system()
 # libadwaitamm_own_dep (created in libadwaita/libadwaitamm/meson.build):
 #   Dependencies when using the libadwaitamm library.
 glibmm_req = '>= 2.73.2'
-libadwaita_req = '>= 1.2.0'
-gtkmm_req = '>= 4.6.1'
+# The parts that need a newer version are listed below.
+libadwaita_req = '>= 1.9.0'
+# Needed for gtkmm/sectionmodel.h.
+gtkmm_req = '>= 4.12.0'
 pangomm_req = '>= 2.50.0'
 pangomm_dep = dependency('pangomm-2.48', version: pangomm_req)
 glibmm_dep = dependency('glibmm-2.68', version: glibmm_req)
@@ -109,14 +111,14 @@ gtkmm_dep = dependency('gtkmm-4.0', version: gtkmm_req)
 libadwaita_dep = dependency('libadwaita-1', version: libadwaita_req)
 libadwaitamm_build_dep = [glibmm_dep, gtkmm_dep, libadwaita_dep]
 
-# Features only present in newer libadwaita than libadwaita_req: gate the
-# .hg/.ccg pair (and its test) that need them behind the installed version
-# instead of raising the floor for everyone.
+# Whether to build the classes that are new in libadwaita 1.10.
 libadwaita_has_1_10 = libadwaita_dep.version().version_compare('>= 1.10')
 libadwaitamm_requires = ' '.join(
   [
     'glibmm-2.68',
     glibmm_req,
+    'gtkmm-4.0',
+    gtkmm_req,
     'libadwaita-1',
     libadwaita_req,
   ],

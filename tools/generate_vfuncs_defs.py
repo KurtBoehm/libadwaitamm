@@ -2,7 +2,8 @@
 """Generate libadwaita/src/libadwaita_vfuncs.defs.
 
 Writes a (define-vfunc ...) for every function pointer in the public part of an
-AdwFooClass struct. The file is overwritten each time, so do not edit it by hand.
+AdwFooClass or AdwFooInterface struct. The file is overwritten each time, so do
+not edit it by hand.
 """
 
 import argparse
@@ -24,7 +25,8 @@ FILE_HEADER = """\
 """
 
 CLASS_RE = re.compile(
-    r"^struct\s+_(Adw\w+)Class\b[^{;]*\{(.*?)^\s*\}", re.DOTALL | re.MULTILINE
+    r"^struct\s+_(Adw\w+)(?:Class|Interface)\b[^{;]*\{(.*?)^\s*\}",
+    re.DOTALL | re.MULTILINE,
 )
 # <return type> (* <name>) (<parameters>);
 VFUNC_RE = re.compile(r"(\w[\w\s*]*?)\s*\(\s*\*\s*(\w+)\s*\)\s*\(([^;]*)\)\s*;")

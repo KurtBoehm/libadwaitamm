@@ -3,19 +3,17 @@ dnl for types this binding uses that glibmm/gtkmm do not register.
 dnl Include this from tools/m4/convert_libadwaita.m4.
 
 _CONVERSION(`AdwBreakpointCondition*', `BreakpointCondition', `Glib::wrap($3, true)')
-_CONVERSION(`BreakpointCondition', `AdwBreakpointCondition*', `($3).steal()')
 _CONVERSION(`GListModel*', `ListModelView<Dialog>', `ListModelView<Dialog>(Glib::wrap($3))')
 _CONVERSION(`GListModel*', `ListModelView<NavigationPage>', `ListModelView<NavigationPage>(Glib::wrap($3))')
 _CONVERSION(`GListModel*', `ListModelView<SidebarItem>', `ListModelView<SidebarItem>(Glib::wrap($3))')
 _CONVERSION(`GListModel*', `ListModelView<SidebarSection>', `ListModelView<SidebarSection>(Glib::wrap($3))')
-_CONVERSION(`GObject*', `Glib::RefPtr<Glib::Object>', `Glib::wrap(G_OBJECT($3), true)')
 _CONVERSION(`GObject**', `std::vector<Glib::RefPtr<Glib::Object>>', `Glib::ArrayHandler<Glib::RefPtr<Glib::Object>>::array_to_vector($3, Glib::OWNERSHIP_NONE)')
 _CONVERSION(`GValue*', `Glib::ValueBase', `*reinterpret_cast<Glib::ValueBase*>($3)')
 _CONVERSION(`GVariant*', `Glib::VariantBase', `Glib::wrap($3, true)')
 _CONVERSION(`GtkExpression*', `Glib::RefPtr<Gtk::Expression<Glib::ustring>>', `Glib::wrap<Glib::ustring>($3)')
 _CONVERSION(`PangoAttrList*', `Pango::AttrList', `Glib::wrap($3, true)')
+_CONVERSION(`const BreakpointCondition&', `AdwBreakpointCondition*', `const_cast<AdwBreakpointCondition*>(($3).gobj())')
 _CONVERSION(`const GValue**', `std::vector<Glib::ValueBase>', `Glib::ArrayHandler<Glib::ValueBase>::array_to_vector($3, Glib::OWNERSHIP_NONE)')
-_CONVERSION(`const Glib::RefPtr<Glib::Object>&', `GObject*', __CONVERT_REFPTR_TO_P)
 _CONVERSION(`const Glib::RefPtr<Gtk::Expression<Glib::ustring>>&', `GtkExpression*', `(($3) ? ($3)->gobj() : nullptr)')
 _CONVERSION(`const Glib::ValueBase&', `GValue*', `const_cast<GValue*>(($3).gobj())')
 _CONVERSION(`const Glib::ValueBase&', `const GValue*', `($3).gobj()')
@@ -25,7 +23,7 @@ _CONVERSION(`const std::vector<Glib::RefPtr<Glib::Object>>&', `GObject**', `Glib
 _CONVERSION(`const std::vector<Glib::ValueBase>&', `const GValue**', `Glib::ArrayHandler<Glib::ValueBase>::vector_to_array($3).data()')
 _CONVERSION(`const std::vector<double>&', `double*', `Glib::ArrayHandler<double>::vector_to_array($3).data()')
 _CONVERSION(`double*', `std::vector<double>', `Glib::ArrayHandler<double>::array_to_vector($3, Glib::OWNERSHIP_NONE)')
-_CONVERSION(`gpointer', `Glib::RefPtr<Glib::Object>', `Glib::wrap(G_OBJECT($3), true)')
+_CONVERSION(`gpointer', `Glib::RefPtr<Glib::Object>', `Glib::wrap(G_OBJECT($3))')
 dnl Every C function taking AdwShortcutsItem* consumes the reference it is
 dnl given, so one is added here for the RefPtr that keeps its own.
 _CONVERSION(`const Glib::RefPtr<ShortcutsItem>&', `AdwShortcutsItem*', `static_cast<AdwShortcutsItem*>(g_object_ref(($3)->gobj()))')

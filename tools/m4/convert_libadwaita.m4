@@ -12,7 +12,8 @@ _CONVERSION(`gpointer', `Glib::RefPtr<Glib::ObjectBase>', `Glib::make_refptr_for
 
 _CONVERSION(`const Glib::RefPtr<Gtk::Application>&', `GtkApplication*', __CONVERT_REFPTR_TO_P($3))
 
-_CONVERSION(`GdkRGBA*', `Gdk::RGBA', `Gdk::RGBA($3)')
+dnl adw_style_manager_get_accent_color_rgba() returns a copy, which this takes over.
+_CONVERSION(`GdkRGBA*', `Gdk::RGBA', `Glib::wrap($3)')
 
 _CONVERSION(`const char* const*', `std::vector<Glib::ustring>', `Glib::ArrayHandler<Glib::ustring>::array_to_vector($3, Glib::OWNERSHIP_NONE)')
 _CONVERSION(`const std::vector<Glib::ustring>&', `const char**', `Glib::ArrayHandler<Glib::ustring>::vector_to_array($3).data()')
@@ -41,9 +42,6 @@ _CONVERSION(`Glib::Binding::Flags', `GBindingFlags', `static_cast<GBindingFlags>
 dnl ============================================================================
 dnl Gtk expression/factory/model/widgets
 dnl ============================================================================
-
-_CONVERSION(`const Glib::RefPtr<Gtk::Expression<Glib::ustring>>&', `GtkExpression*', `(($3) ? ($3)->gobj() : nullptr)')
-_CONVERSION(`GtkExpression*', `Glib::RefPtr<Gtk::Expression<Glib::ustring>>', `Glib::wrap<Glib::ustring>($3)')
 
 _CONVERSION(`const Glib::RefPtr<Gtk::ListItemFactory>&', `GtkListItemFactory*', __CONVERT_REFPTR_TO_P)
 _CONVERSION(`GtkListItemFactory*', `Glib::RefPtr<Gtk::ListItemFactory>', `Glib::wrap($3)')
@@ -76,8 +74,6 @@ _CONVERSION(`const Glib::RefPtr<AnimationTarget>&', `AdwAnimationTarget*', __CON
 
 _CONVERSION(`AdwBreakpointCondition*', `BreakpointCondition*', __RP2P)
 _CONVERSION(`BreakpointCondition*', `AdwBreakpointCondition*', __FP2P)
-_CONVERSION(`BreakpointCondition', `AdwBreakpointCondition*', `($3).steal()')
-_CONVERSION(`AdwBreakpointCondition*', `BreakpointCondition', `Glib::wrap($3, true)')
 
 _CONVERSION(`AdwBreakpoint*', `Glib::RefPtr<Breakpoint>', __RP2P)
 _CONVERSION(`const Glib::RefPtr<Breakpoint>&', `AdwBreakpoint*', __CONVERT_REFPTR_TO_P($3))
@@ -131,10 +127,8 @@ _CONVERSION(`AdwPreferencesPage*', `const PreferencesPage&', `*Glib::wrap($3)')
 _CONVERSION(`PreferencesPage&', `AdwPreferencesPage*', `($3).gobj()')
 
 _CONVERSION(`AdwShortcutsItem*', `Glib::RefPtr<ShortcutsItem>', __RP2P)
-_CONVERSION(`const Glib::RefPtr<ShortcutsItem>&', `AdwShortcutsItem*', __CONVERT_REFPTR_TO_P($3))
 
 _CONVERSION(`AdwShortcutsSection*', `Glib::RefPtr<ShortcutsSection>', __RP2P)
-_CONVERSION(`const Glib::RefPtr<ShortcutsSection>&', `AdwShortcutsSection*', __CONVERT_REFPTR_TO_P($3))
 
 _CONVERSION(`AdwSidebar*', `Sidebar*', __RP2P)
 _CONVERSION(`AdwSidebar*', `Sidebar&', `*Glib::wrap($3)')
@@ -173,13 +167,6 @@ _CONVERSION(`TabView&', `AdwTabView*', `($3).gobj()')
 
 _CONVERSION(`AdwToast*', `Toast*', __RP2P)
 _CONVERSION(`Toast*', `AdwToast*', __FP2P)
-dnl All current wrappers of `AdwToast*'-taking functions (add_toast() on
-dnl ToastOverlay, PreferencesWindow and PreferencesDialog) consume the
-dnl reference they're passed, unlike the usual transfer-none C functions
-dnl this conversion would otherwise imply. Add a reference here so the
-dnl Glib::RefPtr<Toast> keeps its own, instead of the two later racing to
-dnl unref the same object.
-_CONVERSION(`const Glib::RefPtr<Toast>&', `AdwToast*', `static_cast<AdwToast*>(g_object_ref(($3)->gobj()))')
 
 _CONVERSION(`AdwToggle*', `Glib::RefPtr<Toggle>', __RP2P)
 _CONVERSION(`Toggle*', `AdwToggle*', __FP2P)

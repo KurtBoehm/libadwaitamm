@@ -62,3 +62,38 @@
   (of-object "AdwNavigationPage")
   (return-type "void")
 )
+
+;; From adw-swipeable.h
+
+(define-vfunc get_distance
+  (of-object "AdwSwipeable")
+  (return-type "gdouble")
+)
+
+(define-vfunc get_snap_points
+  (of-object "AdwSwipeable")
+  (return-type "gdouble*")
+  (parameters
+    '("gint*" "n_snap_points")
+  )
+)
+
+(define-vfunc get_progress
+  (of-object "AdwSwipeable")
+  (return-type "gdouble")
+)
+
+(define-vfunc get_cancel_progress
+  (of-object "AdwSwipeable")
+  (return-type "gdouble")
+)
+
+(define-vfunc get_swipe_area
+  (of-object "AdwSwipeable")
+  (return-type "void")
+  (parameters
+    '("AdwNavigationDirection" "navigation_direction")
+    '("gboolean" "is_drag")
+    '("GdkRectangle*" "rect")
+  )
+)

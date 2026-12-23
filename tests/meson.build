@@ -8,6 +8,10 @@ test_env = [
   'GTK_A11Y=none',
 ]
 
+# With -Db_sanitize=address, only look for leaks in tests that do not initialize GTK,
+# as its dependencies leak memory. test-ownership finds leaked references without it.
+leak_checked_tests = ['test-breakpoint-condition']
+
 test_cppflags = [
   '-DADW_LOG_DOMAIN="Adwaita"',
   '-DTEST_DATA_DIR="@0@/data"'.format(meson.current_source_dir()),
@@ -53,6 +57,7 @@ test_names = [
   'test-button-content',
   'test-button-row',
   'test-breakpoint',
+  'test-breakpoint-condition',
   'test-breakpoint-bin',
   'test-carousel',
   'test-carousel-indicator-dots',
@@ -75,6 +80,7 @@ test_names = [
   'test-navigation-split-view',
   'test-navigation-view',
   'test-overlay-split-view',
+  'test-ownership',
   'test-password-entry-row',
   'test-preferences-dialog',
   'test-preferences-group',
@@ -92,6 +98,7 @@ test_names = [
   'test-squeezer',
   'test-status-page',
   'test-style-manager',
+  'test-swipeable',
   'test-switch-row',
   'test-tab-bar',
   'test-tab-button',
@@ -125,5 +132,6 @@ foreach test_name : test_names
                     link_args: test_link_args,
                  dependencies: libadwaitamm_own_dep,
                           pie: use_pie)
-  test(test_name, t, env: test_env)
+  detect_leaks = leak_checked_tests.contains(test_name) ? 1 : 0
+  test(test_name, t, env: test_env + ['ASAN_OPTIONS=detect_leaks=@0@'.format(detect_leaks)])
 endforeach

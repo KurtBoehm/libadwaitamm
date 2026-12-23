@@ -44,11 +44,8 @@ static void test_adw_toast_overlay_add_toast() {
   Adw::ToastOverlay toast_overlay;
   auto toast = Adw::Toast::create("Test Notification");
 
-  toast->reference();
   toast_overlay.add_toast(toast);
-  toast->reference();
   toast_overlay.add_toast(toast);
-  toast->reference();
   toast_overlay.add_toast(toast);
 }
 
@@ -56,7 +53,6 @@ static void test_adw_toast_overlay_dismiss_all() {
   Adw::ToastOverlay toast_overlay;
   auto toast = Adw::Toast::create("Test Notification");
 
-  toast->reference();
   toast_overlay.add_toast(toast);
 
   toast_overlay.dismiss_all();

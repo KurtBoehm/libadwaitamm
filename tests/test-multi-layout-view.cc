@@ -25,14 +25,6 @@ static Glib::RefPtr<Adw::Layout> make_layout(Gtk::Widget& content) {
   return Adw::Layout::create(content);
 }
 
-// AdwMultiLayoutView::add_layout() takes ownership of the layout it is
-// given, so callers that want to keep their own reference (as these tests
-// do, to keep comparing against it) need to give it an extra one first.
-static void add_layout(Adw::MultiLayoutView& view, const Glib::RefPtr<Adw::Layout>& layout) {
-  layout->reference();
-  view.add_layout(layout);
-}
-
 static void test_adw_multi_layout_view_add_remove() {
   Adw::MultiLayoutView view;
   Adw::Bin content1;
@@ -42,10 +34,10 @@ static void test_adw_multi_layout_view_add_remove() {
 
   g_assert_true(view.get_layout() == nullptr);
 
-  add_layout(view, layout1);
+  view.add_layout(layout1);
   g_assert_true(view.get_layout() == layout1);
 
-  add_layout(view, layout2);
+  view.add_layout(layout2);
   g_assert_true(view.get_layout() == layout1);
 
   view.remove_layout(layout1);
@@ -65,11 +57,11 @@ static void test_adw_multi_layout_view_layout() {
   g_assert_true(view.get_layout() == nullptr);
   g_assert_true(notified == 0);
 
-  add_layout(view, layout1);
+  view.add_layout(layout1);
   g_assert_true(view.get_layout() == layout1);
   g_assert_true(notified == 1);
 
-  add_layout(view, layout2);
+  view.add_layout(layout2);
   g_assert_true(notified == 1);
 
   view.set_layout(layout2);
@@ -97,12 +89,12 @@ static void test_adw_multi_layout_view_layout_name() {
   g_assert_true(view.get_layout_name() == "");
   g_assert_true(notified == 0);
 
-  add_layout(view, layout1);
+  view.add_layout(layout1);
   g_assert_true(view.get_layout() == layout1);
   g_assert_true(view.get_layout_name() == "layout1");
   g_assert_true(notified == 1);
 
-  add_layout(view, layout2);
+  view.add_layout(layout2);
   g_assert_true(notified == 1);
 
   view.set_layout_name("layout2");
@@ -161,8 +153,8 @@ static void test_adw_multi_layout_view_children() {
   g_assert_null(child1.get_parent());
   g_assert_null(view->get_child("slot2"));
 
-  add_layout(*view, layout1);
-  add_layout(*view, layout2);
+  view->add_layout(layout1);
+  view->add_layout(layout2);
   g_assert_true(child1.get_parent() == slot11);
 
   view->set_child("slot2", child2);

@@ -4,8 +4,8 @@
 
 static void dummy_cb(GtkWidget* /*sender*/, const char* /*name*/, GVariant* /*param*/) {}
 
-static GtkSelectionMode selection_mode_for_folded(gpointer /*data*/, gboolean folded) {
-  return folded ? GTK_SELECTION_NONE : GTK_SELECTION_BROWSE;
+static GtkSelectionMode selection_mode_for_collapsed(gpointer /*data*/, gboolean collapsed) {
+  return collapsed ? GTK_SELECTION_NONE : GTK_SELECTION_BROWSE;
 }
 
 namespace Adw {
@@ -27,12 +27,11 @@ void StyleDemoWindow::setup_template(Gtk::TemplateWidgetSetup& s) {
   s.bind_widget("header_bar_window");
   s.bind_widget("status_page_window");
   s.bind_widget("sidebar_window");
-  s.bind_widget("sidebar_leaflet");
+  s.bind_widget("sidebar_split_view");
 
-  s.bind_callback("selection_mode_for_folded", GCallback(selection_mode_for_folded));
-  s.bind_callback("sidebar_back_cb", Gtk::ptr_fun_to_mem_fun<&StyleDemoWindow::sidebar_back_cb>());
-  s.bind_callback("sidebar_forward_cb",
-                  Gtk::ptr_fun_to_mem_fun<&StyleDemoWindow::sidebar_forward_cb>());
+  s.bind_callback("selection_mode_for_collapsed", GCallback(selection_mode_for_collapsed));
+  s.bind_callback("sidebar_row_activated_cb",
+                  Gtk::ptr_fun_to_mem_fun<&StyleDemoWindow::sidebar_row_activated_cb>());
 
   s.install_action("style.header-bar", GCallback(header_bar_cb));
   s.install_action("style.status-page", GCallback(status_page_cb));
@@ -69,15 +68,11 @@ void StyleDemoWindow::init_widget(Gtk::TemplateWidgetInit& i) {
   i.bind_widget(header_bar_window, "header_bar_window");
   i.bind_widget(status_page_window, "status_page_window");
   i.bind_widget(sidebar_window, "sidebar_window");
-  i.bind_widget(sidebar_leaflet, "sidebar_leaflet");
+  i.bind_widget(sidebar_split_view, "sidebar_split_view");
 }
 
-void StyleDemoWindow::sidebar_back_cb() {
-  sidebar_leaflet->navigate(Adw::NavigationDirection::BACK);
-}
-
-void StyleDemoWindow::sidebar_forward_cb() {
-  sidebar_leaflet->navigate(Adw::NavigationDirection::FORWARD);
+void StyleDemoWindow::sidebar_row_activated_cb() {
+  sidebar_split_view->set_show_content(true);
 }
 
 void StyleDemoWindow::header_bar_cb(GtkWidget* sender, const char* /*name*/, GVariant* /*param*/) {

@@ -188,13 +188,10 @@ CONVERSIONS_BY_TYPE = {
         "`const_cast<GValue*>(($3).gobj())')",
     ],
     "GObject.Object": [
-        "_CONVERSION(`GObject*', `Glib::RefPtr<Glib::Object>', "
-        "`Glib::wrap(G_OBJECT($3), true)')",
-        # adw_combo_row_get_selected_item() and others return a gpointer.
+        # adw_combo_row_get_selected_item() and others return a gpointer. This
+        # adds no reference, as that is what refreturn is for (R3.4).
         "_CONVERSION(`gpointer', `Glib::RefPtr<Glib::Object>', "
-        "`Glib::wrap(G_OBJECT($3), true)')",
-        "_CONVERSION(`const Glib::RefPtr<Glib::Object>&', `GObject*', "
-        "__CONVERT_REFPTR_TO_P)",
+        "`Glib::wrap(G_OBJECT($3))')",
     ],
     "Gtk.Expression": [
         "_CONVERSION(`GtkExpression*', "
@@ -734,6 +731,8 @@ def link_to_cpp(link: re.Match[str]) -> str:
 
 def clean_doc_text(text: str) -> str:
     """Translate gi-docgen markup and C names to Doxygen and C++."""
+    # Doxygen would take `<type>` for an HTML tag.
+    text = re.sub(r"`[^`]*`", lambda m: m.group().replace("<", r"\<"), text)
     text = LINK_RE.sub(link_to_cpp, text).replace("`", "")
     text = DOC_LITERAL_RE.sub(lambda m: f"<tt>{DOC_LITERALS[m.group(1)]}</tt>", text)
     text = DOC_TYPE_RE.sub(lambda m: DOC_TYPES[m.group(1)], text)
@@ -1079,7 +1078,13 @@ class TypeMapper:
             return None
         self.needs.complete.add(cpp)
         if not record.refcounted:
-            return CppType(cpp)
+            c_type = t.element.attrib[qc("type")]
+            self.conversions |= {
+                f"_CONVERSION(`{c_type}*', `{cpp}', `Glib::wrap($3, true)')",
+                f"_CONVERSION(`const {cpp}&', `{c_type}*', "
+                f"`const_cast<{c_type}*>(($3).gobj())')",
+            }
+            return CppType(cpp, by_const_ref=True)
         return CppType(f"Glib::RefPtr<{cpp}>", by_const_ref=True, is_refptr=True)
 
     def map_callback(self, name: str, ns: str = "Adw") -> CppType | None:
@@ -1109,6 +1114,11 @@ class TypeMapper:
             return None
         slot = f"sigc::slot<{result.name}({', '.join(args)})>"
         return CppType(slot, by_const_ref=True, is_slot=True)
+
+    def is_value(self, gir_name: str) -> bool:
+        """Whether a type is an Adw struct that is wrapped by value."""
+        record = self.records.get(self.index.qualify(gir_name))
+        return record is not None and not record.refcounted
 
     def map_param(
         self, p: ET.Element, ns: str = "Adw", for_signal: bool = False
@@ -1288,6 +1298,95 @@ def ignored(
     )
 
 
+@dataclass
+class Replacement:
+    """The C++ counterpart of a variadic function."""
+
+    example: str
+    params: list[tuple[str, str | None]]
+    declaration: str
+    includes: tuple[str, ...]
+    ccg: str = ""
+
+    def member(self, mapper: TypeMapper, el: ET.Element) -> Member:
+        mapper.needs.includes.update(self.includes)
+        noun = el.attrib["name"].removeprefix("add_")
+        doc = render_doxygen(
+            "  ",
+            [
+                Paragraph(f"Adds multiple {noun} at once."),
+                Paragraph(textwrap.dedent(self.example).strip(), "code"),
+            ],
+            mapper.version(el),
+            mapper.deprecation(el),
+            self.params,
+            None,
+        )
+        declaration = textwrap.indent(textwrap.dedent(self.declaration).strip(), "  ")
+        ccg = textwrap.dedent(self.ccg).strip()
+        ccg = ccg.replace("CLASS", mapper.scope.name or "")
+        return Member(
+            [*doc, *declaration.splitlines(), f"  _IGNORE({c_identifier(el)})"],
+            ccg.splitlines(),
+        )
+
+
+ADD_RESPONSES = Replacement(
+    'dialog.add_responses({{"cancel", "_Cancel"}, {"save", "_Save"}});',
+    [("responses", "the IDs and labels of the responses")],
+    """
+    void add_responses(
+      const std::vector<std::pair<Glib::ustring, Glib::ustring>>& responses);
+    """,
+    ("<glibmm/ustring.h>", "<utility>", "<vector>"),
+    """
+    void CLASS::add_responses(
+      const std::vector<std::pair<Glib::ustring, Glib::ustring>>& responses) {
+      for (const auto& [id, label] : responses) {
+        add_response(id, label);
+      }
+    }
+    """,
+)
+
+# Variadic functions that are worth having in C++, by C function.
+REPLACEMENTS = {
+    "adw_alert_dialog_add_responses": ADD_RESPONSES,
+    "adw_message_dialog_add_responses": ADD_RESPONSES,
+    "adw_breakpoint_add_setters": Replacement(
+        """
+        breakpoint->add_setters(box, "orientation", Gtk::Orientation::VERTICAL,
+                                button, "halign", Gtk::Align::FILL);
+        """,
+        [
+            ("object", "the object whose property to set"),
+            ("property", "the name of the property"),
+            ("value", "the value to set, whose type has to match the property"),
+            ("rest", "the object, property and value of each further setter"),
+        ],
+        """
+        template<typename T, typename... Rest>
+        void add_setters(Glib::Object& object, const Glib::ustring& property,
+                         const T& value, Rest&&... rest) {
+          static_assert(sizeof...(Rest) % 3 == 0,
+                        "Each setter needs an object, a property and a value");
+          using ValueType =
+            std::conditional_t<std::is_convertible_v<const T&, Glib::ustring>,
+                               Glib::ustring, T>;
+          Glib::Value<ValueType> gvalue;
+          gvalue.init(Glib::Value<ValueType>::value_type());
+          gvalue.set(value);
+          add_setter(object, property, gvalue);
+          if constexpr (sizeof...(Rest) > 0) {
+            add_setters(std::forward<Rest>(rest)...);
+          }
+        }
+        """,
+        ("<glibmm/value.h>", "<type_traits>", "<utility>"),
+    ),
+}
+
+
 def stub(fn: Function, reason: str) -> Member:
     """An ignored method, with the signature to use if there is one."""
     mapper = fn.mapper
@@ -1366,7 +1465,7 @@ def c_return_statement(mapper: TypeMapper, el: ET.Element, call: str) -> str | N
         return None
     if t.kind in ENUM_KINDS:
         return f"return static_cast<{cpp.name}>({call});"
-    if t.kind in OBJECT_KINDS:
+    if t.kind in OBJECT_KINDS or mapper.is_value(gir_name):
         return f"return Glib::wrap({call}{'' if is_owned else ', true'});"
     return None
 
@@ -1419,12 +1518,18 @@ class HandWritten:
         return True
 
     def add_consumed(self, p: ET.Element) -> bool:
-        """Add an object that the C function takes ownership of."""
+        """Add an object or a value that the C function takes ownership of."""
         cpp = self.fn.mapper.map_param(p)
         t = self.fn.mapper.index.types.get(self.fn.mapper.index.qualify(type_name(p)))
         if cpp is None or t is None:
             return False
         name, c_type = param_name(p), t.element.attrib[qc("type")]
+        if self.fn.mapper.is_value(type_name(p)):
+            note = f"  // {self.fn.c_id}() takes ownership of its arguments."
+            if note not in self.setup:
+                self.setup.append(note)
+            self.add_as(p, cpp.name, name, f"{name}.gobj_copy()")
+            return True
         self.setup.append(
             f"  // {self.fn.c_id}() takes ownership of the reference passed to it."
         )
@@ -1775,6 +1880,8 @@ def wrap_method(fn: Function, consumed_types: AbstractSet[str] = frozenset()) ->
     """A method or static function of a class: a _WRAP_METHOD if gmmproc can
     express it, else a hand-written one, else an _IGNORE."""
     mapper, el = fn.mapper, fn.el
+    if replacement := REPLACEMENTS.get(fn.c_id):
+        return replacement.member(mapper, el)
     if is_variadic(el):
         return ignored(mapper, el, VARIADIC)
     returns = mapper.map_return(el)
@@ -1791,7 +1898,14 @@ def wrap_method(fn: Function, consumed_types: AbstractSet[str] = frozenset()) ->
         if p.get("transfer-ownership") == "full"
         and mapper.index.qualify(type_name(p)) in consumed_types
     }
-    if consumed or sole_caller_allocated_out(el) is not None:
+    # A conversion copies a struct, which would leak one that the caller owns.
+    rv = return_value(el)
+    owns_value = (
+        rv is not None
+        and rv.get("transfer-ownership") == "full"
+        and mapper.is_value(type_name(rv))
+    )
+    if consumed or owns_value or sole_caller_allocated_out(el) is not None:
         if member := write_forwarder(fn, consumed):
             return member
 
@@ -2087,16 +2201,155 @@ def write_application_ctor(
 # --- Virtual functions, properties, signals and enums ---
 
 
-def wrap_vfunc(mapper: TypeMapper, el: ET.Element) -> list[str]:
+def code_lines(text: str) -> list[str]:
+    return textwrap.dedent(text).strip().splitlines()
+
+
+SWIPEABLE_HELPERS = code_lines(
+    """
+    namespace {
+    // The implementation that the C++ class replaces, or the default one of the
+    // interface.
+    const AdwSwipeableInterface* get_base_interface(AdwSwipeable* self) {
+      gpointer iface =
+        g_type_interface_peek(G_OBJECT_GET_CLASS(self), ADW_TYPE_SWIPEABLE);
+      gpointer base = g_type_interface_peek_parent(iface);
+      if (!base) {
+        base = g_type_default_interface_peek(ADW_TYPE_SWIPEABLE);
+      }
+      return static_cast<const AdwSwipeableInterface*>(base);
+    }
+    } // anonymous namespace
+    """
+)
+
+SNAP_POINTS_VFUNC = code_lines(
+    """
+    std::vector<double> Swipeable::get_snap_points_vfunc() const {
+      auto* self = const_cast<AdwSwipeable*>(gobj());
+      const auto* base = get_base_interface(self);
+      if (!base->get_snap_points) {
+        return {};
+      }
+      int n = 0;
+      auto* p = base->get_snap_points(self, &n);
+      if (!p) {
+        return {};
+      }
+      return Glib::ArrayHandler<double>::array_to_vector(
+        p, static_cast<std::size_t>(n), Glib::OWNERSHIP_SHALLOW);
+    }
+
+    double* Swipeable_Class::get_snap_points_vfunc_callback(AdwSwipeable* self,
+                                                            int* n_snap_points) {
+      auto* obj_base = Glib::ObjectBase::_get_current_wrapper(G_OBJECT(self));
+      if (obj_base && obj_base->is_derived_()) {
+        // This can be null during destruction.
+        if (const auto* obj = dynamic_cast<const CppObjectType*>(obj_base)) {
+          try {
+            const std::vector<double> snap_points = obj->get_snap_points_vfunc();
+            *n_snap_points = static_cast<int>(snap_points.size());
+            // The caller frees the array.
+            return static_cast<double*>(
+              g_memdup2(snap_points.data(), snap_points.size() * sizeof(double)));
+          } catch (...) {
+            Glib::exception_handlers_invoke();
+          }
+        }
+      }
+
+      *n_snap_points = 0;
+      const auto* base = get_base_interface(self);
+      return base->get_snap_points ? base->get_snap_points(self, n_snap_points)
+                                   : nullptr;
+    }
+    """
+)
+
+SWIPE_AREA_VFUNC = code_lines(
+    """
+    Gdk::Rectangle Swipeable::get_swipe_area_vfunc(
+      NavigationDirection navigation_direction, bool is_drag) const {
+      auto* self = const_cast<AdwSwipeable*>(gobj());
+      Gdk::Rectangle rect;
+      get_base_interface(self)->get_swipe_area(
+        self, static_cast<AdwNavigationDirection>(navigation_direction), is_drag,
+        rect.gobj());
+      return rect;
+    }
+
+    void Swipeable_Class::get_swipe_area_vfunc_callback(
+      AdwSwipeable* self, AdwNavigationDirection navigation_direction, gboolean is_drag,
+      GdkRectangle* rect) {
+      auto* obj_base = Glib::ObjectBase::_get_current_wrapper(G_OBJECT(self));
+      if (obj_base && obj_base->is_derived_()) {
+        // This can be null during destruction.
+        if (const auto* obj = dynamic_cast<const CppObjectType*>(obj_base)) {
+          try {
+            const Gdk::Rectangle area = obj->get_swipe_area_vfunc(
+              static_cast<NavigationDirection>(navigation_direction), is_drag);
+            *rect = *area.gobj();
+            return;
+          } catch (...) {
+            Glib::exception_handlers_invoke();
+          }
+        }
+      }
+
+      get_base_interface(self)->get_swipe_area(self, navigation_direction, is_drag,
+                                               rect);
+    }
+    """
+)
+
+# Virtual functions that gmmproc cannot convert (R8.3), by C++ class and name.
+CUSTOM_VFUNCS: dict[tuple[str | None, str], Member] = {
+    ("Swipeable", "get_snap_points"): Member(
+        [
+            "",
+            "  /** Gets the snap points for Adw::Swipeable::get_snap_points().",
+            "   *",
+            "   * Overrides have to return at least one snap point.",
+            "   */",
+            "  _WRAP_VFUNC(std::vector<double> get_snap_points() const, "
+            "get_snap_points, custom_vfunc,",
+            "              custom_vfunc_callback)",
+        ],
+        SNAP_POINTS_VFUNC,
+        SWIPEABLE_HELPERS,
+    ),
+    ("Swipeable", "get_swipe_area"): Member(
+        [
+            "",
+            "  /** Gets the swipe area for Adw::Swipeable::get_swipe_area().",
+            "   *",
+            "   * By default, this is the allocation of the widget.",
+            "   */",
+            "  _WRAP_VFUNC(Gdk::Rectangle get_swipe_area("
+            "NavigationDirection navigation_direction,",
+            "                                            bool is_drag) const,",
+            "              get_swipe_area, custom_vfunc, custom_vfunc_callback)",
+        ],
+        SWIPE_AREA_VFUNC,
+        SWIPEABLE_HELPERS,
+    ),
+}
+
+
+def wrap_vfunc(mapper: TypeMapper, el: ET.Element) -> Member:
     name = el.attrib["name"]
+    if custom := CUSTOM_VFUNCS.get((mapper.scope.name, name)):
+        return custom
     returns = mapper.map_return(el)
     params = [render_param(mapper, p) for p in collect_params(el)]
     if returns is None or None in params:
         reason = f"virtual function '{name}' has an unsupported type."
-        return wrap_comment(f"TODO(gir_to_hg): {reason}", "  ")
+        return Member(wrap_comment(f"TODO(gir_to_hg): {reason}", "  "))
     signature = ", ".join(param.text for param in params if param)
-    args = [f"{returns.name} {name}({signature})", name]
-    return render_call("_WRAP_VFUNC", args + mapper.options(el, version=None))
+    const = " const" if name.startswith(QUERY_PREFIXES) else ""
+    args = [f"{returns.name} {name}({signature}){const}", name]
+    options = mapper.options(el, version=None)
+    return Member(render_call("_WRAP_VFUNC", args + options))
 
 
 def wrap_property(
@@ -2336,12 +2589,12 @@ class Generator:
         borrowed = {name for name, is_consumed in params if not is_consumed}
         classes = {f"Adw.{el.attrib['name']}" for el in index.adw("class")}
         converted = (consumed - borrowed) & classes
-        self.consumed_objects: set[str] = {
+        self.consumed_types: set[str] = {
             name
             for name in consumed - converted
-            if name in index.types and index.types[name].kind in OBJECT_KINDS
+            if name in index.types
+            and (index.types[name].kind in OBJECT_KINDS or self.mapper.is_value(name))
         }
-        self.consumed_records: set[str] = consumed & self.records.keys()
         for name in sorted(converted):
             self._add_consuming_conversion(name)
 
@@ -2498,7 +2751,7 @@ class Generator:
             (
                 "protected",
                 "Virtual functions",
-                [line for v in vfuncs for line in wrap_vfunc(self.mapper, v)],
+                [line for v in vfuncs for line in info.add(wrap_vfunc(self.mapper, v))],
             ),
         ]
         info.head = self._class_head(info, el, is_interface, is_widget, is_final)
@@ -2507,7 +2760,7 @@ class Generator:
         return self._finish(info)
 
     def _wrap_method(self, fn: Function) -> Member:
-        return wrap_method(fn, self.consumed_objects)
+        return wrap_method(fn, self.consumed_types)
 
     def _parent(self, el: ET.Element) -> tuple[str, str, str]:
         """The C++ type, C type and qualified name of the parent class."""
@@ -2635,9 +2888,6 @@ class Generator:
                 lines = info.add(self._wrap_method(fn))
                 methods.append((m.attrib["name"], source_line(m), lines))
         method_lines = self._join(el, pair_accessors(methods))
-        if qualified in self.consumed_records and not record.refcounted:
-            method_lines += [""] if method_lines else []
-            method_lines += info.add(self._steal_method(name, c_type))
 
         lifetime = [name, c_type, "NONE", str(record.copy), str(record.free)]
         info.head = [f"class {name} {{"]
@@ -2655,33 +2905,6 @@ class Generator:
             ("public", "", ignores),
         ]
         return self._finish(info)
-
-    def _steal_method(self, name: str, c_type: str) -> Member:
-        """steal(), for passing a record to a C function that takes ownership."""
-        self.mapper.conversions |= {
-            f"_CONVERSION(`{name}', `{c_type}*', `($3).steal()')",
-            f"_CONVERSION(`{c_type}*', `{name}', `Glib::wrap($3, true)')",
-        }
-        return Member(
-            [
-                "  /** Relinquishes ownership of the underlying instance.",
-                "   *",
-                "   * The wrapper is left empty, so its destructor will not free the",
-                "   * instance: use this when handing it to a C function that takes",
-                "   * ownership of it.",
-                "   *",
-                "   * @return The underlying instance, now owned by the caller.",
-                "   */",
-                f"  {c_type}* steal();",
-            ],
-            [
-                f"{c_type}* {name}::steal() {{",
-                "  auto* result = gobj();",
-                "  gobject_ = nullptr;",
-                "  return result;",
-                "}",
-            ],
-        )
 
 
 # ---------------------------------------------------------------------------

@@ -66,7 +66,6 @@ static void test_adw_toggle_group_add() {
   g_assert_true(n_toggles_notified == 0);
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
-  toggle1->reference();
   group.add(toggle1);
 
   g_assert_true(group.get_active() == 0);
@@ -81,7 +80,6 @@ static void test_adw_toggle_group_add() {
   toggle2->set_name("toggle2");
 
   // Active doesn't change again.
-  toggle2->reference();
   group.add(toggle2);
   g_assert_true(group.get_active() == 0);
   g_assert_true(group.get_active_name() == "");
@@ -104,7 +102,6 @@ static void test_adw_toggle_group_add() {
   Glib::RefPtr<Adw::Toggle> toggle3 = Adw::Toggle::create();
   toggle3->set_name("toggle3");
   toggle3->set_enabled(false);
-  toggle3->reference();
   group.add(toggle3);
 
   g_assert_true(group.get_active() == GTK_INVALID_LIST_POSITION);
@@ -118,7 +115,6 @@ static void test_adw_toggle_group_add() {
   // This one is enabled, so we jump to it.
   Glib::RefPtr<Adw::Toggle> toggle4 = Adw::Toggle::create();
   toggle4->set_name("toggle4");
-  toggle4->reference();
   group.add(toggle4);
 
   g_assert_true(group.get_active() == 1);
@@ -142,23 +138,19 @@ static void test_adw_toggle_group_remove() {
     [&n_toggles_notified]() { n_toggles_notified++; });
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
-  toggle1->reference();
   group.add(toggle1);
   g_assert_true(n_toggles_notified == 1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
-  toggle2->reference();
   group.add(toggle2);
   g_assert_true(n_toggles_notified == 2);
 
   Glib::RefPtr<Adw::Toggle> toggle3 = Adw::Toggle::create();
   toggle3->set_name("toggle3");
-  toggle3->reference();
   group.add(toggle3);
   g_assert_true(n_toggles_notified == 3);
 
   Glib::RefPtr<Adw::Toggle> toggle4 = Adw::Toggle::create();
-  toggle4->reference();
   group.add(toggle4);
   g_assert_true(n_toggles_notified == 4);
 
@@ -227,13 +219,11 @@ static void test_adw_toggle_group_remove_all() {
     [&n_toggles_notified]() { n_toggles_notified++; });
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
-  toggle1->reference();
   group.add(toggle1);
   g_assert_true(n_toggles_notified == 1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
   toggle2->set_name("toggle2");
-  toggle2->reference();
   group.add(toggle2);
   g_assert_true(n_toggles_notified == 2);
 
@@ -254,12 +244,10 @@ static void test_adw_toggle_group_remove_all() {
 
   Glib::RefPtr<Adw::Toggle> toggle3 = Adw::Toggle::create();
   toggle3->set_name("toggle3");
-  toggle3->reference();
   group.add(toggle3);
   g_assert_true(n_toggles_notified == 4);
 
   Glib::RefPtr<Adw::Toggle> toggle4 = Adw::Toggle::create();
-  toggle4->reference();
   group.add(toggle4);
 
   g_assert_true(index_notified == 3);
@@ -283,11 +271,9 @@ static void test_adw_toggle_group_get_toggle() {
   Adw::ToggleGroup group;
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
-  toggle1->reference();
   group.add(toggle1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
-  toggle2->reference();
   group.add(toggle2);
 
   g_assert_true(group.get_toggle(0) == toggle1);
@@ -301,12 +287,10 @@ static void test_adw_toggle_group_get_toggle_by_name() {
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
   toggle1->set_name("toggle1");
-  toggle1->reference();
   group.add(toggle1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
   toggle2->set_name("toggle2");
-  toggle2->reference();
   group.add(toggle2);
 
   g_assert_true(group.get_toggle_by_name("toggle1") == toggle1);
@@ -324,16 +308,13 @@ static void test_adw_toggle_group_active() {
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
   toggle1->set_name("toggle1");
-  toggle1->reference();
   group.add(toggle1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
   toggle2->set_name("toggle2");
-  toggle2->reference();
   group.add(toggle2);
 
   Glib::RefPtr<Adw::Toggle> toggle3 = Adw::Toggle::create();
-  toggle3->reference();
   group.add(toggle3);
 
   g_assert_true(group.get_active() == 0);
@@ -394,7 +375,6 @@ static void test_adw_toggle_group_active_name() {
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
   toggle1->set_name("toggle1");
-  toggle1->reference();
   group.add(toggle1);
 
   g_assert_true(group.get_active() == 0);
@@ -406,13 +386,11 @@ static void test_adw_toggle_group_active_name() {
   toggle2->set_name("toggle1");
 
   g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*a toggle already exists*");
-  toggle2->reference();
   group.add(toggle2);
   g_test_assert_expected_messages();
   check_toggles(group, 0, {"toggle1"});
 
   toggle2->set_name("toggle2");
-  toggle2->reference();
   group.add(toggle2);
 
   g_assert_true(group.get_active() == 0);
@@ -421,7 +399,6 @@ static void test_adw_toggle_group_active_name() {
   g_assert_true(name_notified == 1);
 
   Glib::RefPtr<Adw::Toggle> toggle3 = Adw::Toggle::create();
-  toggle3->reference();
   group.add(toggle3);
   group.set_active(2);
   g_assert_true(group.get_active() == 2);
@@ -484,12 +461,10 @@ static void test_adw_toggle_group_active_enabled() {
 
   Glib::RefPtr<Adw::Toggle> toggle1 = Adw::Toggle::create();
   toggle1->set_name("toggle1");
-  toggle1->reference();
   group.add(toggle1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
   toggle2->set_name("toggle2");
-  toggle2->reference();
   group.add(toggle2);
 
   g_assert_true(group.get_active() == 0);

@@ -7,7 +7,7 @@
 #include <libadwaitamm/init.h> // Adw::init
 
 #include "adw-demo-debug-info.h"
-#include "adw-demo-preferences-window.h"
+#include "adw-demo-preferences-dialog.h"
 #include "adw-demo-window.h"
 
 static void show_inspector() {
@@ -17,9 +17,7 @@ static void show_inspector() {
 static void show_preferences(const Glib::RefPtr<Gtk::Application>& app) {
   Gtk::Window* window = app->get_active_window();
 
-  auto preferences = Adw::DemoPreferencesWindow::create();
-  preferences->set_transient_for(*window);
-  preferences->present();
+  Adw::DemoPreferencesDialog::create()->present(window);
 }
 
 static void show_about(const Glib::RefPtr<Gtk::Application>& app) {
@@ -37,9 +35,8 @@ static void show_about(const Glib::RefPtr<Gtk::Application>& app) {
   char* debug_info;
   debug_info = adw_demo_generate_debug_info();
 
-  auto about = new Adw::AboutWindow();
+  auto about = Gtk::make_managed<Adw::AboutDialog>();
 
-  about->set_transient_for(*window);
   about->set_application_icon("org.gnome.Adwaitamm1.Demo");
   about->set_application_name(_("Adwaitamm Demo"));
   about->set_developer_name("Roger Ferrer Ibáñez");
@@ -52,7 +49,7 @@ static void show_about(const Glib::RefPtr<Gtk::Application>& app) {
   about->set_artists(designers);
   about->set_translator_credits(_("translator-credits"));
 
-  about->present();
+  about->present(window);
   g_free(debug_info);
 }
 

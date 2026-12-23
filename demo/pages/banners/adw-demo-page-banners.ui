@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <template class="AdwDemoPageBanners" parent="AdwBin">
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwBanner" id="banner">
+            <property name="revealed" bind-source="revealed_row" bind-property="active" bind-flags="sync-create"/>
+            <property name="title" bind-source="title_row" bind-property="text" bind-flags="sync-create"/>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwStatusPage">
+            <property name="icon-name">dialog-information-symbolic</property>
+            <property name="title" translatable="yes">Banner</property>
+            <property name="description" translatable="yes">A bar with contextual information.</property>
+            <property name="child">
+              <object class="AdwClamp">
+                <property name="maximum-size">400</property>
+                <property name="child">
+                  <object class="AdwPreferencesGroup">
+                    <child>
+                      <object class="AdwSwitchRow" id="revealed_row">
+                        <property name="title" translatable="yes">Show Banner</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwEntryRow" id="title_row">
+                        <property name="title" translatable="yes">Title</property>
+                        <property name="text" translatable="yes">Metered connection — updates paused</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwEntryRow" id="button_label_row">
+                        <property name="title" translatable="yes">Button Label</property>
+                        <property name="text" translatable="yes">_Network Settings</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwSwitchRow" id="button_style_row">
+                        <property name="title" translatable="yes">Suggested Button</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

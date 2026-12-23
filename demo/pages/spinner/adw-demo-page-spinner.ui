@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <template class="AdwDemoPageSpinner" parent="AdwBin">
+    <property name="child">
+      <object class="AdwStatusPage">
+        <property name="paintable">
+          <object class="AdwSpinnerPaintable">
+            <property name="widget">AdwDemoPageSpinner</property>
+          </object>
+        </property>
+        <property name="title" translatable="yes">Spinner</property>
+        <property name="description" translatable="yes">A widget showing that something is loading.</property>
+      </object>
+    </property>
+  </template>
+</interface>

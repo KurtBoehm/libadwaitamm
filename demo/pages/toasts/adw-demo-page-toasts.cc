@@ -2,15 +2,12 @@
 
 #include <glib/gi18n.h>
 
+#include "adw-demo-utils.h"
+
 namespace Adw {
 const char DemoPageToasts::class_name[] = "AdwDemoPageToasts";
-unsigned int DemoPageToasts::signal_add_toast;
 
 void DemoPageToasts::setup_template(Gtk::TemplateWidgetSetup& s) {
-
-  signal_add_toast = g_signal_new("add-toast", s.get_class_type(), G_SIGNAL_RUN_FIRST, 0, NULL,
-                                  NULL, NULL, G_TYPE_NONE, 1, ADW_TYPE_TOAST);
-
   s.set_resource("/org/gnome/Adwaitamm1/Demo/ui/pages/toasts/adw-demo-page-toasts.ui");
 
   s.install_action("toast.add", Gtk::ptr_fun_to_mem_fun<&DemoPageToasts::toast_add_cb>());
@@ -71,8 +68,8 @@ void DemoPageToasts::toast_add_with_long_title_cb() {
   add_toast(toast);
 }
 
-void DemoPageToasts::add_toast(Glib::RefPtr<Toast> toast) {
-  g_signal_emit(gobj(), signal_add_toast, 0, toast->gobj());
+void DemoPageToasts::add_toast(const Glib::RefPtr<Toast>& toast) {
+  show_demo_toast(*this, toast);
 }
 
 void DemoPageToasts::toast_dismiss_cb() {

@@ -73,10 +73,9 @@ public:
   // Methods
   _WRAP_METHOD(Glib::Binding::Flags get_flags() const, adw_css_class_binding_get_flags,
                newin "1.10")
-  // The C function is annotated as (transfer full), but does not add a reference. The conversion
-  // does, so there is no refreturn.
+  // The C function is annotated as (transfer full), but does not add a reference.
   _WRAP_METHOD(Glib::RefPtr<Glib::Object> get_source() const, adw_css_class_binding_get_source,
-               newin "1.10")
+               refreturn, newin "1.10")
   _WRAP_METHOD(Gtk::Widget* get_target() const, adw_css_class_binding_get_target, newin "1.10")
   _WRAP_METHOD(Glib::ustring get_source_property() const, adw_css_class_binding_get_source_property,
                newin "1.10")

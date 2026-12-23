@@ -68,12 +68,23 @@ public:
 
 protected:
   // Virtual functions
-  _WRAP_VFUNC(double get_distance(), get_distance)
-  _WRAP_VFUNC(std::vector<double> get_snap_points(int& n_snap_points), get_snap_points)
-  _WRAP_VFUNC(double get_progress(), get_progress)
-  _WRAP_VFUNC(double get_cancel_progress(), get_cancel_progress)
-  _WRAP_VFUNC(void get_swipe_area(NavigationDirection navigation_direction, bool is_drag,
-                                  Gdk::Rectangle& rect),
-              get_swipe_area)
+  _WRAP_VFUNC(double get_distance() const, get_distance)
+
+  /** Gets the snap points for Adw::Swipeable::get_snap_points().
+   *
+   * Overrides have to return at least one snap point.
+   */
+  _WRAP_VFUNC(std::vector<double> get_snap_points() const, get_snap_points, custom_vfunc,
+              custom_vfunc_callback)
+  _WRAP_VFUNC(double get_progress() const, get_progress)
+  _WRAP_VFUNC(double get_cancel_progress() const, get_cancel_progress)
+
+  /** Gets the swipe area for Adw::Swipeable::get_swipe_area().
+   *
+   * By default, this is the allocation of the widget.
+   */
+  _WRAP_VFUNC(Gdk::Rectangle get_swipe_area(NavigationDirection navigation_direction,
+                                            bool is_drag) const,
+              get_swipe_area, custom_vfunc, custom_vfunc_callback)
 };
 } // namespace Adw

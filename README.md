@@ -1,6 +1,6 @@
 # `libadwaitamm`: C++ Binding for `libadwaita`
 
-[![C/C++ CI Fedora 44](https://github.com/KurtBoehm/libadwaitamm/actions/workflows/meson-fedora.yml/badge.svg)](https://github.com/KurtBoehm/libadwaitamm/actions/workflows/meson-fedora.yml)
+[![CI](https://github.com/KurtBoehm/libadwaitamm/actions/workflows/meson-fedora.yml/badge.svg)](https://github.com/KurtBoehm/libadwaitamm/actions/workflows/meson-fedora.yml)
 
 `libadwaitamm` lets you use [`libadwaita`](https://gnome.pages.gitlab.gnome.org/libadwaita/) from C++ together with `gtkmm`.
 It covers the API up to `libadwaita` 1.10. The parts that are new in 1.10 are only available if it is built with 1.10.
@@ -15,8 +15,8 @@ meson compile -C builddir
 meson test -C builddir
 ```
 
-These are the dependencies and the versions used for testing.
-Apart from `libadwaita`, somewhat older versions are likely to work as well.
+`libadwaita` 1.9 or newer and `gtkmm` 4.12 or newer are required.
+These are the versions used for testing:
 
 | Package      | Version |
 | ------------ | ------- |
@@ -34,7 +34,7 @@ Apart from `libadwaita`, somewhat older versions are likely to work as well.
 - **API:** Complete for `libadwaita` 1.10. It should be stable, but there is no guarantee.
 - **Tests:** All tests from `libadwaita` are ported, apart from those that need its private headers. There are also some for the C++ binding itself.
 - **Reference documentation:** Generated with Doxygen, but not reviewed in detail.
-- **Demo application:** Not updated since version 1.2.
+- **Demo application:** Updated for version 1.9. It has no pages for API that is new in 1.10.
 
 The tests and the tools that generate the `gmmproc` input files were largely written by LLMs, so treat them with some caution.
 The generated code has been compared with handwritten code, and the differences appear sensible.

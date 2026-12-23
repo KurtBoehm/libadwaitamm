@@ -1,4 +1,4 @@
-name: CI Fedora 44
+name: CI Fedora
 
 on:
   push:
@@ -9,18 +9,33 @@ on:
 
 jobs:
   build:
+    name: libadwaita ${{ matrix.libadwaita }}${{ matrix.sanitize != 'none' && ' with AddressSanitizer' || '' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fedora: 44
+            libadwaita: "1.9"
+            sanitize: none
+          - fedora: 45
+            libadwaita: "1.10"
+            sanitize: none
+          - fedora: 45
+            libadwaita: "1.10"
+            sanitize: address
     container:
-      image: fedora:44
-      options: --security-opt seccomp=unconfined
+      image: fedora:${{ matrix.fedora }}
+      # The leak check of AddressSanitizer needs ptrace.
+      options: --security-opt seccomp=unconfined --cap-add SYS_PTRACE
     steps:
       - name: Cache dnf packages
         uses: actions/cache@v4
         with:
           path: /var/cache/dnf
-          key: dnf-fedora44-${{ hashFiles('.github/workflows/*.yml') }}
+          key: dnf-fedora${{ matrix.fedora }}-${{ matrix.sanitize }}-${{ hashFiles('.github/workflows/*.yml') }}
           restore-keys: |
-            dnf-fedora44-
+            dnf-fedora${{ matrix.fedora }}-${{ matrix.sanitize }}-
       - name: Setup git
         run: |
           id
@@ -35,14 +50,16 @@ jobs:
           adduser -m -U -d /home/user  user
           mv libadwaitamm-src /home/user
           chown -R user:user /home/user/libadwaitamm-src
-          dnf -y install gcc-c++ gtkmm4.0-devel meson itstool libadwaita-devel mm-common weston glibc-langpack-en
+          dnf -y install gcc-c++ gtkmm4.0-devel meson itstool libadwaita-devel mm-common weston glibc-langpack-en libasan
+          # Fail if Fedora moves on to another version, as this would no longer test what it should.
+          pkg-config --modversion libadwaita-1 | grep -F "${{ matrix.libadwaita }}."
       - name: Configure
         working-directory: /home/user/libadwaitamm-src
         env:
           LANG: en_US.UTF-8
           LC_ALL: en_US.UTF-8
         run: |
-          sudo -u user -E -- meson setup builddir
+          sudo -u user -E -- meson setup builddir -Db_sanitize=${{ matrix.sanitize }}
       - name: Build
         working-directory: /home/user/libadwaitamm-src/builddir
         env:
@@ -62,9 +79,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: testlog.txt
+          name: testlog-${{ matrix.libadwaita }}-${{ matrix.sanitize }}
           path: /home/user/libadwaitamm-src/builddir/meson-logs/testlog.txt
       - name: Dist
+        if: matrix.sanitize == 'none'
         working-directory: /home/user/libadwaitamm-src/builddir
         run: |
           sudo -u user -- git status

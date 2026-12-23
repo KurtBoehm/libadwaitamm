@@ -27,9 +27,12 @@ _PINCLUDE(gtkmm/private/window_p.h)
 #include <giomm/cancellable.h>
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
+#include <glibmm/vectorutils.h>
 #include <gtkmm/widget.h>
 #include <gtkmm/window.h>
 #include <libadwaitamm/alertdialog.h>
+#include <utility>
+#include <vector>
 
 namespace Adw {
 class MessageDialog : public Gtk::Window {
@@ -102,11 +105,18 @@ public:
   _WRAP_METHOD(void remove_response(const Glib::ustring& id), adw_message_dialog_remove_response,
                newin "1.5", deprecated "Use Adw::AlertDialog.")
 
-  // Adds multiple responses to @a self. This is the same as calling
-  // Adw::MessageDialog::add_response() repeatedly. The variable argument list should be
-  // <tt>nullptr</tt>-terminated list of response IDs and labels.
-  // TODO(gir_to_hg): variadic C function, no portable C++ forwarding form; wrap the va_list variant
-  // by hand if it is worth exposing.
+  /** Adds multiple responses at once.
+   *
+   * @code
+   * dialog.add_responses({{"cancel", "_Cancel"}, {"save", "_Save"}});
+   * @endcode
+   *
+   * @newin{1,2}
+   * @deprecated Use Adw::AlertDialog.
+   *
+   * @param responses the IDs and labels of the responses
+   */
+  void add_responses(const std::vector<std::pair<Glib::ustring, Glib::ustring>>& responses);
   _IGNORE(adw_message_dialog_add_responses)
 
   _WRAP_METHOD(Glib::ustring get_response_label(const Glib::ustring& response) const,

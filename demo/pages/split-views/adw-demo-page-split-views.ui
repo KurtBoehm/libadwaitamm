@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <template class="AdwDemoPageSplitViews" parent="AdwBin">
+    <property name="child">
+      <object class="AdwStatusPage">
+        <property name="icon-name">widget-split-views-symbolic</property>
+        <property name="title" translatable="yes">Split Views</property>
+        <property name="description" translatable="yes">Widgets that show a sidebar and content side by side or one at a time.</property>
+        <property name="child">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="halign">center</property>
+            <property name="valign">center</property>
+            <property name="spacing">12</property>
+            <child>
+              <object class="GtkButton">
+                <property name="label" translatable="yes">Navigation Split View</property>
+                <property name="halign">center</property>
+                <property name="action-name">demo.run-navigation</property>
+                <style>
+                  <class name="pill"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="label" translatable="yes">Overlay Split View</property>
+                <property name="halign">center</property>
+                <property name="action-name">demo.run-overlay</property>
+                <style>
+                  <class name="pill"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

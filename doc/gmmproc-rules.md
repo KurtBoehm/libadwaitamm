@@ -251,7 +251,12 @@ It then calls the first one.
 
 Use it if the C function is `(transfer none)` _and_ the C++ method returns a `Glib::RefPtr`.
 Do not use it with `(transfer full)`.
+A conversion to a `Glib::RefPtr` must not add a reference itself, or the object leaks.
 Strings need nothing: `gmmproc` frees them if necessary.
+
+Structs that are wrapped by value, such as `BreakpointCondition`, have no `refreturn`: their conversion copies them.
+If the C function is `(transfer full)`, that leaks the original, so write the method by hand (R4.1) and return `Glib::wrap(…)`.
+Pass `gobj_copy()` to a C function that takes ownership of a struct.
 
 ### R3.5 — `errthrow` if the last C parameter is a `GError**`
 
@@ -487,7 +492,8 @@ This creates a protected virtual method called `<name>_vfunc()`.
 
 ### R8.1 — Only for types that are not final
 
-The C class struct needs a field with that name (R1.2), and the defs need a `define-vfunc` for it.
+The C class or interface struct needs a field with that name (R1.2), and the defs need a `define-vfunc` for it.
+Without the `define-vfunc`, `gmmproc` only prints a warning and creates nothing.
 
 ### R8.2 — Choose the options from the C documentation
 
@@ -506,6 +512,14 @@ A wrong choice leaks or releases an object too early, and the compiler cannot no
 ### R8.3 — `custom_vfunc` and `custom_vfunc_callback`
 
 You write the C++ method or the C callback yourself.
+With both, the C++ signature may differ from the C one.
+Use both if:
+
+- the C function returns an array, because the caller frees it and a generated conversion would return freed memory
+- there is no conversion for an out parameter
+- the interface has a default implementation, because the generated code replaces it without calling it
+
+`Swipeable` has an example of each.
 `slot_name`, `slot_callback` and `no_slot_copy` work as in R3.8.
 
 ---

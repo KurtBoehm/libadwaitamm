@@ -17,9 +17,24 @@
  * along with this library.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <cstddef>
+
+#include <glibmm/exceptionhandler.h>
 #include <glibmm/vectorutils.h>
 
 namespace Adw {
+namespace {
+// The implementation that the C++ class replaces, or the default one of the interface.
+const AdwSwipeableInterface* get_base_interface(AdwSwipeable* self) {
+  gpointer iface = g_type_interface_peek(G_OBJECT_GET_CLASS(self), ADW_TYPE_SWIPEABLE);
+  gpointer base = g_type_interface_peek_parent(iface);
+  if (!base) {
+    base = g_type_default_interface_peek(ADW_TYPE_SWIPEABLE);
+  }
+  return static_cast<const AdwSwipeableInterface*>(base);
+}
+} // anonymous namespace
+
 std::vector<double> Swipeable::get_snap_points() const {
   int n = 0;
   auto* p = adw_swipeable_get_snap_points(const_cast<AdwSwipeable*>(gobj()), &n);
@@ -37,5 +52,72 @@ Gdk::Rectangle Swipeable::get_swipe_area(NavigationDirection navigation_directio
                                static_cast<AdwNavigationDirection>(navigation_direction), is_drag,
                                rect.gobj());
   return rect;
+}
+
+std::vector<double> Swipeable::get_snap_points_vfunc() const {
+  auto* self = const_cast<AdwSwipeable*>(gobj());
+  const auto* base = get_base_interface(self);
+  if (!base->get_snap_points) {
+    return {};
+  }
+  int n = 0;
+  auto* p = base->get_snap_points(self, &n);
+  if (!p) {
+    return {};
+  }
+  return Glib::ArrayHandler<double>::array_to_vector(p, static_cast<std::size_t>(n),
+                                                     Glib::OWNERSHIP_SHALLOW);
+}
+
+double* Swipeable_Class::get_snap_points_vfunc_callback(AdwSwipeable* self, int* n_snap_points) {
+  auto* obj_base = Glib::ObjectBase::_get_current_wrapper(G_OBJECT(self));
+  if (obj_base && obj_base->is_derived_()) {
+    // This can be null during destruction.
+    if (const auto* obj = dynamic_cast<const CppObjectType*>(obj_base)) {
+      try {
+        const std::vector<double> snap_points = obj->get_snap_points_vfunc();
+        *n_snap_points = static_cast<int>(snap_points.size());
+        // The caller frees the array.
+        return static_cast<double*>(
+          g_memdup2(snap_points.data(), snap_points.size() * sizeof(double)));
+      } catch (...) {
+        Glib::exception_handlers_invoke();
+      }
+    }
+  }
+
+  *n_snap_points = 0;
+  const auto* base = get_base_interface(self);
+  return base->get_snap_points ? base->get_snap_points(self, n_snap_points) : nullptr;
+}
+
+Gdk::Rectangle Swipeable::get_swipe_area_vfunc(NavigationDirection navigation_direction,
+                                               bool is_drag) const {
+  auto* self = const_cast<AdwSwipeable*>(gobj());
+  Gdk::Rectangle rect;
+  get_base_interface(self)->get_swipe_area(
+    self, static_cast<AdwNavigationDirection>(navigation_direction), is_drag, rect.gobj());
+  return rect;
+}
+
+void Swipeable_Class::get_swipe_area_vfunc_callback(AdwSwipeable* self,
+                                                    AdwNavigationDirection navigation_direction,
+                                                    gboolean is_drag, GdkRectangle* rect) {
+  auto* obj_base = Glib::ObjectBase::_get_current_wrapper(G_OBJECT(self));
+  if (obj_base && obj_base->is_derived_()) {
+    // This can be null during destruction.
+    if (const auto* obj = dynamic_cast<const CppObjectType*>(obj_base)) {
+      try {
+        const Gdk::Rectangle area = obj->get_swipe_area_vfunc(
+          static_cast<NavigationDirection>(navigation_direction), is_drag);
+        *rect = *area.gobj();
+        return;
+      } catch (...) {
+        Glib::exception_handlers_invoke();
+      }
+    }
+  }
+
+  get_base_interface(self)->get_swipe_area(self, navigation_direction, is_drag, rect);
 }
 } // namespace Adw

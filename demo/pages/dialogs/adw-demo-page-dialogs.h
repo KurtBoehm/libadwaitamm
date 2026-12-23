@@ -13,11 +13,10 @@ protected:
   DemoPageDialogs(GtkWidget* obj) : TemplateWidgetBase(obj) {}
 
 private:
-  static unsigned int signal_add_toast;
   static const char class_name[];
   static void setup_template(Gtk::TemplateWidgetSetup& s);
   void init_widget(Gtk::TemplateWidgetInit& i);
 
-  void demo_message_dialog_cb();
+  void demo_alert_dialog_cb();
 };
 } // namespace Adw

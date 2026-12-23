@@ -38,4 +38,11 @@ void AlertDialog::choose(Gtk::Widget* parent, const Glib::RefPtr<Gio::Cancellabl
   adw_alert_dialog_choose(gobj(), parent ? parent->gobj() : nullptr, Glib::unwrap(cancellable),
                           &alert_dialog_choose_callback, slot_copy);
 }
+
+void AlertDialog::add_responses(
+  const std::vector<std::pair<Glib::ustring, Glib::ustring>>& responses) {
+  for (const auto& [id, label] : responses) {
+    add_response(id, label);
+  }
+}
 } // namespace Adw

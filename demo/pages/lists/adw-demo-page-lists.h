@@ -14,7 +14,6 @@ protected:
 
 private:
   static const char class_name[];
-  static unsigned int signal_add_toast;
   static void setup_template(Gtk::TemplateWidgetSetup& s);
   void init_widget(Gtk::TemplateWidgetInit& i);
 

@@ -16,16 +16,15 @@ protected:
 
 private:
   void color_scheme_button_clicked_cb();
-  void notify_visible_child_cb();
-  void back_clicked_cb();
-  void leaflet_back_clicked_cb();
-  void leaflet_next_page_cb();
+  void update_content_title();
   void toast_undo_cb();
   void notify_system_supports_color_schemes_cb();
   char* get_color_scheme_icon_name(gboolean dark);
 
-  Adw::Leaflet* main_leaflet = nullptr;
-  Adw::Leaflet* subpage_leaflet = nullptr;
+  Adw::NavigationPage* content_page = nullptr;
+  Adw::NavigationSplitView* split_view = nullptr;
+  Adw::ViewStack* stack = nullptr;
+  Adw::ViewSwitcherSidebar* sidebar = nullptr;
   Gtk::Widget* color_scheme_button = nullptr;
   Adw::DemoPageToasts* toasts_page = nullptr;
 

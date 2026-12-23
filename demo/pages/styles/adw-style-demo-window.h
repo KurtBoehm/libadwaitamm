@@ -21,8 +21,7 @@ private:
   static void setup_template(Gtk::TemplateWidgetSetup& s);
   void init_widget(Gtk::TemplateWidgetInit& i);
 
-  void sidebar_back_cb();
-  void sidebar_forward_cb();
+  void sidebar_row_activated_cb();
 
   static void header_bar_cb(GtkWidget* sender, const char* name, GVariant* param);
   static void status_page_cb(GtkWidget* sender, const char* name, GVariant* param);
@@ -34,7 +33,7 @@ private:
   Gtk::Window* header_bar_window;
   Gtk::Window* status_page_window;
   Gtk::Window* sidebar_window;
-  Adw::Leaflet* sidebar_leaflet;
+  Adw::NavigationSplitView* sidebar_split_view;
 
   static bool is_managed() {
     return false;
