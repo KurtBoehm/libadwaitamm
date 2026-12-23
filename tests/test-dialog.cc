@@ -31,6 +31,9 @@ static void test_adw_dialog_child() {
   widget = dialog.get_property<Gtk::Widget*>("child");
   g_assert_null(widget);
 
+  dialog.set_child(nullptr);
+  g_assert_true(notified == 0);
+
   widget = Gtk::make_managed<Gtk::Button>();
   dialog.set_child(widget);
   g_assert_true(dialog.get_child()->gobj() == widget->gobj());

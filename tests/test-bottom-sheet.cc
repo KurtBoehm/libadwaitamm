@@ -27,14 +27,19 @@ static void test_adw_bottom_sheet_content() {
   notified = 0;
   sheet.property_content().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  g_assert_null(sheet.get_content());
+  Gtk::Widget* widget = sheet.get_property<Gtk::Widget*>("content");
+  g_assert_null(widget);
 
-  auto widget = Gtk::make_managed<Gtk::Button>();
+  sheet.set_content(nullptr);
+  g_assert_true(notified == 0);
+
+  widget = Gtk::make_managed<Gtk::Button>();
   sheet.set_content(widget);
   g_assert_true(sheet.get_content() == widget);
   g_assert_true(notified == 1);
 
-  sheet.set_content(nullptr);
+  sheet.set_property<Gtk::Widget*>("content", nullptr);
+  g_assert_null(sheet.get_content());
   g_assert_true(notified == 2);
 }
 
@@ -44,12 +49,20 @@ static void test_adw_bottom_sheet_sheet() {
   notified = 0;
   sheet.property_sheet().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  g_assert_null(sheet.get_sheet());
+  Gtk::Widget* widget = sheet.get_property<Gtk::Widget*>("sheet");
+  g_assert_null(widget);
 
-  auto widget = Gtk::make_managed<Gtk::Button>();
+  sheet.set_sheet(nullptr);
+  g_assert_true(notified == 0);
+
+  widget = Gtk::make_managed<Gtk::Button>();
   sheet.set_sheet(widget);
   g_assert_true(sheet.get_sheet() == widget);
   g_assert_true(notified == 1);
+
+  sheet.set_property<Gtk::Widget*>("sheet", nullptr);
+  g_assert_null(sheet.get_sheet());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_bottom_bar() {
@@ -58,12 +71,20 @@ static void test_adw_bottom_sheet_bottom_bar() {
   notified = 0;
   sheet.property_bottom_bar().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  g_assert_null(sheet.get_bottom_bar());
+  Gtk::Widget* widget = sheet.get_property<Gtk::Widget*>("bottom-bar");
+  g_assert_null(widget);
 
-  auto widget = Gtk::make_managed<Gtk::Button>();
+  sheet.set_bottom_bar(nullptr);
+  g_assert_true(notified == 0);
+
+  widget = Gtk::make_managed<Gtk::Button>();
   sheet.set_bottom_bar(widget);
   g_assert_true(sheet.get_bottom_bar() == widget);
   g_assert_true(notified == 1);
+
+  sheet.set_property<Gtk::Widget*>("bottom-bar", nullptr);
+  g_assert_null(sheet.get_bottom_bar());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_open() {
@@ -72,13 +93,18 @@ static void test_adw_bottom_sheet_open() {
   notified = 0;
   sheet.property_open().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  bool orig = sheet.get_open();
-  sheet.set_open(orig);
+  g_assert_false(sheet.get_property<bool>("open"));
+
+  sheet.set_open(false);
   g_assert_true(notified == 0);
 
-  sheet.set_open(!orig);
-  g_assert_true(sheet.get_open() == !orig);
+  sheet.set_open(true);
+  g_assert_true(sheet.get_open());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("open", false);
+  g_assert_false(sheet.get_open());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_align() {
@@ -87,15 +113,19 @@ static void test_adw_bottom_sheet_align() {
   notified = 0;
   sheet.property_align().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  float orig = sheet.get_align();
-  float other = (orig == 0.0f) ? 1.0f : 0.0f;
+  float align = sheet.get_property<float>("align");
+  g_assert_cmpfloat_with_epsilon(align, 0.5, 0.005);
 
-  sheet.set_align(orig);
+  sheet.set_align(0.5);
   g_assert_true(notified == 0);
 
-  sheet.set_align(other);
-  g_assert_true(sheet.get_align() == other);
+  sheet.set_align(1);
+  g_assert_cmpfloat_with_epsilon(sheet.get_align(), 1, 0.005);
   g_assert_true(notified == 1);
+
+  sheet.set_property<float>("align", 0);
+  g_assert_cmpfloat_with_epsilon(sheet.get_align(), 0, 0.005);
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_full_width() {
@@ -104,10 +134,18 @@ static void test_adw_bottom_sheet_full_width() {
   notified = 0;
   sheet.property_full_width().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  bool orig = sheet.get_full_width();
-  sheet.set_full_width(!orig);
-  g_assert_true(sheet.get_full_width() == !orig);
+  g_assert_true(sheet.get_property<bool>("full-width"));
+
+  sheet.set_full_width(true);
+  g_assert_true(notified == 0);
+
+  sheet.set_full_width(false);
+  g_assert_false(sheet.get_full_width());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("full-width", true);
+  g_assert_true(sheet.get_full_width());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_show_drag_handle() {
@@ -116,8 +154,7 @@ static void test_adw_bottom_sheet_show_drag_handle() {
   notified = 0;
   sheet.property_show_drag_handle().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  // There is an overlaid drag handle by default.
-  g_assert_true(sheet.get_show_drag_handle());
+  g_assert_true(sheet.get_property<bool>("show-drag-handle"));
 
   sheet.set_show_drag_handle(true);
   g_assert_true(notified == 0);
@@ -125,6 +162,10 @@ static void test_adw_bottom_sheet_show_drag_handle() {
   sheet.set_show_drag_handle(false);
   g_assert_false(sheet.get_show_drag_handle());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("show-drag-handle", true);
+  g_assert_true(sheet.get_show_drag_handle());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_modal() {
@@ -133,10 +174,18 @@ static void test_adw_bottom_sheet_modal() {
   notified = 0;
   sheet.property_modal().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  bool orig = sheet.get_modal();
-  sheet.set_modal(!orig);
-  g_assert_true(sheet.get_modal() == !orig);
+  g_assert_true(sheet.get_property<bool>("modal"));
+
+  sheet.set_modal(true);
+  g_assert_true(notified == 0);
+
+  sheet.set_modal(false);
+  g_assert_false(sheet.get_modal());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("modal", true);
+  g_assert_true(sheet.get_modal());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_can_open() {
@@ -145,10 +194,18 @@ static void test_adw_bottom_sheet_can_open() {
   notified = 0;
   sheet.property_can_open().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  bool orig = sheet.get_can_open();
-  sheet.set_can_open(!orig);
-  g_assert_true(sheet.get_can_open() == !orig);
+  g_assert_true(sheet.get_property<bool>("can-open"));
+
+  sheet.set_can_open(true);
+  g_assert_true(notified == 0);
+
+  sheet.set_can_open(false);
+  g_assert_false(sheet.get_can_open());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("can-open", true);
+  g_assert_true(sheet.get_can_open());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_can_close() {
@@ -157,10 +214,18 @@ static void test_adw_bottom_sheet_can_close() {
   notified = 0;
   sheet.property_can_close().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  bool orig = sheet.get_can_close();
-  sheet.set_can_close(!orig);
-  g_assert_true(sheet.get_can_close() == !orig);
+  g_assert_true(sheet.get_property<bool>("can-close"));
+
+  sheet.set_can_close(true);
+  g_assert_true(notified == 0);
+
+  sheet.set_can_close(false);
+  g_assert_false(sheet.get_can_close());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("can-close", true);
+  g_assert_true(sheet.get_can_close());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_reveal_bottom_bar() {
@@ -169,10 +234,18 @@ static void test_adw_bottom_sheet_reveal_bottom_bar() {
   notified = 0;
   sheet.property_reveal_bottom_bar().signal_changed().connect(sigc::ptr_fun(notify_cb));
 
-  bool orig = sheet.get_reveal_bottom_bar();
-  sheet.set_reveal_bottom_bar(!orig);
-  g_assert_true(sheet.get_reveal_bottom_bar() == !orig);
+  g_assert_true(sheet.get_property<bool>("reveal-bottom-bar"));
+
+  sheet.set_reveal_bottom_bar(true);
+  g_assert_true(notified == 0);
+
+  sheet.set_reveal_bottom_bar(false);
+  g_assert_false(sheet.get_reveal_bottom_bar());
   g_assert_true(notified == 1);
+
+  sheet.set_property<bool>("reveal-bottom-bar", true);
+  g_assert_true(sheet.get_reveal_bottom_bar());
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_bottom_sheet_close_attempt() {

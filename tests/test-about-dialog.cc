@@ -23,6 +23,74 @@
 
 #include "adwaita-test-resources.h"
 
+static void test_adw_about_dialog_create() {
+  Adw::AboutDialog dialog;
+
+  std::vector<Glib::ustring> developers{"Angela Avery"};
+  std::vector<Glib::ustring> designers{"GNOME Design Team"};
+  std::vector<Glib::ustring> artists{"GNOME Design Team"};
+  std::vector<Glib::ustring> documenters{"Angela Avery"};
+  std::vector<Glib::ustring> credits{"Angela Avery"};
+  std::vector<Glib::ustring> acknowledgements{"Angela Avery"};
+
+  dialog.set_application_name("Example");
+  dialog.set_application_icon("org.gnome.Example");
+  dialog.set_developer_name("Angela Avery");
+  dialog.set_version("1.2.3");
+  dialog.set_release_notes_version("1.2.0");
+  dialog.set_release_notes("<p>Example</p>");
+  dialog.set_comments("Comments");
+  dialog.set_website("https://example.org");
+  dialog.set_issue_url("https://example.org");
+  dialog.set_support_url("https://example.org");
+  dialog.set_debug_info("Debug");
+  dialog.set_debug_info_filename("debug.txt");
+  dialog.set_developers(developers);
+  dialog.set_designers(designers);
+  dialog.set_artists(artists);
+  dialog.set_documenters(documenters);
+  dialog.set_translator_credits("translator-credits");
+  dialog.set_copyright("© 2022 Angela Avery");
+  dialog.set_license_type(Gtk::License::GPL_3_0);
+#if ADW_CHECK_VERSION(1, 10, 0)
+  dialog.set_other_apps_title("Example");
+#endif
+
+  g_assert_true(dialog.get_appdata_resource_path() == "");
+  g_assert_true(dialog.get_application_name() == "Example");
+  g_assert_true(dialog.get_application_icon() == "org.gnome.Example");
+  g_assert_true(dialog.get_developer_name() == "Angela Avery");
+  g_assert_true(dialog.get_version() == "1.2.3");
+  g_assert_true(dialog.get_release_notes_version() == "1.2.0");
+  g_assert_true(dialog.get_release_notes() == "<p>Example</p>");
+
+  g_assert_true(dialog.get_comments() == "Comments");
+  g_assert_true(dialog.get_website() == "https://example.org");
+  g_assert_true(dialog.get_issue_url() == "https://example.org");
+  g_assert_true(dialog.get_support_url() == "https://example.org");
+  g_assert_true(dialog.get_debug_info() == "Debug");
+  g_assert_true(dialog.get_debug_info_filename() == "debug.txt");
+
+  g_assert_true(dialog.get_developers() == developers);
+  g_assert_true(dialog.get_designers() == designers);
+  g_assert_true(dialog.get_artists() == artists);
+  g_assert_true(dialog.get_documenters() == documenters);
+
+  g_assert_true(dialog.get_translator_credits() == "translator-credits");
+  g_assert_true(dialog.get_copyright() == "© 2022 Angela Avery");
+  g_assert_true(dialog.get_license_type() == Gtk::License::GPL_3_0);
+#if ADW_CHECK_VERSION(1, 10, 0)
+  g_assert_true(dialog.get_other_apps_title() == "Example");
+#endif
+
+  dialog.add_link("Example", "https://example.org");
+  dialog.add_credit_section("Example", credits);
+  dialog.add_acknowledgement_section("Example", acknowledgements);
+  dialog.add_legal_section("Example", "© 2022 Example", Gtk::License::GPL_3_0, "");
+  dialog.add_legal_section("Example", "© 2022 Example", Gtk::License::CUSTOM, "License");
+  dialog.add_other_app("org.example.App", "Example App", "Example summary");
+}
+
 static void test_adw_about_dialog_from_appdata() {
   const Glib::ustring resource_path =
     "/org/gnome/Adwaita1/Test/org.gnome.Adwaita1.Test.metainfo.xml";
@@ -46,6 +114,7 @@ static void test_adw_about_dialog_from_appdata() {
   {
     Adw::AboutDialog dialog(resource_path, "0.1");
 
+    g_assert_true(dialog.get_appdata_resource_path() == resource_path);
     g_assert_true(dialog.get_release_notes() == "<p>Testing Build Older</p>");
     g_assert_true(dialog.get_release_notes_version() == "0.1");
     g_assert_true(dialog.get_version() == "1.0");
@@ -56,6 +125,7 @@ static void test_adw_about_dialog_from_appdata() {
     // back to "" for a null release_notes_version, so this is equivalent.
     Adw::AboutDialog dialog(resource_path, "");
 
+    g_assert_true(dialog.get_appdata_resource_path() == resource_path);
     g_assert_true(dialog.get_release_notes() == "");
     g_assert_true(dialog.get_release_notes_version() == "");
     g_assert_true(dialog.get_version() == "1.0");
@@ -381,6 +451,7 @@ int main(int argc, char* argv[]) {
   GResource* test_resources = test_get_resource();
   g_resources_register(test_resources);
 
+  g_test_add_func("/Adwaita/AboutDialog/create", test_adw_about_dialog_create);
   g_test_add_func("/Adwaita/AboutDialog/from_appdata", test_adw_about_dialog_from_appdata);
   g_test_add_func("/Adwaita/AboutDialog/application_name", test_adw_about_dialog_application_name);
   g_test_add_func("/Adwaita/AboutDialog/application_icon", test_adw_about_dialog_application_icon);

@@ -39,6 +39,13 @@ static void test_adw_toast_title() {
   g_assert_true(notified == 2);
 }
 
+static void test_adw_toast_title_format() {
+  // adw_toast_new_format() is variadic. Glib::ustring::sprintf() takes its place.
+  auto toast = Adw::Toast::create(Glib::ustring::sprintf("Title %d", 42));
+
+  g_assert_true(toast->get_property<Glib::ustring>("title") == "Title 42");
+}
+
 static void test_adw_toast_button_label() {
   auto toast = Adw::Toast::create("Title");
 
@@ -95,6 +102,12 @@ static void test_adw_toast_action_target() {
   toast->set_property<Glib::VariantBase>("action-target", Glib::Variant<gint32>::create(2));
   g_assert_true(toast->get_action_target_value() == variant);
   g_assert_true(notified == 2);
+
+  // adw_toast_set_action_target() is variadic. A typed variant takes its place.
+  variant = Glib::Variant<gint32>::create(3);
+  toast->set_action_target_value(Glib::Variant<gint32>::create(3));
+  g_assert_true(toast->get_action_target_value() == variant);
+  g_assert_true(notified == 3);
 }
 
 static void test_adw_toast_detailed_action_name() {
@@ -229,6 +242,7 @@ int main(int argc, char* argv[]) {
   Adw::init();
 
   g_test_add_func("/Adwaita/Toast/title", test_adw_toast_title);
+  g_test_add_func("/Adwaita/Toast/title_format", test_adw_toast_title_format);
   g_test_add_func("/Adwaita/Toast/button_label", test_adw_toast_button_label);
   g_test_add_func("/Adwaita/Toast/action_name", test_adw_toast_action_name);
   g_test_add_func("/Adwaita/Toast/action_target", test_adw_toast_action_target);

@@ -85,6 +85,37 @@ static void test_adw_overlay_split_view_collapsed() {
   split_view.set_property<bool>("collapsed", false);
   g_assert_false(split_view.get_collapsed());
   g_assert_true(notified == 2);
+
+  split_view.set_sidebar(Gtk::make_managed<Gtk::Button>());
+
+  split_view.set_collapsed(true);
+  g_assert_true(split_view.get_collapsed());
+  g_assert_true(notified == 3);
+
+  split_view.set_collapsed(false);
+  g_assert_false(split_view.get_collapsed());
+  g_assert_true(notified == 4);
+
+  split_view.set_sidebar(nullptr);
+  split_view.set_content(Gtk::make_managed<Gtk::Button>());
+
+  split_view.set_collapsed(true);
+  g_assert_true(split_view.get_collapsed());
+  g_assert_true(notified == 5);
+
+  split_view.set_collapsed(false);
+  g_assert_false(split_view.get_collapsed());
+  g_assert_true(notified == 6);
+
+  split_view.set_sidebar(Gtk::make_managed<Gtk::Button>());
+
+  split_view.set_collapsed(true);
+  g_assert_true(split_view.get_collapsed());
+  g_assert_true(notified == 7);
+
+  split_view.set_collapsed(false);
+  g_assert_false(split_view.get_collapsed());
+  g_assert_true(notified == 8);
 }
 
 static void test_adw_overlay_split_view_sidebar_position() {

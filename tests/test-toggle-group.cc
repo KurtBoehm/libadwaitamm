@@ -403,6 +403,14 @@ static void test_adw_toggle_group_active_name() {
   g_assert_true(name_notified == 1);
 
   Glib::RefPtr<Adw::Toggle> toggle2 = Adw::Toggle::create();
+  toggle2->set_name("toggle1");
+
+  g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*a toggle already exists*");
+  toggle2->reference();
+  group.add(toggle2);
+  g_test_assert_expected_messages();
+  check_toggles(group, 0, {"toggle1"});
+
   toggle2->set_name("toggle2");
   toggle2->reference();
   group.add(toggle2);
@@ -423,6 +431,15 @@ static void test_adw_toggle_group_active_name() {
 
   check_toggles(group, 2, {"toggle1", "toggle2", ""});
 
+  g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*Duplicate toggle name*");
+  toggle3->set_name("toggle1");
+  g_test_assert_expected_messages();
+  g_assert_true(group.get_active() == 2);
+  g_assert_true(group.get_active_name() == "");
+  g_assert_true(index_notified == 2);
+  g_assert_true(name_notified == 2);
+  check_toggles(group, 2, {"toggle1", "toggle2", ""});
+
   group.set_active_name("toggle1");
   g_assert_true(group.get_active() == 0);
   g_assert_true(group.get_active_name() == "toggle1");
@@ -439,9 +456,8 @@ static void test_adw_toggle_group_active_name() {
 
   check_toggles(group, 1, {"toggle1", "toggle2", ""});
 
-  // set_active_name() can’t express AdwToggleGroup:active-name’s nullable “unset” semantics through
-  // Glib::ustring, so clear via set_active() instead, which clears active-name too.
-  group.set_active(GTK_INVALID_LIST_POSITION);
+  // An empty string is passed as NULL, which unsets the active toggle.
+  group.set_active_name("");
   g_assert_true(group.get_active() == GTK_INVALID_LIST_POSITION);
   g_assert_true(group.get_active_name() == "");
   g_assert_true(index_notified == 5);
@@ -564,6 +580,9 @@ static void test_adw_toggle_name() {
   Glib::ustring name = toggle->get_property<Glib::ustring>("name");
   g_assert_true(name == "");
 
+  toggle->set_name("");
+  g_assert_true(notified == 0);
+
   toggle->set_name("toggle");
   g_assert_true(toggle->get_name() == "toggle");
   g_assert_true(notified == 1);
@@ -581,6 +600,9 @@ static void test_adw_toggle_label() {
 
   Glib::ustring label = toggle->get_property<Glib::ustring>("label");
   g_assert_true(label == "");
+
+  toggle->set_label("");
+  g_assert_true(notified == 0);
 
   toggle->set_label("Toggle");
   g_assert_true(toggle->get_label() == "Toggle");
@@ -622,6 +644,9 @@ static void test_adw_toggle_icon_name() {
   Glib::ustring icon_name = toggle->get_property<Glib::ustring>("icon-name");
   g_assert_true(icon_name == "");
 
+  toggle->set_icon_name("");
+  g_assert_true(notified == 0);
+
   toggle->set_icon_name("go-previous-symbolic");
   g_assert_true(toggle->get_icon_name() == "go-previous-symbolic");
   g_assert_true(notified == 1);
@@ -640,6 +665,9 @@ static void test_adw_toggle_tooltip() {
   Glib::ustring tooltip = toggle->get_property<Glib::ustring>("tooltip");
   g_assert_true(tooltip == "");
 
+  toggle->set_tooltip("");
+  g_assert_true(notified == 0);
+
   toggle->set_tooltip("Tooltip");
   g_assert_true(toggle->get_tooltip() == "Tooltip");
   g_assert_true(notified == 1);
@@ -657,6 +685,9 @@ static void test_adw_toggle_description() {
 
   Glib::ustring description = toggle->get_property<Glib::ustring>("description");
   g_assert_true(description == "");
+
+  toggle->set_description("");
+  g_assert_true(notified == 0);
 
   toggle->set_description("Description");
   g_assert_true(toggle->get_description() == "Description");

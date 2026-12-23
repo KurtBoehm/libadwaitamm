@@ -38,6 +38,7 @@ static void test_adw_breakpoint_bin_child() {
   g_assert_true(notified == 1);
 
   bin.set_property<Gtk::Widget*>("child", nullptr);
+  g_assert_null(bin.get_child());
   g_assert_true(notified == 2);
 }
 

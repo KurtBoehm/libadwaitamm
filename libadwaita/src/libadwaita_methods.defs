@@ -696,6 +696,21 @@
   )
 )
 
+(define-method get_other_apps_title
+  (of-object "AdwAboutDialog")
+  (c-name "adw_about_dialog_get_other_apps_title")
+  (return-type "const-char*")
+)
+
+(define-method set_other_apps_title
+  (of-object "AdwAboutDialog")
+  (c-name "adw_about_dialog_set_other_apps_title")
+  (return-type "none")
+  (parameters
+    '("const-char*" "title")
+  )
+)
+
 (define-method add_other_app
   (of-object "AdwAboutDialog")
   (c-name "adw_about_dialog_add_other_app")
@@ -3101,6 +3116,88 @@
   (of-object "AdwComboRow")
   (c-name "adw_combo_row_get_search_match_mode")
   (return-type "GtkStringFilterMatchMode")
+)
+
+
+
+;; From adw-css-class-binding.h
+
+(define-method get_flags
+  (of-object "AdwCssClassBinding")
+  (c-name "adw_css_class_binding_get_flags")
+  (return-type "GBindingFlags")
+)
+
+(define-method get_source
+  (of-object "AdwCssClassBinding")
+  (c-name "adw_css_class_binding_get_source")
+  (return-type "GObject*")
+)
+
+(define-method get_target
+  (of-object "AdwCssClassBinding")
+  (c-name "adw_css_class_binding_get_target")
+  (return-type "GtkWidget*")
+)
+
+(define-method get_source_property
+  (of-object "AdwCssClassBinding")
+  (c-name "adw_css_class_binding_get_source_property")
+  (return-type "const-char*")
+)
+
+(define-method get_target_css_class
+  (of-object "AdwCssClassBinding")
+  (c-name "adw_css_class_binding_get_target_css_class")
+  (return-type "const-char*")
+)
+
+(define-method unbind
+  (of-object "AdwCssClassBinding")
+  (c-name "adw_css_class_binding_unbind")
+  (return-type "none")
+)
+
+(define-function adw_bind_property_to_css_class
+  (c-name "adw_bind_property_to_css_class")
+  (return-type "AdwCssClassBinding*")
+  (parameters
+    '("gpointer" "source")
+    '("const-char*" "source_property")
+    '("GtkWidget*" "target")
+    '("const-char*" "target_css_class")
+    '("GBindingFlags" "flags")
+  )
+)
+
+(define-function adw_bind_property_to_css_class_full
+  (c-name "adw_bind_property_to_css_class_full")
+  (return-type "AdwCssClassBinding*")
+  (parameters
+    '("gpointer" "source")
+    '("const-char*" "source_property")
+    '("GtkWidget*" "target")
+    '("const-char*" "target_css_class")
+    '("GBindingFlags" "flags")
+    '("AdwCssClassBindingMapToClassFunc" "map_to_class")
+    '("AdwCssClassBindingMapToPropertyFunc" "map_to_property")
+    '("gpointer" "user_data")
+    '("GDestroyNotify" "notify")
+  )
+)
+
+(define-function adw_bind_property_to_css_class_with_closures
+  (c-name "adw_bind_property_to_css_class_with_closures")
+  (return-type "AdwCssClassBinding*")
+  (parameters
+    '("gpointer" "source")
+    '("const-char*" "source_property")
+    '("GtkWidget*" "target")
+    '("const-char*" "target_css_class")
+    '("GBindingFlags" "flags")
+    '("GClosure*" "map_to_class")
+    '("GClosure*" "map_to_property")
+  )
 )
 
 
@@ -6468,6 +6565,21 @@
   )
 )
 
+(define-method get_prefix
+  (of-object "AdwSidebarItem")
+  (c-name "adw_sidebar_item_get_prefix")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_prefix
+  (of-object "AdwSidebarItem")
+  (c-name "adw_sidebar_item_set_prefix")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "prefix")
+  )
+)
+
 (define-method get_suffix
   (of-object "AdwSidebarItem")
   (c-name "adw_sidebar_item_get_suffix")
@@ -6568,6 +6680,21 @@
   (return-type "none")
   (parameters
     '("const-char*" "title")
+  )
+)
+
+(define-method get_suffix
+  (of-object "AdwSidebarSection")
+  (c-name "adw_sidebar_section_get_suffix")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_suffix
+  (of-object "AdwSidebarSection")
+  (c-name "adw_sidebar_section_set_suffix")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "suffix")
   )
 )
 
@@ -6849,6 +6976,36 @@
   (return-type "none")
   (parameters
     '("GMenuModel*" "menu_model")
+  )
+)
+
+(define-method get_prefix
+  (of-object "AdwSidebar")
+  (c-name "adw_sidebar_get_prefix")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_prefix
+  (of-object "AdwSidebar")
+  (c-name "adw_sidebar_set_prefix")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "prefix")
+  )
+)
+
+(define-method get_suffix
+  (of-object "AdwSidebar")
+  (c-name "adw_sidebar_get_suffix")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_suffix
+  (of-object "AdwSidebar")
+  (c-name "adw_sidebar_set_suffix")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "suffix")
   )
 )
 
@@ -10089,6 +10246,36 @@
   (return-type "none")
   (parameters
     '("GtkWidget*" "placeholder")
+  )
+)
+
+(define-method get_prefix
+  (of-object "AdwViewSwitcherSidebar")
+  (c-name "adw_view_switcher_sidebar_get_prefix")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_prefix
+  (of-object "AdwViewSwitcherSidebar")
+  (c-name "adw_view_switcher_sidebar_set_prefix")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "prefix")
+  )
+)
+
+(define-method get_suffix
+  (of-object "AdwViewSwitcherSidebar")
+  (c-name "adw_view_switcher_sidebar_get_suffix")
+  (return-type "GtkWidget*")
+)
+
+(define-method set_suffix
+  (of-object "AdwViewSwitcherSidebar")
+  (c-name "adw_view_switcher_sidebar_set_suffix")
+  (return-type "none")
+  (parameters
+    '("GtkWidget*" "suffix")
   )
 )
 

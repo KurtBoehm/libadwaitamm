@@ -27,6 +27,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
 #include <gtkmm/buildable.h>
+#include <gtkmm/widget.h>
 #include <libadwaitamm/listmodelview.h>
 #include <sigc++/slot.h>
 
@@ -52,6 +53,11 @@ public:
   _WRAP_METHOD(Glib::ustring get_title() const, adw_sidebar_section_get_title, newin "1.9")
   _WRAP_METHOD(void set_title(const Glib::ustring& title{NULL}), adw_sidebar_section_set_title,
                newin "1.9")
+
+  _WRAP_METHOD(Gtk::Widget* get_suffix() const, adw_sidebar_section_get_suffix, newin "1.10",
+               ifdef ADW_VERSION_1_10)
+  _WRAP_METHOD(void set_suffix(Gtk::Widget* suffix = nullptr), adw_sidebar_section_set_suffix,
+               newin "1.10", ifdef ADW_VERSION_1_10)
 
   _WRAP_METHOD(Glib::RefPtr<Gio::MenuModel> get_menu_model() const,
                adw_sidebar_section_get_menu_model, refreturn, newin "1.9")
@@ -139,6 +145,7 @@ public:
 
   // Properties
   _WRAP_PROPERTY("title", Glib::ustring, newin "1.9")
+  _WRAP_PROPERTY("suffix", Gtk::Widget*, newin "1.10")
   _WRAP_PROPERTY("menu-model", Glib::RefPtr<Gio::MenuModel>, newin "1.9")
   _WRAP_PROPERTY("items", Glib::RefPtr<Gio::ListModel>, newin "1.9")
   _WRAP_PROPERTY("sidebar", Sidebar*, newin "1.9")

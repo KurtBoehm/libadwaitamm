@@ -151,6 +151,11 @@ public:
                                       const Glib::ustring& license{NULL}),
                adw_about_dialog_add_legal_section, newin "1.5")
 
+  _WRAP_METHOD(Glib::ustring get_other_apps_title() const, adw_about_dialog_get_other_apps_title,
+               newin "1.10", ifdef ADW_VERSION_1_10)
+  _WRAP_METHOD(void set_other_apps_title(const Glib::ustring& title),
+               adw_about_dialog_set_other_apps_title, newin "1.10", ifdef ADW_VERSION_1_10)
+
   _WRAP_METHOD(void add_other_app(const Glib::ustring& appid, const Glib::ustring& name,
                                   const Glib::ustring& summary),
                adw_about_dialog_add_other_app, newin "1.7")
@@ -177,6 +182,7 @@ public:
   _WRAP_PROPERTY("copyright", Glib::ustring, newin "1.5")
   _WRAP_PROPERTY("license-type", Gtk::License, newin "1.5")
   _WRAP_PROPERTY("license", Glib::ustring, newin "1.5")
+  _WRAP_PROPERTY("other-apps-title", Glib::ustring, newin "1.10")
 
   // Signals
   _WRAP_SIGNAL(bool activate_link(const Glib::ustring& uri), "activate-link", no_default_handler,

@@ -15,6 +15,8 @@ static void test_adw_view_switcher_bar_stack() {
   Adw::ViewSwitcherBar bar;
   Adw::ViewStack* stack = Gtk::make_managed<Adw::ViewStack>();
 
+  g_assert_true(bar.get_stack() == nullptr);
+
   bar.set_stack(stack);
   g_assert_true(bar.get_stack() == stack);
 

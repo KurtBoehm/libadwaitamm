@@ -67,6 +67,11 @@ public:
   _WRAP_METHOD(void set_tooltip(const Glib::ustring& tooltip{NULL}), adw_sidebar_item_set_tooltip,
                newin "1.9")
 
+  _WRAP_METHOD(Gtk::Widget* get_prefix() const, adw_sidebar_item_get_prefix, newin "1.10",
+               ifdef ADW_VERSION_1_10)
+  _WRAP_METHOD(void set_prefix(Gtk::Widget* prefix = nullptr), adw_sidebar_item_set_prefix,
+               newin "1.10", ifdef ADW_VERSION_1_10)
+
   _WRAP_METHOD(Gtk::Widget* get_suffix() const, adw_sidebar_item_get_suffix, newin "1.9")
   _WRAP_METHOD(void set_suffix(Gtk::Widget* suffix = nullptr), adw_sidebar_item_set_suffix,
                newin "1.9")
@@ -96,6 +101,7 @@ public:
   _WRAP_PROPERTY("icon-name", Glib::ustring, newin "1.9")
   _WRAP_PROPERTY("icon-paintable", Glib::RefPtr<Gdk::Paintable>, newin "1.9")
   _WRAP_PROPERTY("tooltip", Glib::ustring, newin "1.9")
+  _WRAP_PROPERTY("prefix", Gtk::Widget*, newin "1.10")
   _WRAP_PROPERTY("suffix", Gtk::Widget*, newin "1.9")
   _WRAP_PROPERTY("visible", bool, newin "1.9")
   _WRAP_PROPERTY("enabled", bool, newin "1.9")

@@ -30,13 +30,17 @@ static void test_adw_toolbar_view_content() {
   Gtk::Widget* widget = view.get_property<Gtk::Widget*>("content");
   g_assert_true(widget == nullptr);
 
-  view.set_property<Gtk::Widget*>("content", nullptr);
+  view.set_content(nullptr);
   g_assert_true(notified == 0);
 
   widget = Gtk::make_managed<Gtk::Button>();
   view.set_content(widget);
   g_assert_true(view.get_content() == widget);
   g_assert_true(notified == 1);
+
+  view.set_property<Gtk::Widget*>("content", nullptr);
+  g_assert_true(view.get_content() == nullptr);
+  g_assert_true(notified == 2);
 }
 
 static void test_adw_toolbar_view_add_remove() {

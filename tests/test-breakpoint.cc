@@ -124,12 +124,61 @@ static void test_adw_breakpoint_condition_parse() {
   check("(max-width: 100px) and max-height: 200px", "max-width: 100px and max-height: 200px");
   check("max-width: 100px and (max-height: 200px)", "max-width: 100px and max-height: 200px");
   check("(max-width: 100px and max-height: 200px)", "max-width: 100px and max-height: 200px");
+  check("    max-width    :    100px    or    max-height    :    200px    ",
+        "max-width: 100px or max-height: 200px");
+  check("(max-width: 100px) and (max-height: 200px)", "max-width: 100px and max-height: 200px");
+  check("(max-width: 100px and max-height: 200px) or max-aspect-ratio: 3/2",
+        "(max-width: 100px and max-height: 200px) or max-aspect-ratio: 3/2");
+  check("max-width: 100px and (max-height: 200px or max-aspect-ratio: 3/2)",
+        "max-width: 100px and (max-height: 200px or max-aspect-ratio: 3/2)");
+  check("max-width: 100px and max-height: 200px and max-aspect-ratio: 3/2 and "
+        "min-aspect-ratio: 1/2",
+        "max-width: 100px and max-height: 200px and max-aspect-ratio: 3/2 and "
+        "min-aspect-ratio: 1/2");
+  check("max-width: 100px or max-height: 200px or max-aspect-ratio: 3/2 or "
+        "min-aspect-ratio: 1/2",
+        "max-width: 100px or max-height: 200px or max-aspect-ratio: 3/2 or "
+        "min-aspect-ratio: 1/2");
 
   // Without parentheses, the first operator takes priority.
   check("max-width: 100px and max-height: 200px or max-aspect-ratio: 3/2 and "
         "min-aspect-ratio: 1/2",
         "((max-width: 100px and max-height: 200px) or max-aspect-ratio: "
         "3/2) and min-aspect-ratio: 1/2");
+
+  // Invalid conditions.
+  for (const char* input : {
+         "",
+         "()",
+         "foo",
+         "max-width:",
+         "max-width: px",
+         "max-length: 400px",
+         "max-width 400px",
+         "max-width: -1px",
+         "max-width: 400p",
+         "max-width: 400px;",
+         "max-aspect-ratio:",
+         "max-aspect-ratio: 4/3px",
+         "max-aspect-ratio: 4px",
+         "max-aspect-ratio: -4",
+         "max-aspect-ratio: -4/3",
+         "max-aspect-ratio: 4/0",
+         "max-aspect-ratio: 4/3;",
+         "(max-width: 100px",
+         "(max-width: 100px(",
+         "(max-width): 100px",
+         "(max-width: 100px))",
+         "max-width: 100pxor max-height: 200px",
+         "max-width: 100px ormax-height: 200px",
+         "max-width: 100px max-height: 200px",
+         "max-width: 100px or max-height",
+         "max-width: 100px o",
+         "max-width: 100px or ()",
+         "() or max-height: 200px",
+       }) {
+    g_assert_null(Adw::BreakpointCondition::parse(input).gobj());
+  }
 }
 
 static void test_adw_breakpoint_condition_property() {

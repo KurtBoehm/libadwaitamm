@@ -115,6 +115,11 @@ static void test_adw_multi_layout_view_layout_name() {
   g_assert_true(view.get_layout_name() == "layout1");
   g_assert_true(notified == 3);
 
+  g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*not found*");
+  view.set_layout_name("layout3");
+  g_test_assert_expected_messages();
+  g_assert_true(notified == 3);
+
   layout1->set_name("layout11");
   g_assert_true(view.get_layout_name() == "layout11");
   g_assert_true(notified == 4);

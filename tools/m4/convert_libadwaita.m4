@@ -34,6 +34,9 @@ dnl reinterpret_cast target type) if another signal needs a different
 dnl fundamental out-parameter type.
 _CONVERSION(`gpointer', `double&', `*reinterpret_cast<double*>($3)')
 
+_CONVERSION(`GBindingFlags', `Glib::Binding::Flags', `static_cast<Glib::Binding::Flags>($3)')
+_CONVERSION(`Glib::Binding::Flags', `GBindingFlags', `static_cast<GBindingFlags>($3)')
+
 
 dnl ============================================================================
 dnl Gtk expression/factory/model/widgets
@@ -64,6 +67,8 @@ _CONVERSION(`Gtk::Window*', `GtkWindow*', __FP2P)
 dnl ============================================================================
 dnl Adw core objects & basic wrappers
 dnl ============================================================================
+
+_CONVERSION(`AdwCssClassBinding*', `Glib::RefPtr<CssClassBinding>', __RP2P)
 
 _CONVERSION(`AdwAnimationTarget*', `Glib::RefPtr<AnimationTarget>', __RP2P)
 _CONVERSION(`Glib::RefPtr<AnimationTarget>', `AdwAnimationTarget*', __FP2P)

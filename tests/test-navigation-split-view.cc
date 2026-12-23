@@ -264,6 +264,28 @@ static void test_adw_navigation_split_view_show_content() {
   split_view.set_property<bool>("show-content", false);
   g_assert_false(split_view.get_show_content());
   g_assert_true(notified == 4);
+
+  Adw::NavigationPage content(*Gtk::make_managed<Gtk::Button>(), "Content");
+  split_view.set_content(&content);
+  split_view.set_sidebar(nullptr);
+
+  split_view.set_show_content(true);
+  g_assert_true(split_view.get_show_content());
+  g_assert_true(notified == 5);
+
+  split_view.set_show_content(false);
+  g_assert_false(split_view.get_show_content());
+  g_assert_true(notified == 6);
+
+  split_view.set_sidebar(&sidebar);
+
+  split_view.set_show_content(true);
+  g_assert_true(split_view.get_show_content());
+  g_assert_true(notified == 7);
+
+  split_view.set_show_content(false);
+  g_assert_false(split_view.get_show_content());
+  g_assert_true(notified == 8);
 }
 
 static void test_adw_navigation_split_view_min_sidebar_width() {

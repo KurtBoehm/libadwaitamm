@@ -1,0 +1,69 @@
+/* Copyright (c) 2026 Kurt Böhm <kurbo96@gmail.com>
+ *
+ * This file is part of libadwaitamm.
+ *
+ * libadwaitamm is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU Lesser General Public License as published
+ * by the Free Software Foundation, either version 2.1 of the License,
+ * or (at your option) any later version.
+ *
+ * libadwaitamm is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with this library.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include <glibmm/exceptionhandler.h>
+#include <glibmm/utility.h>
+#include <glibmm/wrap.h>
+
+namespace Adw {
+namespace {
+struct CssClassBindingSlots {
+  CssClassBinding::SlotMapToClass map_to_class;
+  CssClassBinding::SlotMapToProperty map_to_property;
+};
+
+extern "C" {
+static gboolean css_class_binding_map_to_class_callback(AdwCssClassBinding*,
+                                                        const GValue* property_value,
+                                                        gpointer user_data) {
+  auto& slots = *static_cast<CssClassBindingSlots*>(user_data);
+  try {
+    return slots.map_to_class(*reinterpret_cast<const Glib::ValueBase*>(property_value));
+  } catch (...) {
+    Glib::exception_handlers_invoke();
+  }
+  return FALSE;
+}
+
+static void css_class_binding_map_to_property_callback(AdwCssClassBinding*, gboolean class_applied,
+                                                       GValue* property_value, gpointer user_data) {
+  auto& slots = *static_cast<CssClassBindingSlots*>(user_data);
+  try {
+    slots.map_to_property(class_applied, *reinterpret_cast<Glib::ValueBase*>(property_value));
+  } catch (...) {
+    Glib::exception_handlers_invoke();
+  }
+}
+} // extern "C"
+} // anonymous namespace
+
+Glib::RefPtr<CssClassBinding> CssClassBinding::bind_property_to_css_class_full(
+  Glib::Object& source, const Glib::ustring& source_property, Gtk::Widget& target,
+  const Glib::ustring& target_css_class, Glib::Binding::Flags flags,
+  const SlotMapToClass& map_to_class, const SlotMapToProperty& map_to_property) {
+  auto* slots = new CssClassBindingSlots{map_to_class, map_to_property};
+  return Glib::wrap(
+    adw_bind_property_to_css_class_full(
+      source.gobj(), source_property.c_str(), target.gobj(), target_css_class.c_str(),
+      static_cast<GBindingFlags>(flags),
+      map_to_class ? &css_class_binding_map_to_class_callback : nullptr,
+      map_to_property ? &css_class_binding_map_to_property_callback : nullptr, slots,
+      Glib::destroy_notify_delete<CssClassBindingSlots>),
+    true);
+}
+} // namespace Adw

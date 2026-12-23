@@ -38,6 +38,9 @@ static void test_adw_preferences_group_title() {
   group.set_title("Dummy title");
   g_assert_true(group.get_title() == "Dummy title");
 
+  group.set_title("<b>Dummy title</b>");
+  g_assert_true(group.get_title() == "<b>Dummy title</b>");
+
   group.set_title("");
   g_assert_true(group.get_title() == "");
 }
@@ -49,6 +52,9 @@ static void test_adw_preferences_group_description() {
 
   group.set_description("Dummy description");
   g_assert_true(group.get_description() == "Dummy description");
+
+  group.set_description("<b>Dummy description</b>");
+  g_assert_true(group.get_description() == "<b>Dummy description</b>");
 
   group.set_description("");
   g_assert_true(group.get_description() == "");

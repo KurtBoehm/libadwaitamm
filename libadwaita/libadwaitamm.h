@@ -126,6 +126,11 @@
 #include <libadwaitamm/windowtitle.h>
 #include <libadwaitamm/wrapbox.h>
 #include <libadwaitamm/wraplayout.h>
+
+// Only built with libadwaita 1.10 or newer.
+#if ADW_CHECK_VERSION(1, 10, 0) && __has_include(<libadwaitamm/cssclassbinding.h>)
+#include <libadwaitamm/cssclassbinding.h>
+#endif
 // IWYU pragma: end_exports
 
 #endif /* !LIBADWAITAMM_H_INCLUDED */

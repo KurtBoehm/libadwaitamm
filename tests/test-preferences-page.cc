@@ -26,6 +26,9 @@ static void test_adw_preferences_page_title() {
   page.set_title("Dummy title");
   g_assert_true(page.get_title() == "Dummy title");
 
+  page.set_title("<b>Dummy title</b>");
+  g_assert_true(page.get_title() == "<b>Dummy title</b>");
+
   page.set_title("");
   g_assert_true(page.get_title() == "");
 }
@@ -49,6 +52,9 @@ static void test_adw_preferences_page_description() {
 
   page.set_description("Dummy description");
   g_assert_true(page.get_description() == "Dummy description");
+
+  page.set_description("<b>Dummy description</b>");
+  g_assert_true(page.get_description() == "<b>Dummy description</b>");
 
   page.set_description("");
   g_assert_true(page.get_description() == "");

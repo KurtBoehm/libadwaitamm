@@ -215,6 +215,16 @@
   (default-value "")
 )
 
+(define-property other-apps-title
+  (of-object "AdwAboutDialog")
+  (prop-type "GParamString")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+  (default-value "")
+)
+
 ;; From AdwAboutWindow
 
 (define-signal activate-link
@@ -1398,6 +1408,56 @@
   (writable #t)
   (construct-only #f)
   (default-value "GTK_STRING_FILTER_MATCH_MODE_PREFIX")
+)
+
+;; From AdwCssClassBinding
+
+(define-property source
+  (of-object "AdwCssClassBinding")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #t)
+)
+
+(define-property source-property
+  (of-object "AdwCssClassBinding")
+  (prop-type "GParamString")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #t)
+  (default-value "")
+)
+
+(define-property target
+  (of-object "AdwCssClassBinding")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #t)
+)
+
+(define-property target-css-class
+  (of-object "AdwCssClassBinding")
+  (prop-type "GParamString")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #t)
+  (default-value "")
+)
+
+(define-property flags
+  (of-object "AdwCssClassBinding")
+  (prop-type "GParamFlags")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #t)
+  (default-value "G_BINDING_DEFAULT")
 )
 
 ;; From AdwDialog
@@ -3198,6 +3258,24 @@
   (construct-only #f)
 )
 
+(define-property prefix
+  (of-object "AdwSidebar")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+)
+
+(define-property suffix
+  (of-object "AdwSidebar")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+)
+
 ;; From AdwSidebarItem
 
 (define-property title
@@ -3259,6 +3337,15 @@
   (default-value "")
 )
 
+(define-property prefix
+  (of-object "AdwSidebarItem")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+)
+
 (define-property suffix
   (of-object "AdwSidebarItem")
   (prop-type "GParamObject")
@@ -3317,6 +3404,15 @@
   (writable #t)
   (construct-only #f)
   (default-value "")
+)
+
+(define-property suffix
+  (of-object "AdwSidebarSection")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
 )
 
 (define-property menu-model
@@ -5411,6 +5507,24 @@
 )
 
 (define-property placeholder
+  (of-object "AdwViewSwitcherSidebar")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+)
+
+(define-property prefix
+  (of-object "AdwViewSwitcherSidebar")
+  (prop-type "GParamObject")
+  (docs "")
+  (readable #t)
+  (writable #t)
+  (construct-only #f)
+)
+
+(define-property suffix
   (of-object "AdwViewSwitcherSidebar")
   (prop-type "GParamObject")
   (docs "")

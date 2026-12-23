@@ -17,18 +17,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// libadwaitamm/tools/extra_defs_gen/generate_defs_libadwaita.cc
+// Prints libadwaita_signals.defs: the properties and signals of every wrapped
+// type. Run it with `ninja -C <builddir> gen-signals`.
 //
-// Prints libadwaita_signals.defs (properties and signals) to stdout, one
-// get_defs() call per wrapped GObject type. Built as the
-// generate_defs_libadwaita executable; run via `ninja gen-signals` in a
-// maintainer-mode meson build (see tools/generate_signals.sh) or from
-// tools/generate_defs_and_docs.sh. See tools/README.md.
-//
-// When a class is added to (or removed from) libadwaita/src/*.hg, add (or
-// remove) its ADW_TYPE_* here too, in alphabetical order by type name (not
-// grouped by .hg file) -- otherwise its properties/signals are silently
-// left out of libadwaita_signals.defs.
+// Types missing from this list are silently left out. To update it after adding
+// or removing a class, run tools/update_extra_defs_types.py.
 
 // We always need to generate the .defs for all types because the code
 // using deprecated API is generated unconditionally and only disabled
@@ -154,7 +147,6 @@ int main(int, char**) {
   std::cout << get_defs(ADW_TYPE_TOAST_OVERLAY);
 #if ADW_CHECK_VERSION(1, 7, 0)
   std::cout << get_defs(ADW_TYPE_TOGGLE);
-  std::cout << get_defs(ADW_TYPE_TOGGLE_GROUP);
 #endif
 #if ADW_CHECK_VERSION(1, 7, 0)
   std::cout << get_defs(ADW_TYPE_TOGGLE_GROUP);

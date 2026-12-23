@@ -286,8 +286,6 @@ if maintainer_mode
   )
 
   # Regenerates libadwaita_vfuncs.defs from installed libadwaita headers.
-  # See tools/README.md and the header comment in
-  # tools/generate_vfuncs_defs.py.
   run_target('gen-vfuncs', command: ['tools' / 'generate_vfuncs_defs.py'])
 endif
 
