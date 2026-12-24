@@ -61,3 +61,13 @@ flowbox.inline flowboxchild {
   margin: 3px;
   padding: 6px;
 }
+
+@media (prefers-color-scheme: dark) {
+  #custom-button-1 {
+    color: @red_1;
+  }
+
+  #custom-button-2 {
+    color: @purple_1;
+  }
+}

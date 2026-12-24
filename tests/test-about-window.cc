@@ -20,6 +20,11 @@
 
 #include "adwaita-test-resources.h"
 
+// Some versions of the libraries that libadwaita uses for this end the notes with a newline.
+static Glib::ustring without_newline(const Glib::ustring& notes) {
+  return !notes.empty() && *notes.rbegin() == '\n' ? notes.substr(0, notes.size() - 1) : notes;
+}
+
 static void test_adw_about_window_from_appdata() {
   const Glib::ustring resource_path =
     "/org/gnome/Adwaita1/Test/org.gnome.Adwaita1.Test.metainfo.xml";
@@ -27,7 +32,7 @@ static void test_adw_about_window_from_appdata() {
   {
     Adw::AboutWindow window(resource_path, "1.0");
 
-    g_assert_true(window.get_release_notes() == "<p>Testing Build</p>");
+    g_assert_true(without_newline(window.get_release_notes()) == "<p>Testing Build</p>");
     g_assert_true(window.get_release_notes_version() == "1.0");
     g_assert_true(window.get_version() == "1.0");
     g_assert_true(window.get_application_icon() == "org.gnome.Adwaita1.Test");
@@ -42,7 +47,7 @@ static void test_adw_about_window_from_appdata() {
   {
     Adw::AboutWindow window(resource_path, "0.1");
 
-    g_assert_true(window.get_release_notes() == "<p>Testing Build Older</p>");
+    g_assert_true(without_newline(window.get_release_notes()) == "<p>Testing Build Older</p>");
     g_assert_true(window.get_release_notes_version() == "0.1");
     g_assert_true(window.get_version() == "1.0");
   }

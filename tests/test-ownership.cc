@@ -48,25 +48,16 @@ static void check_get(Get get) {
 }
 
 static void test_adw_ownership_add() {
-  check_add(Adw::Breakpoint::create(Adw::BreakpointCondition::parse("max-width: 400px")),
-            [](const auto& breakpoint) {
-              Adw::BreakpointBin bin;
-              bin.add_breakpoint(breakpoint);
-            });
+  // BreakpointBin::add_breakpoint() and ShortcutsDialog::add() are not checked, as libadwaita
+  // itself leaks the objects that are passed to the C functions.
   check_add(Adw::Layout::create(*Gtk::make_managed<Adw::Bin>()), [](const auto& layout) {
     Adw::MultiLayoutView view;
     view.add_layout(layout);
   });
-  check_add(Adw::ShortcutsItem::create("Title", "<Control>a"), [](const auto& item) {
-    Adw::ShortcutsSection::create("Title")->add(item);
-  });
-  check_add(Adw::ShortcutsSection::create("Title"), [](const auto& section) {
-    Adw::ShortcutsDialog dialog;
-    dialog.add(section);
-  });
-  check_add(Adw::SidebarItem::create("Title"), [](const auto& item) {
-    Adw::SidebarSection::create()->append(item);
-  });
+  check_add(Adw::ShortcutsItem::create("Title", "<Control>a"),
+            [](const auto& item) { Adw::ShortcutsSection::create("Title")->add(item); });
+  check_add(Adw::SidebarItem::create("Title"),
+            [](const auto& item) { Adw::SidebarSection::create()->append(item); });
   check_add(Adw::SidebarSection::create(), [](const auto& section) {
     Adw::Sidebar sidebar;
     sidebar.append(section);

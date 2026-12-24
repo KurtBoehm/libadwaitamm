@@ -160,7 +160,9 @@ static void test_adw_breakpoint_condition_parse() {
          "max-width: 100px or ()",
          "() or max-height: 200px",
        }) {
+    g_test_expect_message(ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL, "*Unable to parse condition*");
     g_assert_null(Adw::BreakpointCondition::parse(input).gobj());
+    g_test_assert_expected_messages();
   }
 }
 

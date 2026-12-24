@@ -25,7 +25,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 #include <glibmm/object.h>
 #include <glibmm/refptr.h>
 #include <glibmm/ustring.h>
-#include <glibmm/valuebase.h>
+#include <glibmm/value.h>
 #include <gtkmm/widget.h>
 #include <sigc++/slot.h>
 

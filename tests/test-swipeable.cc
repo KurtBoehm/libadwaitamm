@@ -20,10 +20,18 @@ public:
   CustomSwipeable() : Glib::ObjectBase("TestCustomSwipeable") {}
 
 protected:
-  double get_distance_vfunc() const override { return 300; }
-  std::vector<double> get_snap_points_vfunc() const override { return {0, 0.5, 1}; }
-  double get_progress_vfunc() const override { return 0.25; }
-  double get_cancel_progress_vfunc() const override { return 1; }
+  double get_distance_vfunc() const override {
+    return 300;
+  }
+  std::vector<double> get_snap_points_vfunc() const override {
+    return {0, 0.5, 1};
+  }
+  double get_progress_vfunc() const override {
+    return 0.25;
+  }
+  double get_cancel_progress_vfunc() const override {
+    return 1;
+  }
   Gdk::Rectangle get_swipe_area_vfunc(Adw::NavigationDirection navigation_direction,
                                       bool is_drag) const override {
     const bool is_back = navigation_direction == Adw::NavigationDirection::BACK;

@@ -91,6 +91,11 @@ static void test_adw_about_dialog_create() {
   dialog.add_other_app("org.example.App", "Example App", "Example summary");
 }
 
+// Some versions of the libraries that libadwaita uses for this end the notes with a newline.
+static Glib::ustring without_newline(const Glib::ustring& notes) {
+  return !notes.empty() && *notes.rbegin() == '\n' ? notes.substr(0, notes.size() - 1) : notes;
+}
+
 static void test_adw_about_dialog_from_appdata() {
   const Glib::ustring resource_path =
     "/org/gnome/Adwaita1/Test/org.gnome.Adwaita1.Test.metainfo.xml";
@@ -99,7 +104,7 @@ static void test_adw_about_dialog_from_appdata() {
     Adw::AboutDialog dialog(resource_path, "1.0");
 
     g_assert_true(dialog.get_appdata_resource_path() == resource_path);
-    g_assert_true(dialog.get_release_notes() == "<p>Testing Build</p>");
+    g_assert_true(without_newline(dialog.get_release_notes()) == "<p>Testing Build</p>");
     g_assert_true(dialog.get_release_notes_version() == "1.0");
     g_assert_true(dialog.get_version() == "1.0");
     g_assert_true(dialog.get_application_icon() == "org.gnome.Adwaita1.Test");
@@ -115,7 +120,7 @@ static void test_adw_about_dialog_from_appdata() {
     Adw::AboutDialog dialog(resource_path, "0.1");
 
     g_assert_true(dialog.get_appdata_resource_path() == resource_path);
-    g_assert_true(dialog.get_release_notes() == "<p>Testing Build Older</p>");
+    g_assert_true(without_newline(dialog.get_release_notes()) == "<p>Testing Build Older</p>");
     g_assert_true(dialog.get_release_notes_version() == "0.1");
     g_assert_true(dialog.get_version() == "1.0");
   }
@@ -436,7 +441,7 @@ static void test_adw_about_dialog_activate_link_signal() {
     },
     false);
 
-  bool handled = false;
+  gboolean handled = FALSE;
   g_signal_emit_by_name(dialog.gobj(), "activate-link", "https://example.com", &handled);
 
   g_assert_true(activated_links == 1);

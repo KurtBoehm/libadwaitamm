@@ -178,9 +178,11 @@ static void test_adw_entry_row_text_length() {
 
 static void test_adw_entry_row_grab_focus_without_selecting() {
   Gtk::Window window;
+  Gtk::ListBox list_box;
   Adw::EntryRow row;
 
-  window.set_child(row);
+  list_box.append(row);
+  window.set_child(list_box);
 
   row.grab_focus_without_selecting();
 }
